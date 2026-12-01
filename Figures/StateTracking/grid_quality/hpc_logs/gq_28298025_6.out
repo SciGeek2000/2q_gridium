@@ -1,0 +1,29 @@
+host n0054.lr7 job 28300863 task 6 point 3 variant s23 quality default
+point 3 s23: {'EJ': 28.0, 'EC': 0.5, 'EL': 0.07, 'ELK': 0.07, 'EJS': 4.0, 'ECS': 8.0}
+cutoffs {'n1max': 4, 'N2': 137, 'L2': 28.6, 'N3': 137, 'L3': 33.8, 'N4': 8, 'nkeep': 120}
+levels MHz [0.0, 0.0008, 1325.4539, 1430.7456, 1586.2543, 1697.6363]
+S_phi=0.7869 S_n=0.7587 -> dB_x=11.2 dB_p=10.6 |G01|=0.009 (896 s)
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/StateTracking/grid_quality/fourmode_p3_s23_default.json
+	Command being timed: "python -m Simulations.StateTracking.grid_quality fourmode --point 3 --variant s23 --quality default"
+	User time (seconds): 14901.50
+	System time (seconds): 9.96
+	Percent of CPU this job got: 1525%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:17.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16555804
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3366
+	Minor (reclaiming a frame) page faults: 2942049
+	Voluntary context switches: 38449
+	Involuntary context switches: 168313
+	Swaps: 0
+	File system inputs: 313464
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

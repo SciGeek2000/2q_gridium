@@ -1,0 +1,29 @@
+host n0107.lr7 job 28298025 task 7 point 3 variant device quality default
+point 3 device: {'EJ': 28.0, 'EC': 0.5, 'EL': 0.07, 'ELK': 0.07, 'EJS': 4.0, 'ECS': 8.0}
+cutoffs {'n1max': 4, 'N2': 137, 'L2': 28.6, 'N3': 137, 'L3': 33.8, 'N4': 8, 'nkeep': 120}
+levels MHz [0.0, 0.0001, 412.1186, 1437.6388, 1547.6129, 1547.613]
+S_phi=0.7870 S_n=0.7332 -> dB_x=11.2 dB_p=10.1 |G01|=0.012 (948 s)
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/StateTracking/grid_quality/fourmode_p3_device_default.json
+	Command being timed: "python -m Simulations.StateTracking.grid_quality fourmode --point 3 --variant device --quality default"
+	User time (seconds): 16748.48
+	System time (seconds): 8.07
+	Percent of CPU this job got: 1726%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:10.78
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16559484
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3325
+	Minor (reclaiming a frame) page faults: 777033
+	Voluntary context switches: 38484
+	Involuntary context switches: 11850
+	Swaps: 0
+	File system inputs: 314328
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

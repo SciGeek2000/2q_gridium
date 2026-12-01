@@ -313,6 +313,59 @@ def _stage1_eigensolve(matrix, k, sigma, which='LM', tol=1e-8, ncv=None,
     return np.real(values[order]), vectors[:, order], diagnostics
 
 
+def _parity_isometries(D):
+    """Sparse isometries onto the even / odd subspaces of P: i -> D-1-i.
+
+    The Stage-1 linear index is (theta3, theta2, n1) in C order on grids that
+    are symmetric about zero, so full inversion (theta3, theta2, n1) -> -(...)
+    is the reversal of the linear index.
+    """
+    i = np.arange(D // 2)
+    j = D - 1 - i
+    r = 1.0 / np.sqrt(2.0)
+    ne = len(i) + (D % 2)
+    rows_e = np.concatenate([i, j] + ([np.array([D // 2])] if D % 2 else []))
+    cols_e = np.concatenate([np.arange(len(i)), np.arange(len(i))]
+                            + ([np.array([len(i)])] if D % 2 else []))
+    vals_e = np.concatenate([np.full(len(i), r), np.full(len(i), r)]
+                            + ([np.array([1.0])] if D % 2 else []))
+    Qe = sps.csr_matrix((vals_e, (rows_e, cols_e)), shape=(D, ne))
+    Qo = sps.csr_matrix((np.concatenate([np.full(len(i), r), np.full(len(i), -r)]),
+                         (np.concatenate([i, j]),
+                          np.concatenate([np.arange(len(i)), np.arange(len(i))]))),
+                        shape=(D, len(i)))
+    return Qe, Qo
+
+
+def _stage1_parity_sectors(H1, nkeep, sigma, **eig_kwargs):
+    """Stage-1 eigenpairs solved separately in the even and odd sectors of P.
+
+    Requires [H1, P] = 0 (symmetric, ng = 0, phi_ext = 0, theta_ext = pi).
+    Returns the lowest ``nkeep`` states of the union, each with definite
+    parity, so any cut keeps an exactly P-invariant subspace.
+    """
+    D = H1.shape[0]
+    rev = np.arange(D)[::-1]
+    Hd = H1[rev][:, rev] - H1
+    asym = float(abs(Hd).max()) if Hd.nnz else 0.0
+    if asym > 1e-9 * max(1.0, float(abs(H1).max())):
+        raise ValueError('stage1_parity_sectors needs [H1, P] = 0; '
+                         'max |PHP - H| = %.3g' % asym)
+    vals, vecs, signs = [], [], []
+    for Q, s in zip(_parity_isometries(D), (1, -1)):
+        Hs = (Q.T @ H1 @ Q).tocsr()
+        k = min(nkeep, Hs.shape[0] - 1)
+        w, v, _ = _stage1_eigensolve(Hs, k=k, sigma=sigma, **eig_kwargs)
+        vals.append(w)
+        vecs.append(Q @ v)
+        signs.append(np.full(len(w), s))
+    w = np.concatenate(vals)
+    V = np.concatenate(vecs, axis=1)
+    sg = np.concatenate(signs)
+    order = np.argsort(w)[:nkeep]
+    return w[order], V[:, order], sg[order], asym
+
+
 class Gridium4Mode(_GridiumSpectrumSweepMixin):
     """Four-mode Gridium model with optional Stage-1 numerical controls.
 
@@ -334,7 +387,8 @@ class Gridium4Mode(_GridiumSpectrumSweepMixin):
                  n1max=4, N2=51, L2=12.0, N3=51, L3=13.0, N4=8, nkeep=100,
                  stage1_sigma=None, stage1_which='LM', stage1_tol=1e-8,
                  stage1_ncv=None, stage1_v0=None, stage1_permc_spec=None,
-                 stage1_collect_diagnostics=False):
+                 stage1_collect_diagnostics=False, keep_states=False,
+                 stage1_parity_sectors=False):
         self.EJ, self.EC, self.EL, self.ELK, self.EJS, self.ECS = EJ, EC, EL, ELK, EJS, ECS
         self.eC, self.eP = eC, eP
         self.eps_J, self.eps_LK, self.ng = eps_J, eps_LK, ng
@@ -351,6 +405,16 @@ class Gridium4Mode(_GridiumSpectrumSweepMixin):
         self.stage1_permc_spec = stage1_permc_spec
         self.stage1_collect_diagnostics = stage1_collect_diagnostics
         self.stage1_solver_diagnostics = None
+        #opt-in: retain Stage-1/Stage-2 eigenvectors after _solve (for state
+        #tracking); off by default so the memory footprint is unchanged
+        self.keep_states = bool(keep_states)
+        #opt-in: solve Stage 1 separately in the even/odd inversion sectors so
+        #that every kept Stage-1 state has definite parity and the truncated
+        #Stage-2 problem is exactly inversion symmetric (requires the
+        #symmetric protected bias); off by default
+        self.stage1_parity_sectors = bool(stage1_parity_sectors)
+        self.stage1_cut_info = None
+        self.stage_states = None
         self._evals = None
         self._ops = None
 
@@ -369,6 +433,8 @@ class Gridium4Mode(_GridiumSpectrumSweepMixin):
             ),
             stage1_permc_spec=self.stage1_permc_spec,
             stage1_collect_diagnostics=self.stage1_collect_diagnostics,
+            keep_states=self.keep_states,
+            stage1_parity_sectors=self.stage1_parity_sectors,
         )
 
     def _solve(self, compute_operators=False):
@@ -388,8 +454,16 @@ class Gridium4Mode(_GridiumSpectrumSweepMixin):
         )
         default_sigma = -(EJ1 + EJ2 + self.EJS + 10.0)
         sigma = default_sigma if self.stage1_sigma is None else self.stage1_sigma
-        nkeep = min(self.nkeep, H1.shape[0]) 
-        if nkeep == H1.shape[0]:
+        nkeep = min(self.nkeep, H1.shape[0])
+        if self.stage1_parity_sectors:
+            w1, V, sg, asym = _stage1_parity_sectors(
+                H1, nkeep, sigma, which=self.stage1_which, tol=self.stage1_tol,
+                ncv=self.stage1_ncv, permc_spec=self.stage1_permc_spec)
+            self.stage1_cut_info = dict(
+                nkeep=int(nkeep), n_even=int(np.sum(sg > 0)),
+                n_odd=int(np.sum(sg < 0)), max_PHP_minus_H=asym,
+                stage1_parity=sg.astype(int).tolist())
+        elif nkeep == H1.shape[0]:
             started = time.perf_counter() if self.stage1_collect_diagnostics else None
             w1, V = np.linalg.eigh(H1.toarray())
             if self.stage1_collect_diagnostics:
@@ -404,7 +478,6 @@ class Gridium4Mode(_GridiumSpectrumSweepMixin):
                 permc_spec=self.stage1_permc_spec,
                 collect_diagnostics=self.stage1_collect_diagnostics,
             )
-
         # theta4: exactly harmonic.  A n4^2 + B th4^2, A = 4 EC44, B = 0.5 K44
         A4, B4 = 4 * ECm[3, 3], 0.5 * K[2, 2]
         f4 = (A4 / (4 * B4)) ** 0.25
@@ -515,6 +588,12 @@ class Gridium4Mode(_GridiumSpectrumSweepMixin):
                 'd_theta': project_sector_to_low_energy(dtheta_sector),
                 'd_phi': project_sector_to_low_energy(dphi_sector),
             }
+        elif self.keep_states:
+            evals, W = spla.eigh(
+                Hc, subset_by_index=(0, nstore - 1), driver='evr',
+                check_finite=False,
+            )
+            self._ops = None
         else:
             evals = spla.eigh(
                 Hc, subset_by_index=(0, nstore - 1), driver='evr',
@@ -522,6 +601,18 @@ class Gridium4Mode(_GridiumSpectrumSweepMixin):
             )
             self._ops = None
         self._evals = np.real(evals)
+        if self.keep_states:
+            # Raw final state s is sum_{a,m} V[:, a] W[a*N4 + m, s] |a>|m>_4,
+            # with Stage-1 index order (theta3, theta2, n1) in C order and
+            # |m>_4 the theta4 Fock state of width f4 (theta4 = f4 (a + a^+)).
+            self.stage_states = dict(
+                V=V, W=W, w1=np.asarray(w1), f4=float(f4),
+                x2=o['x2'], x3=o['x3'], nvec=o['nvec'],
+                ECm=ECm, K=K, nkeep=int(nkeep), N4=int(self.N4),
+                grid_phi_sector=0.5 * x2_p + x3_p,
+            )
+        else:
+            self.stage_states = None
 
     def levels(self, nlev=None):
         if self._evals is None:

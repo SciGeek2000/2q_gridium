@@ -1,0 +1,38 @@
+host n0087.lr7 job 28305832 task 3 path B point 1 variant device quality default n1max auto extra ''
+path B point 1 device: {'EJ': 14.0, 'EC': 0.5, 'EL': 0.14, 'ELK': 0.14, 'EJS': 5.6, 'ECS': 8.0}
+cutoffs {'n1max': 5, 'N2': 97, 'L2': 24.1, 'N3': 97, 'L3': 28.4, 'N4': 8, 'nkeep': 120} parity_sectors=True
+levels MHz [0.0, 0.0866, 2103.0542, 2103.0567, 2742.7207, 2742.7209, 4129.7717, 4129.9963]
+parity [-1.0, 1.0, -1.0, 1.0, 1.0, -1.0, 1.0, -1.0]
+S_phi=0.7460 S_n=0.6356 -> dB_x=10.3 dB_p=8.4 |G01|=0.117 (445 s)
+  s0 P=-1.00 Sphi=0.746 Sn=0.636 m4=0.14 n1=1.32 th2=3.18 th3=3.89 cos(phi1)=0.187 stage1=[(1, 0.852), (0, 0.067), (3, 0.032)]
+  s1 P=+1.00 Sphi=0.746 Sn=0.636 m4=0.14 n1=1.32 th2=3.18 th3=3.89 cos(phi1)=0.187 stage1=[(0, 0.852), (1, 0.067), (2, 0.032)]
+  s2 P=-1.00 Sphi=0.744 Sn=0.244 m4=0.45 n1=1.35 th2=3.18 th3=5.62 cos(phi1)=0.224 stage1=[(2, 0.53), (1, 0.123), (0, 0.088)]
+  s3 P=+1.00 Sphi=0.744 Sn=0.244 m4=0.45 n1=1.35 th2=3.18 th3=5.61 cos(phi1)=0.223 stage1=[(3, 0.53), (0, 0.123), (1, 0.088)]
+  s4 P=+1.00 Sphi=0.745 Sn=0.632 m4=1.06 n1=1.32 th2=9.34 th3=5.78 cos(phi1)=0.185 stage1=[(6, 0.354), (7, 0.221), (13, 0.154)]
+  s5 P=-1.00 Sphi=0.745 Sn=0.632 m4=1.06 n1=1.32 th2=9.34 th3=5.78 cos(phi1)=0.185 stage1=[(7, 0.354), (6, 0.221), (12, 0.154)]
+  s6 P=+1.00 Sphi=0.743 Sn=0.026 m4=0.43 n1=1.38 th2=3.18 th3=8.15 cos(phi1)=0.276 stage1=[(4, 0.519), (3, 0.148), (2, 0.136)]
+  s7 P=-1.00 Sphi=0.743 Sn=0.026 m4=0.43 n1=1.38 th2=3.18 th3=8.15 cos(phi1)=0.277 stage1=[(5, 0.519), (2, 0.148), (3, 0.136)]
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/StateTracking/grid_quality/fourmodeB_p1_device_default_v2.json
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -m Simulations.StateTracking.grid_quality fourmode --path B --point 1 --variant device --quality default --n1max auto"
+	User time (seconds): 10220.40
+	System time (seconds): 5.96
+	Percent of CPU this job got: 2251%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:34.28
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4159376
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1878
+	Minor (reclaiming a frame) page faults: 659454
+	Voluntary context switches: 50328
+	Involuntary context switches: 92082
+	Swaps: 0
+	File system inputs: 250624
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
