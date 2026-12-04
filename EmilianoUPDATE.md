@@ -668,3 +668,150 @@ Recovery now depends on identifying authorized external compute access, establis
 ![Planned k420 scientific workflow with separate local-memory and protected-publication blockers feeding execution admission, followed by unexecuted Stages A, B and C](docs/gridium-research-update-2026-10/figures/workblock_2026_10_29/fig03_k420_execution_roadmap.png)
 
 *Figure 3. Planned scientific workflow. Local memory admission and the unavailable protected native boundary block progress; external compute access remains unverified. Real execution requires separate authorization. The final output must be a tested convergence verdict, not an assumed converged spectrum.* [Source validation](docs/gridium-research-update-2026-10/figures/workblock_2026_10_29/FIGURE_VALIDATION.md#figure-3).
+
+## Work Block — 2026-11-13 — ACTIVE Model and Pathway Readiness
+
+Completed: Reviewed Thomas's ACTIVE four-mode parameter regime and scripts for pathway ranking, cutoff checks, wavefunctions, parity, theta1-conditioned density, asymmetry, and abstract control. The code identifies candidate paths 0→2→3→1, 0→2→10→1, and 0→11→3→1, but their named ACTIVE output artifacts were absent locally. The numerical values in `gridium_params.py` were therefore source-recorded claims, not independently reproduced results. Existing saved four-mode diagnostics were LEGACY and could not establish ACTIVE convergence. Frozen IdealGridium X90/X180 validation exists, but does not demonstrate four-mode gates or a calibrated physical drive.
+
+Next: Reproduce the ACTIVE symmetric and asymmetric default-cutoff static pathway evidence with per-case provenance, state tracking, and saved complex control matrices before any gate optimization. Resolve remaining model and control conventions and retain the gate-work HOLD.
+
+Evidence: `Simulations/Rabi_3Photon/gridium_params.py`, ACTIVE diagnostic scripts, `docs/CONTROL_THEORY.md`, `docs/MULTIMODE_GRIDUM_IMPLEMENTATION_SPEC.md`, and `Figures/Rabi_3Photon/`.
+
+## Work Block — 2026-11-13 — ACTIVE Execution Preflight
+
+Completed: Confirmed the dedicated Python 3.12.11 environment with NumPy 2.2.6, SciPy 1.13.1, and QuTiP 5.2.2. The two default-cutoff ACTIVE cases were not run because available memory was below the 7 GiB planning threshold. A source inspection found that the ranking script called `levels()` before `grid_phi()`, potentially duplicating the parent solve. Changed the call order to obtain the operator first; a lightweight mock verified one parent solve and cached-energy access. No scientific solve was performed.
+
+Next: Establish sufficient resource headroom before resuming the authorized cases. Do not infer results from source comments or transfer LEGACY convergence conclusions to ACTIVE.
+
+Evidence: `research/sandbox/active_pathway_baseline_2026_11_13_preflight/`.
+
+## Work Block — 2026-11-14 — FAST Pilot Aborted by Watchdog
+
+Completed: The first ACTIVE symmetric FAST pilot passed its 4 GiB admission check and launched under an independent watchdog. It stopped after 109 seconds on one macOS memory-pressure warning. The warning was the watchdog's immediate stop condition; the trace does not establish sustained pressure or hardware exhaustion. Peak sampled worker-tree RSS was 1.433 GiB, minimum available memory 3.589 GiB, and swap decreased slightly. No eigenvalues or operators were returned.
+
+Next: Improve memory accounting and use a healthier baseline before proposing another monitored FAST attempt. Preserve the separate 7 GiB DEFAULT admission threshold; do not infer the FAST outcome from this abort.
+
+Evidence: `research/sandbox/active_fast_pilot_2026_11_13_2239/`.
+
+## Work Block — 2026-11-15
+
+### Completed
+
+Transitioned to Thomas's November 13 ACTIVE four-mode regime. The symmetric parameters are EJ=10, EC=0.5, EL=ELK=0.2, EJS=4, ECS=8, eC=2.5 and eP=5.5 (GHz energy conventions). The exploratory control coordinate is `grid_phi = theta3 + theta2/2`; its relationship to the experimental microwave drive remains unverified.
+
+**Numerical representation and cutoff checks.** The initial symmetric FAST calculation completed both solver stages but FAILED Stage-1 orthogonality acceptance: maximum overlap 4.113e-7 against 1e-8, dominated by pair 10/11 separated by 4.256 Hz, despite a maximum eigenpair residual of 1.392e-12 GHz. Consistent symmetric orthonormalization and Rayleigh–Ritz reconstruction, independently checked with a generalized-metric formulation, resolved the retained-space representation problem. The original failed result remains FAILED; correcting its representation does not establish cutoff convergence.
+
+Fourth-mode refinement reached N4=12. At fixed k=120, N4=10→12 changed candidate carrier frequencies by at most approximately 1.095 kHz. Stage-1 retention remains unresolved: maximum candidate-carrier shifts were approximately 1.565 MHz for k=120→160 and 157.580 kHz for k=160→180. These comparisons do not establish physical convergence or N4 convergence at k=180. Local memory-admission failures and watchdog stops were preserved; later admitted runs demonstrated that bounded calculations can complete on the local machine without relaxing safeguards. One completed retention run retained an operational watchdog-finalization failure, separately from its numerical checks.
+
+**Control models and mechanism.** Built and numerically validated an exact lab-frame simulator using the saved full complex 16-state Hamiltonian and control matrix. Early simultaneous three-tone square pulses populated intermediate states strongly but transferred little logical population. Controlled duration, tone-ablation and phase comparisons supported mirror-related excitation and strongly phase-sensitive coherent dynamics, without uniquely identifying every interference route. The six-state reduction failed strict complex-amplitude validation. Adding states 8 and 9 produced an eight-state surrogate that passed both accepted reference-pulse comparisons, but it later failed the strict complex-amplitude test for the stronger candidate. The rotating-wave approximation also FAILED its registered tests. Gate-performance results therefore use the exact full 16-state lab-frame calculation.
+
+**Coherent-return pulse.** A mirror-balanced three-tone design motivated by the ideal bright-chain coupling ratio `sqrt(3):2:sqrt(3)` achieved coherent endpoint return in the full 16-state model. The first 306.186 ns square candidate produced approximately 96% logical transfer, 3% endpoint leakage and 94.3927% leakage-inclusive lab-frame X fidelity. Replacing the square envelope with `g(t) = 2 sin²(pi*t/T)`, preserving duration, carriers, phases, amplitude coefficients and integrated nominal pulse area, improved all principal gate metrics.
+
+**Best accepted pulse: Task 3O-J**, on the symmetric ACTIVE FAST model with k=180, N4=12 and 16 final states:
+
+| Quantity | Accepted numerical result |
+|---|---:|
+| Duration | 306.1862178478972 ns |
+| Leakage-inclusive lab-frame X fidelity (primary) | 0.963914573 |
+| Bare-energy interaction-frame fidelity (separate convention) | approximately 0.98403368 |
+| Logical transfer, both directions | approximately 98.3339% |
+| Endpoint leakage from logical input 0 / 1 | 1.4196% / 1.4273% |
+| Worst endpoint leakage over arbitrary logical superpositions | 2.245024% |
+| Sampled transient leakage | approximately 75% |
+
+Fidelities use the fixed X=Rx(pi) target in the saved eigenstate gauge, without fitting logical phases or normalizing away leakage. The higher interaction-frame fidelity is not the primary lab-frame gate fidelity. Large transient occupation followed by low endpoint leakage demonstrates substantial, incomplete coherent return within this numerical model.
+
+**Unsuccessful refinement and bounded robustness.** A fixed high-carrier detuning of −84.9353 kHz worsened performance and increased logical-input imbalance. The bounded optimizer attempted six evaluations: five completed and passed numerical checks; the sixth stopped under memory-pressure safeguards. No completed feasible optimization trial improved Task 3O-J. The search was incomplete, did not explore all control coordinates and establishes no local or global optimum.
+
+After memory recovery, all six independent full 16-state robustness cases passed numerical acceptance: common amplitude ±0.5%, middle amplitude ±0.5%, and high-carrier frequency ±10 kHz. Worst observed lab-frame fidelity was 0.963686411, a maximum decrease of 0.000228162 (approximately 0.022816 percentage points). Maximum basis-input endpoint leakage was 1.629964%; maximum arbitrary-logical-input leakage was 2.319230%. Common amplitude scaling caused the largest fidelity loss; high-carrier offsets caused the largest transfer imbalance and leakage redistribution. These results establish limited numerical control robustness over the tested intervals, not general experimental tolerances. A small gain in one robustness sample does not replace Task 3O-J as the accepted reference pulse.
+
+**Scientific limits.** The 96.39% result applies to the current symmetric ACTIVE 16-state numerical model with exploratory `grid_phi` control. Stage-1 retention, full spatial-basis convergence, the physical microwave-drive operator and calibration, model-parameter uncertainty, asymmetric-device gate behavior, and experimental decoherence/hardware errors remain unresolved. This is not an experimentally validated gate or a prediction of achievable physical-device fidelity. Historical LEGACY convergence results and HOLD decisions are preserved and must not be transferred to ACTIVE.
+
+Supporting evidence is saved **locally**, not published by this log-only update, under `research/sandbox/`: `active_stage1_diagnosis_2026_11_15_3c/`, `active_retained_ritz_2026_11_15_3d/`, `active_generalized_metric_2026_11_15_3e/`, `active_N4_tail_2026_11_15_3h/`, `active_retention_2026_11_15_3l/`, `active_driven_simulator_2026_11_15_3oa/`, `active_six_state_design_2026_11_15_3oh/`, `active_eight_state_validation_2026_11_15_3oh2/`, `active_return_design_2026_11_15_3oh3/`, `active_full16_candidate_2026_11_15_3oi/`, `active_smooth_envelope_2026_11_15_3oj/`, `active_high_detuning_2026_11_15_3ok/`, `active_bounded_optimization_2026_11_15_3ol/` and `active_robustness_retry_2026_11_15_3om_r1/`. These directories retain exact configurations, numerical arrays, source hashes, acceptance decisions and resource records.
+
+### Next
+
+Proposed, **not executed**: test the identical accepted Task 3O-J pulse on the existing k=160 and k=180 parent models at N4=12, with consistent eigenstate tracking and gauge conventions. This is a retained-basis sensitivity test, not proof of convergence. Afterward, prioritize model convergence and identification of the physical drive operator before further optimization or claims about asymmetric devices. No Task 3O-N calculation was launched as part of closing this work block.
+
+### Questions for Thomas
+
+1. Does `grid_phi = theta3 + theta2/2` correspond to the intended experimental microwave-control coordinate, or is a different physical drive operator required?
+2. What frequency, coupling and logical-phase accuracy should we require for a roughly 306 ns gate, given the unresolved retained-basis sensitivity?
+3. Should we prioritize the existing k=160/180 fixed-pulse comparison or pursue larger-parent and spatial-convergence studies using Lawrencium?
+
+## Work Block — 2026-11-16
+
+**Completed:** Extended fixed-pulse ACTIVE symmetric four-mode validation through Stage-1 k=280 and 40 final states. The unchanged 306.186 ns smooth three-tone `grid_phi` pulse retains coherent return after approximately 75% transient leakage. At k=280, N2=N3=61, N4=12 and 40 final levels, leakage-inclusive lab-frame X fidelity is **0.964583652**, logical transfer is approximately **98.406%**, and worst-case superposition leakage is **2.203957%**.
+
+Final-level truncation proved important: expanding 16→32 levels reversed the apparent k=240→260 fidelity trend. At 40 levels, k=260→280 changes fidelity by **+0.000116962**; at k=280, 32→40 changes it by **−0.000014002**. The N4=12→14 check at k=240 produced only a **4.36×10⁻⁷** fidelity change. State, parity, gauge and cluster checks supported the accepted calculations, but carrier shifts remain around **37 kHz** and sensitive doublets fluctuate. **Convergence is not established.**
+
+The N2=N3=71 spatial checkpoint was not launched: memory feasibility under the unchanged **2.5 GiB RSS ceiling** was unproven. Source inspection identified overlapping SuperLU factor-export allocations. A sandbox prototype confirmed that `lu.nnz` does not reproduce the required exact export-derived L/U diagnostics. No production memory modification was accepted.
+
+**Next:** Validate a diagnostic-preserving LU lifecycle improvement or use appropriately provisioned external compute for spatial convergence. Retained-basis and spatial convergence, physical microwave-drive calibration, asymmetry and decoherence remain unresolved. Evidence is retained locally under `research/sandbox/`, not included in this log-only commit.
+
+### Questions for Thomas
+
+1. Can we use Lawrencium for the N=71 spatial-convergence calculation while preserving the full solver diagnostics?
+2. Is `grid_phi = theta3 + theta2/2` the intended physical microwave-control coordinate, and what numerical error targets should govern gate validation?
+
+### Note for Thomas — November 17, 2026 | Friday Meeting
+
+**Current computational limitation:** Our local Stage-1 solver has an unchanged **2.5 GiB process-memory ceiling**. The ACTIVE N=61 calculation reached 1.731 GiB sampled RSS, while the proposed N=71 calculation has estimated requirements of 2.529–2.946 GiB depending on memory-accounting assumptions. These are estimates, not measured N=71 requirements. We have not established enough headroom to execute safely.
+
+**What we need to simulate:** We need to compare the ACTIVE symmetric four-mode model at N2=N3=61 versus 71, keeping k=280, N4=12, 40 final levels, physical parameters, spatial domains and the three-tone pulse unchanged. This will test how spatial resolution affects energy levels, control couplings, logical gate fidelity and leakage. Our current 96.46% simulated X fidelity is not yet spatially converged.
+
+**Why external computing is needed:** LU factorization and diagnostic extraction create substantial simultaneous memory allocations. We improved object cleanup without changing numerical results, but the dominant memory peak remains. Running this experiment on Lawrencium would let us evaluate spatial convergence with an appropriately provisioned memory allocation, once the ACTIVE runner and execution environment are validated.
+
+**Question for Friday:** Could we use your Lawrencium allocation for this simulation? What access, computing resources, software environment and job-submission procedure would we need?
+
+An ACTIVE-71 handoff specification has been prepared locally, but it is not yet ready for execution.
+
+---
+
+## Work Block — 2026-11-17
+
+**Completed:** Continued validating the ACTIVE symmetric four-mode three-tone X gate at k=280, N4=12 and 40 final levels. The accepted baseline has **96.4584% leakage-inclusive lab-frame X fidelity** and **2.204% worst-case logical leakage**. Tone-ablation tests confirmed that all three tones are necessary for the observed logical transfer with the unchanged pulse; coherent return persists after approximately 75% transient leakage.
+
+Middle-tone phase perturbations of ±0.10 rad reversed logical-input transfer imbalance and increased worst-case leakage to approximately **4.39%**. Increasing middle-tone amplitude by 1% modestly improved fidelity to **96.4730%**, with balanced transfer. The planned −1% test did not run: available memory was **4.845 GiB**, below the unchanged **5 GiB admission minimum**. No optimum is established.
+
+Validated a narrow LU memory-lifecycle improvement with 15 passing regression tests and exact diagnostic preservation. The dominant factor-export memory peak remains unresolved. ACTIVE N=71 spatial convergence is still blocked locally under the **2.5 GiB process-RSS ceiling**. Prepared a reproducible external-compute handoff for Thomas's review, **not yet ready for execution**. Stage-1 and spatial convergence, physical drive calibration and asymmetric-device behavior remain unresolved.
+
+**Next:** After restoring memory headroom, complete the pending 0.99× middle-amplitude test. Discuss spatial-convergence priorities and Lawrencium access with Thomas on Friday.
+
+### Questions for Thomas
+
+1. Does the observed three-tone coherent-return mechanism align with the intended physical control scheme, and is `grid_phi` the appropriate microwave-drive operator?
+2. What numerical accuracy should we require for gate validation before proceeding toward asymmetric-device control?
+
+## Work Block — 2026-11-23
+
+**Completed:** Extended ACTIVE symmetric four-mode gate validation using the saved k=260/280 parents. At 40 final levels, increasing middle-tone amplitude by 1% improved lab-frame X fidelity by **0.0001510** (k=260) and **0.0001464** (k=280). The amplitude-response slopes and curvatures agreed closely, with changes concentrated in intermediate states 2, 3, 10 and 11. These remain finite-model results, not optimized or converged physical-gate predictions.
+
+**Major finding:** Final-level extension exposed a significant omitted leakage channel. At k=280, increasing from 40→48 final levels reduced lab X fidelity from **0.964583652 to 0.953825128** and increased worst-case logical leakage from **2.204% to 4.432%**. Extending 48→56 levels changed fidelity by only **+1.06×10⁻⁶**, confirming persistence through that extension, without proving convergence. Newly included state 42 retains approximately **1.05% endpoint population**. The parity-allowed 11↔42 coupling has high-tone detuning **−0.104810 MHz** and complex matrix element **−0.182957−0.175952i**. This is a plausible near-resonant leakage route, not yet causally isolated.
+
+The coherent-return mechanism persists, but **40 levels are inadequate for quantitative control-improvement claims**. Stage-1 and spatial convergence, the physical microwave-drive mapping and asymmetric-device performance remain unresolved. Evidence is saved locally under `research/sandbox/`.
+
+**Next:** Investigate the 11↔42 leakage mechanism using one bounded, artificial high-tone coupling-suppression diagnostic at 56 levels. This experiment is **proposed only and was NOT executed on November 23**. Establish sufficient model convergence before further pulse optimization.
+
+### Questions for Thomas
+
+1. Should we prioritize validating this newly identified high-energy leakage channel and drive-aware state selection before further gate optimization?
+2. Does the abstract `grid_phi` drive adequately represent the intended microwave-control mechanism, particularly given possible omitted circuit parasitics?
+
+## Work Block — 2026-11-24
+
+**Continued November 25, 2026.**
+
+**Completed:** Investigated the ACTIVE symmetric 56-level Gridium three-tone gate. An artificial diagnostic suppressing the high-tone 11↔42 Hermitian coupling recovered 95.60% of the additional fidelity loss introduced by extending from 40 to 56 levels. This strongly supports the coupling as a dominant contributor to higher-state leakage but does not constitute a physical gate improvement.
+
+Physical single-carrier ±1 MHz shifts reduced lab-frame X fidelity from 95.38% to approximately 31.7–32.0%, with severe loss of coherent return. Two independent compensated carrier combinations restored fidelity to approximately 93.3–93.4%, supporting cooperative frequency matching while demonstrating sensitivity to individual detunings and leakage structure.
+
+At 56 levels, a +0.10 rad middle-tone phase perturbation reduced X fidelity from 0.953826 to 0.944510 and produced asymmetric logical transfer, consistent in direction with the earlier 40-level response.
+
+**Conclusion:** The protocol exhibits a dominant higher-state leakage coupling, strong collective frequency sensitivity and phase-dependent coherent return. Full numerical convergence and experimentally calibrated control remain unestablished.
+
+**Next:** Test middle-tone phase −0.10 rad at 56 levels. Not executed during this block.
+
+**Detailed evidence:** [Scientific report, verified figures and numerical comparisons](research/reports/2026-11-24_25_three_tone_control/REPORT.md).
+
+**Status:** CLOSED by MAIN CHAT; November 24 work block continued into November 25.
