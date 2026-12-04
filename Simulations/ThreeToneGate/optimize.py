@@ -46,6 +46,12 @@ OUT = ladder.ROOT / 'Figures' / 'ThreeToneGate' / 'pulses'
 _WORKER_PROBLEMS = None
 
 
+def _worker_init(problems):
+    """Spawned worker: single-threaded BLAS (the parallelism is over samples)."""
+    global _WORKER_PROBLEMS
+    _WORKER_PROBLEMS = problems
+
+
 def _worker_eval(args):
     i, param, x = args
     r, g = _WORKER_PROBLEMS[i].fidelity_and_grad(param, x)
@@ -85,18 +91,27 @@ class Objective:
                             metric=metric))
         self.penalty = penalty
         self.nfev = 0
+        self._last = None
         self.pool = None
         workers = min(int(workers), len(self.problems))
         if workers > 1:
-            #fork after the problems are built so every worker inherits them
+            #spawn (not fork: forking after BLAS is initialised can deadlock) with
+            #one BLAS thread per worker so workers x threads <= cores
             import multiprocessing as mp
-            global _WORKER_PROBLEMS
-            _WORKER_PROBLEMS = self.problems
-            self.pool = mp.get_context('fork').Pool(workers)
+            for v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS',
+                      'VECLIB_MAXIMUM_THREADS'):
+                os.environ[v] = '1'
+            self.pool = mp.get_context('spawn').Pool(
+                workers, initializer=_worker_init, initargs=(self.problems,))
 
     def amp_names(self):
         return [i for i, nm in enumerate(self.param.names)
                 if nm[0] in 'ab' or nm.startswith('beta')]
+
+    def cached_cost(self, x):
+        if self._last is not None and np.array_equal(self._last[0], x):
+            return self._last[1]
+        return self(x)[0]
 
     def __call__(self, x):
         self.nfev += 1
@@ -119,6 +134,7 @@ class Objective:
             idx = self.amp_names()
             cost += self.penalty * np.sum(x[idx] ** 2)
             grad[idx] += 2 * self.penalty * x[idx]
+        self._last = (np.array(x, copy=True), cost)
         return cost, grad
 
     def evaluate(self, x):
@@ -163,16 +179,27 @@ def theory_seed(model, param, scales=(0.5, 1.0, 1.5, 2.0, 3.0, 4.0),
     return found[0] if top == 1 else found[:top]
 
 
-def optimise(obj, x0, maxiter=300, log=print):
+def _print(msg):
+    print(msg, flush=True)
+
+
+def optimise(obj, x0, maxiter=300, log=_print, checkpoint=None):
+    """L-BFGS-B; the callback reuses the cached last evaluation (no extra solve)
+    and, if ``checkpoint`` is a path, writes the current iterate every 5 steps."""
     t = time.time()
     hist = []
 
     def cb(xk):
-        c, _ = obj(xk)
+        c = obj.cached_cost(xk)
         hist.append(1 - c)
-        if len(hist) % 10 == 0:
+        if len(hist) % 5 == 0:
             log('  it %d  <F> %.6f  (%.0f s)' % (len(hist), 1 - c, time.time() - t))
+            if checkpoint is not None:
+                Path(checkpoint).write_text(json.dumps(dict(
+                    it=len(hist), F=1 - c, x=np.asarray(xk).tolist(), history=hist)))
 
+    if checkpoint is not None:
+        Path(checkpoint).parent.mkdir(parents=True, exist_ok=True)
     r = minimize(obj, x0, jac=True, method='L-BFGS-B', callback=cb,
                  options=dict(maxiter=maxiter, gtol=1e-9, ftol=1e-12))
     return r.x, hist, r
@@ -210,8 +237,9 @@ def run_sin2(rungs, T, nlev, offsets, tag, maxiter, nseeds=6, dt=0.01, init=None
     obj = Objective(models, param, offsets_MHz=offsets, dt=dt, workers=workers)
     print('%d samples, %d workers' % (len(obj.problems), workers), flush=True)
     best = None
-    for q in seeds:
-        x, hist, r = optimise(obj, q[2], maxiter=maxiter, log=lambda *a: None)
+    for i, q in enumerate(seeds):
+        x, hist, r = optimise(obj, q[2], maxiter=maxiter,
+                              checkpoint=OUT / ('%s.seed%d.ckpt.json' % (tag, i)))
         print('  seed %s phi %.2f -> <F> %.6f (%.0f s)' % (q[3], q[4], 1 - r.fun,
                                                           time.time() - t), flush=True)
         if best is None or r.fun < best[2].fun:
@@ -251,7 +279,7 @@ def run_rich(rungs, T, nlev, offsets, tag, maxiter, init, nfourier, penalty, see
                     workers=workers)
     c0, _ = obj(x0)
     print('start <F>=%.6f' % (1 - c0))
-    x, hist, r = optimise(obj, x0, maxiter=maxiter)
+    x, hist, r = optimise(obj, x0, maxiter=maxiter, checkpoint=OUT / ('%s.ckpt.json' % tag))
     rows = obj.evaluate(x)
     print('opt <F>=%.6f nfev=%d' % (np.mean([q['F'] for q in rows]), obj.nfev))
     for q in rows:
