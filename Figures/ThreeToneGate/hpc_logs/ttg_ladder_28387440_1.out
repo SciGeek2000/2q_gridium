@@ -1,0 +1,28 @@
+host n0047.lr7 job 28388404 task 1 rung base nlev 80
+rung base {'n1max': 5, 'N2': 81, 'L2': 22.0, 'N3': 81, 'L3': 26.0, 'N4': 8, 'nkeep': 160}
+levels MHz [0.0, 0.1168, 2550.733, 2550.8057, 3912.0284, 3912.0328, 5002.8095, 5004.713, 5063.3838, 5063.6315, 5496.5897, 5497.1291, 6187.8821, 6189.2818, 6608.8136, 6608.8211]
+top level 14.252 GHz, Stage-1 span 24.322 GHz, parity defect 7.35e-14, 410 s
+path {"L": {"f_MHz": 2550.73303067304, "absG": 2.9606232257348837}, "M": {"f_MHz": 2945.8567107284034, "absG": 1.0189401768369162}, "H": {"f_MHz": 5496.472960593083, "absG": 1.2253210869171238}, "Lm": {"f_MHz": 2550.6888953963908, "absG": 2.9605182670392898}, "Mm": {"f_MHz": 2946.3234067839217, "absG": 1.0184012721350542}, "Hm": {"f_MHz": 5497.129082988673, "absG": 1.225239208777178}, "f01_MHz": 0.11678080836041715, "mismatch_MHz": 0.1167808083600903}
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -m Simulations.ThreeToneGate.ladder run --rung base --nlev 80"
+	User time (seconds): 8893.58
+	System time (seconds): 5.72
+	Percent of CPU this job got: 527%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 28:08.58
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 2934684
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4519
+	Minor (reclaiming a frame) page faults: 572975
+	Voluntary context switches: 22603
+	Involuntary context switches: 151668
+	Swaps: 0
+	File system inputs: 362600
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,15 @@
+# Interim stage 2/3 on the base rung (nlev 40 converged to ~1e-3 against 64), carrier offsets 0, +-0.3 MHz.
+# sin^2 T scan, theory seeds plus a warm start from the local base pulse
+sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 150 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T150
+sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 200 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T200
+sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 250 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T250
+sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 306.19 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T306
+sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 400 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T400
+sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 500 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T500
+# rich (DRAG + Fourier) multi-start from the base pulse at Emiliano's T
+rich --rungs base --nlev 40 --offsets 0,0.3 --T 306.19 --nfourier 2 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich2_base_T306_s0
+rich --rungs base --nlev 40 --offsets 0,0.3 --T 306.19 --nfourier 3 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich3_base_T306_s0
+rich --rungs base --nlev 40 --offsets 0,0.3 --T 306.19 --nfourier 3 --seed 1 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich3_base_T306_s1
+rich --rungs base --nlev 40 --offsets 0,0.3 --T 306.19 --nfourier 3 --seed 2 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich3_base_T306_s2
+rich --rungs base --nlev 40 --offsets 0,0.3 --T 200 --nfourier 3 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich3_base_T200_s0
+rich --rungs base --nlev 40 --offsets 0,0.3 --T 200 --nfourier 3 --seed 1 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich3_base_T200_s1

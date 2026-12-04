@@ -1,0 +1,17 @@
+# Stage 3: robust objective over the nkeep-converging rungs (k240, k320, best), nlev 56
+# (levels 40-48 give a coherent Stark error: nlev 40 is NOT converged on best),
+# carrier offsets 0 and +-0.3 MHz (common and anti-correlated): 9 samples per objective.
+# Submit with --cpus-per-task=9 --mem=24G.
+sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 150 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_sin2_T150
+sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 200 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T200.json --tag robust_sin2_T200
+sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 250 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T250.json --tag robust_sin2_T250
+sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 306.19 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T306.json --tag robust_sin2_T306
+sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 120 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_sin2_T120
+sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 100 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_sin2_T100
+# rich (DRAG + 2-3 Fourier terms), warm-started without perturbation (perturbed starts were worse in stage 2)
+rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 150 --nfourier 2 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_rich2_T150
+rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 200 --nfourier 2 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T200.json --tag robust_rich2_T200
+rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 250 --nfourier 2 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T250.json --tag robust_rich2_T250
+rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 150 --nfourier 3 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_rich3_T150
+rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 120 --nfourier 3 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_rich3_T120
+rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 100 --nfourier 3 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_rich3_T100

@@ -1,0 +1,57 @@
+host n0069.lr7 job 28389488 task 2
+args: sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 250 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T250
+seed scan 773 s; top seeds (F, leak, areas/pi, phi_H):
+   nan nan init nan
+   0.8801 0.1271 (1.5, 3.0, 4.0) -3.14
+   0.7859 0.2170 (3.0, 1.0, 4.0) -3.14
+   0.7416 0.2351 (4.0, 1.0, 3.0) 0.00
+   0.7362 0.3463 (0.5, 2.0, 1.5) -3.14
+   0.7303 0.3549 (1.5, 1.5, 3.0) -3.14
+   0.7191 0.3193 (1.0, 4.0, 2.0) -3.14
+3 samples, 4 workers
+  seed init phi nan -> <F> 0.986438 (3115 s)
+  seed (1.5, 3.0, 4.0) phi -3.14 -> <F> 0.998344 (6721 s)
+  seed (3.0, 1.0, 4.0) phi -3.14 -> <F> 0.971027 (7932 s)
+  seed (4.0, 1.0, 3.0) phi 0.00 -> <F> 0.971027 (11100 s)
+  seed (0.5, 2.0, 1.5) phi -3.14 -> <F> 0.919216 (13013 s)
+  seed (1.5, 1.5, 3.0) phi -3.14 -> <F> 0.998965 (16217 s)
+  seed (1.0, 4.0, 2.0) phi -3.14 -> <F> 0.998013 (19925 s)
+opt <F>=0.998952  nfev=1134
+   {'model': 'base', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9990138605773652, 'F_vz': 0.999031197837513, 'leak': 0.00011574287006274363, 'rel_phase': 0.010206439333651278}
+   {'model': 'base', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.998217296184876, 'F_vz': 0.9982185843491775, 'leak': 0.00012136199998185696, 'rel_phase': 0.0027837824294462458}
+   {'model': 'base', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9996260107415744, 'F_vz': 0.9996462128282811, 'leak': 0.00010892399433973048, 'rel_phase': -0.011012358212419523}
+{
+"a1_L": 7.5502251279627,
+"delta_L": 23.614894832169526,
+"phi_L": 0.20631464716993342,
+"a1_M": 28.446487125875652,
+"delta_M": -0.7864946935613676,
+"phi_M": 0.22131349654601115,
+"a1_H": 16.02615294176224,
+"delta_H": 24.184964825041643,
+"phi_H": -3.355412760773905
+}
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/ThreeToneGate/pulses/sin2_base_T250.json
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.optimize sin2 --rungs base --nlev 40 --offsets 0,0.3 --T 250 --nseeds 6 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag sin2_base_T250"
+	User time (seconds): 37066.45
+	System time (seconds): 325.03
+	Percent of CPU this job got: 184%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:37:38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 724916
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 913766
+	Minor (reclaiming a frame) page faults: 16398487
+	Voluntary context switches: 1073447
+	Involuntary context switches: 1435600
+	Swaps: 0
+	File system inputs: 4973808
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

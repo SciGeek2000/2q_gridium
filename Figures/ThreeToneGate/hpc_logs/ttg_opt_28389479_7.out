@@ -1,0 +1,61 @@
+host n0109.lr7 job 28389493 task 7
+args: rich --rungs base --nlev 40 --offsets 0,0.3 --T 306.19 --nfourier 3 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich3_base_T306_s0
+start <F>=0.930776
+  it 10  <F> 0.984653  (524 s)
+  it 20  <F> 0.991008  (2001 s)
+  it 30  <F> 0.992399  (3146 s)
+  it 40  <F> 0.993475  (3717 s)
+  it 50  <F> 0.993941  (4188 s)
+  it 60  <F> 0.994236  (4548 s)
+  it 70  <F> 0.994300  (5025 s)
+  it 80  <F> 0.994369  (5943 s)
+  it 90  <F> 0.994490  (6234 s)
+  it 100  <F> 0.994568  (6784 s)
+  it 110  <F> 0.994580  (7181 s)
+  it 120  <F> 0.994588  (7516 s)
+  it 130  <F> 0.994638  (7935 s)
+  it 140  <F> 0.994659  (8272 s)
+  it 150  <F> 0.994710  (9514 s)
+  it 160  <F> 0.994777  (10306 s)
+  it 170  <F> 0.994867  (10766 s)
+  it 180  <F> 0.995015  (11106 s)
+  it 190  <F> 0.995074  (11504 s)
+  it 200  <F> 0.995150  (12055 s)
+  it 210  <F> 0.995259  (12583 s)
+  it 220  <F> 0.995455  (12922 s)
+  it 230  <F> 0.995503  (13265 s)
+  it 240  <F> 0.995572  (13550 s)
+  it 250  <F> 0.995631  (13850 s)
+  it 260  <F> 0.995680  (14178 s)
+  it 270  <F> 0.995731  (14491 s)
+  it 280  <F> 0.995791  (14812 s)
+  it 290  <F> 0.995862  (15121 s)
+  it 300  <F> 0.995891  (15410 s)
+opt <F>=0.995865 nfev=643
+   {'model': 'base', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9958924604501886, 'F_vz': 0.9959239433722299, 'leak': 0.00018525498711924467, 'rel_phase': -0.013785912591031568}
+   {'model': 'base', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9928632463541649, 'F_vz': 0.9928655690732399, 'leak': 0.0005581540828891857, 'rel_phase': -0.0037528660149048804}
+   {'model': 'base', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9988384483292071, 'F_vz': 0.9988834306683742, 'leak': 0.00028841100778430063, 'rel_phase': 0.016441600257220405}
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/ThreeToneGate/pulses/rich3_base_T306_s0.json
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.optimize rich --rungs base --nlev 40 --offsets 0,0.3 --T 306.19 --nfourier 3 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_lab_local_base_warm.json --tag rich3_base_T306_s0"
+	User time (seconds): 25065.41
+	System time (seconds): 223.99
+	Percent of CPU this job got: 160%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:22:18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 900108
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 290161
+	Minor (reclaiming a frame) page faults: 5637317
+	Voluntary context switches: 412996
+	Involuntary context switches: 179285
+	Swaps: 0
+	File system inputs: 1057056
+	File system outputs: 280
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
