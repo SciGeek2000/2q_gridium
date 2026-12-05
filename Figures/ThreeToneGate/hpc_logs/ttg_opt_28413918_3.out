@@ -1,0 +1,133 @@
+host n0069.lr7 job 28413924 task 3
+args: sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 306.19 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T306.json --tag robust_sin2_T306
+seed scan 1042 s; top seeds (F, leak, areas/pi, phi_H):
+   nan nan init nan
+   0.9512 0.0672 (1.0, 3.0, 1.0) -3.14
+   0.9308 0.1144 (3.0, 1.0, 4.0) -3.14
+   0.8860 0.1809 (4.0, 1.0, 3.0) 0.00
+   0.8853 0.1812 (4.0, 1.5, 3.0) -2.36
+9 samples, 9 workers
+  it 5  <F> 0.997106  (193 s)
+  it 10  <F> 0.997109  (310 s)
+  it 15  <F> 0.997132  (425 s)
+  it 20  <F> 0.997132  (597 s)
+  it 25  <F> 0.997138  (751 s)
+  it 30  <F> 0.997144  (904 s)
+  it 35  <F> 0.997145  (1038 s)
+  it 40  <F> 0.997165  (1505 s)
+  it 45  <F> 0.997172  (1654 s)
+  it 50  <F> 0.997172  (1759 s)
+  it 55  <F> 0.997187  (2212 s)
+  it 60  <F> 0.997192  (2378 s)
+  it 65  <F> 0.997195  (2498 s)
+  it 70  <F> 0.997245  (2665 s)
+  it 75  <F> 0.997251  (2809 s)
+  it 80  <F> 0.997251  (3117 s)
+  seed init phi nan -> <F> 0.997251 (4483 s)
+  it 5  <F> 0.965383  (162 s)
+  it 10  <F> 0.972085  (274 s)
+  it 15  <F> 0.972724  (381 s)
+  it 20  <F> 0.972726  (487 s)
+  it 25  <F> 0.972730  (625 s)
+  it 30  <F> 0.972954  (790 s)
+  it 35  <F> 0.973996  (925 s)
+  it 40  <F> 0.974816  (1108 s)
+  it 45  <F> 0.974900  (1225 s)
+  it 50  <F> 0.974927  (1342 s)
+  it 55  <F> 0.974929  (1480 s)
+  it 60  <F> 0.974929  (1615 s)
+  seed (1.0, 3.0, 1.0) phi -3.14 -> <F> 0.974929 (6122 s)
+  it 5  <F> 0.930554  (169 s)
+  it 10  <F> 0.950765  (290 s)
+  it 15  <F> 0.965211  (410 s)
+  it 20  <F> 0.968030  (554 s)
+  it 25  <F> 0.970986  (678 s)
+  it 30  <F> 0.972017  (853 s)
+  it 35  <F> 0.972046  (978 s)
+  it 40  <F> 0.972540  (1204 s)
+  it 45  <F> 0.974872  (1381 s)
+  it 50  <F> 0.976793  (1504 s)
+  it 55  <F> 0.978963  (1677 s)
+  it 60  <F> 0.980301  (1803 s)
+  it 65  <F> 0.980854  (1928 s)
+  it 70  <F> 0.981510  (2056 s)
+  it 75  <F> 0.981878  (2180 s)
+  it 80  <F> 0.981885  (2331 s)
+  it 85  <F> 0.981885  (2455 s)
+  seed (3.0, 1.0, 4.0) phi -3.14 -> <F> 0.981885 (8577 s)
+  it 5  <F> 0.951021  (185 s)
+  it 10  <F> 0.958220  (301 s)
+  it 15  <F> 0.967628  (444 s)
+  it 20  <F> 0.968941  (565 s)
+  it 25  <F> 0.973378  (709 s)
+  it 30  <F> 0.973819  (833 s)
+  it 35  <F> 0.973954  (954 s)
+  it 40  <F> 0.975877  (1150 s)
+  it 45  <F> 0.979069  (1297 s)
+  it 50  <F> 0.980313  (1443 s)
+  it 55  <F> 0.981479  (1590 s)
+  it 60  <F> 0.981883  (1764 s)
+  it 65  <F> 0.981885  (1890 s)
+  seed (4.0, 1.0, 3.0) phi 0.00 -> <F> 0.981885 (11056 s)
+  it 5  <F> 0.878310  (178 s)
+  it 10  <F> 0.941179  (304 s)
+  it 15  <F> 0.958449  (428 s)
+  it 20  <F> 0.968570  (548 s)
+  it 25  <F> 0.968745  (669 s)
+  it 30  <F> 0.970172  (812 s)
+  it 35  <F> 0.970428  (980 s)
+  it 40  <F> 0.973951  (1125 s)
+  it 45  <F> 0.975948  (1315 s)
+  it 50  <F> 0.976529  (1457 s)
+  it 55  <F> 0.978591  (1597 s)
+  it 60  <F> 0.978971  (1737 s)
+  it 65  <F> 0.979157  (1877 s)
+  it 70  <F> 0.979261  (1996 s)
+  it 75  <F> 0.979281  (2116 s)
+  it 80  <F> 0.979281  (2260 s)
+  seed (4.0, 1.5, 3.0) phi -2.36 -> <F> 0.979281 (13387 s)
+opt <F>=0.997232  nfev=469
+   {'model': 'k240', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9982020124258791, 'F_vz': 0.9982296191988324, 'leak': 7.137595009947656e-05, 'rel_phase': 0.012887178225769937}
+   {'model': 'k240', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9941423289021576, 'F_vz': 0.9941446464074337, 'leak': 7.991802825648552e-05, 'rel_phase': 0.0037453848748410672}
+   {'model': 'k240', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9994081451686302, 'F_vz': 0.9994364716722236, 'leak': 0.00012340677420396488, 'rel_phase': -0.013042201478961499}
+   {'model': 'k320', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9980388625751608, 'F_vz': 0.9980661216152503, 'leak': 5.453872140710055e-05, 'rel_phase': 0.01280737844317099}
+   {'model': 'k320', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.994489596324425, 'F_vz': 0.9944918595001365, 'leak': 8.559425074914918e-05, 'rel_phase': 0.0037002478631619415}
+   {'model': 'k320', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9993466723505152, 'F_vz': 0.9993740226173937, 'leak': 9.747190881422073e-05, 'rel_phase': -0.01281615645392581}
+   {'model': 'best', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9954995391211373, 'F_vz': 0.9955259258994767, 'leak': 4.315058024342703e-05, 'rel_phase': 0.012624961091090769}
+   {'model': 'best', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9971393170092165, 'F_vz': 0.997141758550438, 'leak': 9.527754792492259e-05, 'rel_phase': 0.0038356082104232274}
+   {'model': 'best', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9988227569764184, 'F_vz': 0.998847448784165, 'leak': 7.827928375891907e-05, 'rel_phase': -0.01218220967332602}
+{
+"a1_L": 3.7015205688291974,
+"delta_L": 14.822471240511284,
+"phi_L": 0.21427279366447097,
+"a1_M": 31.587795134120228,
+"delta_M": 9.517975284648514,
+"phi_M": 0.22615215933550684,
+"a1_H": 16.225757514427695,
+"delta_H": 25.582641634256404,
+"phi_H": -3.361810252756295
+}
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/ThreeToneGate/pulses/robust_sin2_T306.json
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.optimize sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 306.19 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T306.json --tag robust_sin2_T306"
+	User time (seconds): 100310.01
+	System time (seconds): 974.05
+	Percent of CPU this job got: 746%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:46:14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1659324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 321472
+	Minor (reclaiming a frame) page faults: 43014299
+	Voluntary context switches: 496829
+	Involuntary context switches: 3121966
+	Swaps: 0
+	File system inputs: 2501048
+	File system outputs: 1264
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

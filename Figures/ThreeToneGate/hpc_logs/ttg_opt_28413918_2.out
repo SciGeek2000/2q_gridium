@@ -1,0 +1,138 @@
+host n0069.lr7 job 28413923 task 2
+args: sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 250 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T250.json --tag robust_sin2_T250
+seed scan 797 s; top seeds (F, leak, areas/pi, phi_H):
+   nan nan init nan
+   0.9392 0.0795 (1.0, 3.0, 1.0) -3.14
+   0.8728 0.2214 (3.0, 1.0, 4.0) -3.14
+   0.8716 0.2076 (3.0, 1.5, 4.0) 0.79
+   0.8600 0.1430 (4.0, 1.5, 3.0) -0.79
+9 samples, 9 workers
+  it 5  <F> 0.998073  (131 s)
+  it 10  <F> 0.998464  (242 s)
+  it 15  <F> 0.998490  (427 s)
+  it 20  <F> 0.998533  (575 s)
+  it 25  <F> 0.998540  (664 s)
+  it 30  <F> 0.998580  (864 s)
+  it 35  <F> 0.998614  (1019 s)
+  it 40  <F> 0.998628  (1157 s)
+  it 45  <F> 0.998636  (1281 s)
+  it 50  <F> 0.998639  (1484 s)
+  it 55  <F> 0.998705  (1856 s)
+  it 60  <F> 0.998882  (1992 s)
+  it 65  <F> 0.998907  (2119 s)
+  it 70  <F> 0.998910  (2522 s)
+  it 75  <F> 0.998910  (2648 s)
+  it 80  <F> 0.998912  (2738 s)
+  it 85  <F> 0.998913  (2864 s)
+  it 90  <F> 0.998913  (2955 s)
+  it 95  <F> 0.998913  (3082 s)
+  it 100  <F> 0.998914  (3377 s)
+  it 105  <F> 0.998914  (3507 s)
+  seed init phi nan -> <F> 0.998914 (4531 s)
+  it 5  <F> 0.970635  (144 s)
+  it 10  <F> 0.981668  (231 s)
+  it 15  <F> 0.981718  (335 s)
+  it 20  <F> 0.981719  (420 s)
+  it 25  <F> 0.981773  (525 s)
+  it 30  <F> 0.982455  (656 s)
+  it 35  <F> 0.983018  (784 s)
+  it 40  <F> 0.983972  (892 s)
+  it 45  <F> 0.984811  (1001 s)
+  it 50  <F> 0.984890  (1110 s)
+  it 55  <F> 0.984935  (1201 s)
+  it 60  <F> 0.984943  (1293 s)
+  it 65  <F> 0.984943  (1419 s)
+  seed (1.0, 3.0, 1.0) phi -3.14 -> <F> 0.984943 (5951 s)
+  it 5  <F> 0.929687  (123 s)
+  it 10  <F> 0.959464  (216 s)
+  it 15  <F> 0.975941  (328 s)
+  it 20  <F> 0.979791  (442 s)
+  it 25  <F> 0.982014  (553 s)
+  it 30  <F> 0.982184  (645 s)
+  it 35  <F> 0.982301  (738 s)
+  it 40  <F> 0.983646  (870 s)
+  it 45  <F> 0.984981  (1002 s)
+  it 50  <F> 0.986439  (1134 s)
+  it 55  <F> 0.989612  (1269 s)
+  it 60  <F> 0.989708  (1385 s)
+  it 65  <F> 0.989711  (1486 s)
+  seed (3.0, 1.0, 4.0) phi -3.14 -> <F> 0.989711 (7477 s)
+  it 5  <F> 0.889011  (163 s)
+  it 10  <F> 0.957584  (285 s)
+  it 15  <F> 0.972714  (408 s)
+  it 20  <F> 0.981303  (532 s)
+  it 25  <F> 0.981950  (635 s)
+  it 30  <F> 0.981997  (736 s)
+  it 35  <F> 0.982548  (867 s)
+  it 40  <F> 0.984586  (1001 s)
+  it 45  <F> 0.988111  (1115 s)
+  it 50  <F> 0.989220  (1240 s)
+  it 55  <F> 0.989267  (1328 s)
+  it 60  <F> 0.989267  (1432 s)
+  seed (3.0, 1.5, 4.0) phi 0.79 -> <F> 0.989267 (8908 s)
+  it 5  <F> 0.818513  (122 s)
+  it 10  <F> 0.936787  (226 s)
+  it 15  <F> 0.959306  (313 s)
+  it 20  <F> 0.966232  (404 s)
+  it 25  <F> 0.976916  (504 s)
+  it 30  <F> 0.979570  (601 s)
+  it 35  <F> 0.981098  (757 s)
+  it 40  <F> 0.981135  (856 s)
+  it 45  <F> 0.981897  (955 s)
+  it 50  <F> 0.982405  (1053 s)
+  it 55  <F> 0.982862  (1189 s)
+  it 60  <F> 0.983179  (1286 s)
+  it 65  <F> 0.984953  (1489 s)
+  it 70  <F> 0.986347  (1614 s)
+  it 75  <F> 0.988449  (1767 s)
+  it 80  <F> 0.989237  (1890 s)
+  it 85  <F> 0.989670  (1995 s)
+  it 90  <F> 0.989710  (2101 s)
+  it 95  <F> 0.989711  (2207 s)
+  it 100  <F> 0.989711  (2336 s)
+  seed (4.0, 1.5, 3.0) phi -0.79 -> <F> 0.989711 (11265 s)
+opt <F>=0.998905  nfev=497
+   {'model': 'k240', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9994464388119253, 'F_vz': 0.999460160720138, 'leak': 9.016121634865791e-05, 'rel_phase': 0.009077183731272299}
+   {'model': 'k240', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9974821448142496, 'F_vz': 0.9974832797888921, 'leak': 3.191776592432272e-05, 'rel_phase': 0.0026144913630600955}
+   {'model': 'k240', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9997803718508033, 'F_vz': 0.9997924888553475, 'leak': 0.00010670050492694449, 'rel_phase': -0.008527764433023563}
+   {'model': 'k320', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9993486192409399, 'F_vz': 0.9993620156407538, 'leak': 6.314671454744218e-05, 'rel_phase': 0.008969635617324175}
+   {'model': 'k320', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9977976060533114, 'F_vz': 0.9977987039008699, 'leak': 3.5569085854550294e-05, 'rel_phase': 0.0025707620676007842}
+   {'model': 'k320', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9997374288471649, 'F_vz': 0.9997490760313648, 'leak': 5.632272924455753e-05, 'rel_phase': -0.008361128158530174}
+   {'model': 'best', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9980578241280962, 'F_vz': 0.9980709492802702, 'leak': 5.864570012892717e-05, 'rel_phase': 0.008886985907579782}
+   {'model': 'best', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9991235185311965, 'F_vz': 0.999124716132639, 'leak': 5.4843218334781566e-05, 'rel_phase': 0.0026823363013028533}
+   {'model': 'best', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9993714060796322, 'F_vz': 0.999382120492133, 'leak': 5.959010582549208e-05, 'rel_phase': -0.008021542557654051}
+{
+"a1_L": 8.0626153399955,
+"delta_L": 22.291402499671644,
+"phi_L": 0.10966058034905413,
+"a1_M": 24.128437557784153,
+"delta_M": -1.9345826718923347,
+"phi_M": 0.10610994438789827,
+"a1_H": 17.22261876437812,
+"delta_H": 21.322819343540893,
+"phi_H": -3.249512974567977
+}
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/ThreeToneGate/pulses/robust_sin2_T250.json
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.optimize sin2 --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 250 --nseeds 4 --init Figures/ThreeToneGate/pulses/sin2_base_T250.json --tag robust_sin2_T250"
+	User time (seconds): 83138.75
+	System time (seconds): 857.65
+	Percent of CPU this job got: 733%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:10:50
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1362944
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 266054
+	Minor (reclaiming a frame) page faults: 37741647
+	Voluntary context switches: 437792
+	Involuntary context switches: 1043723
+	Swaps: 0
+	File system inputs: 2265864
+	File system outputs: 1336
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

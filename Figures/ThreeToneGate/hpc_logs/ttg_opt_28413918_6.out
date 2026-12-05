@@ -1,0 +1,97 @@
+host n0077.lr7 job 28413927 task 6
+args: rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 150 --nfourier 2 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_rich2_T150
+start <F>=0.472436
+  it 5  <F> 0.636553  (81 s)
+  it 10  <F> 0.858662  (173 s)
+  it 15  <F> 0.881063  (254 s)
+  it 20  <F> 0.904002  (313 s)
+  it 25  <F> 0.911505  (394 s)
+  it 30  <F> 0.924374  (453 s)
+  it 35  <F> 0.929326  (547 s)
+  it 40  <F> 0.935190  (606 s)
+  it 45  <F> 0.942431  (664 s)
+  it 50  <F> 0.946849  (734 s)
+  it 55  <F> 0.950460  (793 s)
+  it 60  <F> 0.954451  (878 s)
+  it 65  <F> 0.955022  (939 s)
+  it 70  <F> 0.956208  (1023 s)
+  it 75  <F> 0.957922  (1094 s)
+  it 80  <F> 0.960572  (1155 s)
+  it 85  <F> 0.961988  (1214 s)
+  it 90  <F> 0.968709  (1298 s)
+  it 95  <F> 0.977071  (1370 s)
+  it 100  <F> 0.978899  (1429 s)
+  it 105  <F> 0.980488  (1501 s)
+  it 110  <F> 0.981218  (1584 s)
+  it 115  <F> 0.981484  (1644 s)
+  it 120  <F> 0.982701  (1716 s)
+  it 125  <F> 0.982878  (1775 s)
+  it 130  <F> 0.984437  (1847 s)
+  it 135  <F> 0.984630  (1918 s)
+  it 140  <F> 0.984749  (1978 s)
+  it 145  <F> 0.984851  (2050 s)
+  it 150  <F> 0.985036  (2109 s)
+  it 155  <F> 0.985550  (2180 s)
+  it 160  <F> 0.986164  (2250 s)
+  it 165  <F> 0.986639  (2322 s)
+  it 170  <F> 0.986825  (2394 s)
+  it 175  <F> 0.987062  (2454 s)
+  it 180  <F> 0.987303  (2514 s)
+  it 185  <F> 0.987465  (2586 s)
+  it 190  <F> 0.987565  (2658 s)
+  it 195  <F> 0.987654  (2719 s)
+  it 200  <F> 0.987781  (2791 s)
+  it 205  <F> 0.987865  (2863 s)
+  it 210  <F> 0.987972  (2935 s)
+  it 215  <F> 0.988185  (2995 s)
+  it 220  <F> 0.988215  (3054 s)
+  it 225  <F> 0.988223  (3125 s)
+  it 230  <F> 0.988247  (3197 s)
+  it 235  <F> 0.988277  (3268 s)
+  it 240  <F> 0.988301  (3328 s)
+  it 245  <F> 0.988317  (3387 s)
+  it 250  <F> 0.988330  (3446 s)
+  it 255  <F> 0.988336  (3506 s)
+  it 260  <F> 0.988342  (3577 s)
+  it 265  <F> 0.988348  (3637 s)
+  it 270  <F> 0.988353  (3717 s)
+  it 275  <F> 0.988355  (3774 s)
+  it 280  <F> 0.988359  (3845 s)
+  it 285  <F> 0.988361  (3904 s)
+  it 290  <F> 0.988363  (3963 s)
+  it 295  <F> 0.988364  (4034 s)
+  it 300  <F> 0.988365  (4093 s)
+opt <F>=0.988364 nfev=346
+   {'model': 'k240', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9864232238490569, 'F_vz': 0.9864251026891165, 'leak': 0.020649414318274655, 'rel_phase': 0.0033816907176320694}
+   {'model': 'k240', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9905158928750453, 'F_vz': 0.9905159400975639, 'leak': 0.013022176669114262, 'rel_phase': 0.0005351517608342084}
+   {'model': 'k240', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9864782283128702, 'F_vz': 0.9864783616287184, 'leak': 0.02402889646742943, 'rel_phase': -0.0009006385864498916}
+   {'model': 'k320', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.9922100709006584, 'F_vz': 0.9922114796529776, 'leak': 0.010453059464141112, 'rel_phase': 0.0029189301107645253}
+   {'model': 'k320', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9927925186519984, 'F_vz': 0.9927925671647104, 'leak': 0.007916685768214051, 'rel_phase': 0.0005415114592656751}
+   {'model': 'k320', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9910260375598177, 'F_vz': 0.9910260815395474, 'leak': 0.012633625742499436, 'rel_phase': -0.0005160962836958682}
+   {'model': 'best', 'offsets_MHz': [0.0, 0.0, 0.0], 'F': 0.983204080206547, 'F_vz': 0.9832057545260158, 'leak': 0.026577255771654262, 'rel_phase': 0.003196886735531637}
+   {'model': 'best', 'offsets_MHz': [0.3, 0.3, 0.3], 'F': 0.9873905571556403, 'F_vz': 0.9873908642064838, 'leak': 0.010481888294613275, 'rel_phase': 0.001367572677726736}
+   {'model': 'best', 'offsets_MHz': [0.3, 0.3, -0.3], 'F': 0.9852378286133127, 'F_vz': 0.9852378293809444, 'leak': 0.02088619124643986, 'rel_phase': 6.839653875754392e-05}
+wrote /global/scratch/users/taersevim/2q_gridium/Figures/ThreeToneGate/pulses/robust_rich2_T150.json
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.optimize rich --rungs k240,k320,best --nlev 56 --offsets 0,0.3 --T 150 --nfourier 2 --seed 0 --init Figures/ThreeToneGate/pulses/sin2_base_T150.json --tag robust_rich2_T150"
+	User time (seconds): 36345.96
+	System time (seconds): 300.66
+	Percent of CPU this job got: 869%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:10:16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 845676
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 79206
+	Minor (reclaiming a frame) page faults: 3417531
+	Voluntary context switches: 144895
+	Involuntary context switches: 497777
+	Swaps: 0
+	File system inputs: 710232
+	File system outputs: 1184
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
