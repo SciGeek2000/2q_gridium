@@ -1,0 +1,690 @@
+{
+  "DEC05_B_baseline": {
+    "counts": {
+      "passed": 13,
+      "failure": 12,
+      "error": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "test_phase_and_permutation[phases0-ordering0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases1-ordering1]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_phase_and_permutation[phases2-ordering2]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases3-ordering3]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases4-ordering4]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_multistep_complex_ring_assignment",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[tie]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[tiny]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[wrong_parity]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_parity_rotation_keeps_diagonal_eigenbasis[0.0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_parity_rotation_keeps_diagonal_eigenbasis[0.0004]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_weak_logical_gauge_requires_explicit_target[0.0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_weak_logical_gauge_requires_explicit_target[(1e-14+1e-14j)]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_covariant_control_metrics[False]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_covariant_control_metrics[True]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_four_mode_overlap_orientation",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_positive_G01_does_not_redefine_an_explicit_target",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "failure"
+      },
+      {
+        "name": "test_grape_gradient_matches_finite_difference",
+        "module": "Tests.three_tone_gate_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_lab_grape_gradient_and_cfm4_agreement",
+        "module": "Tests.three_tone_gate_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_rwa_matches_lab_for_weak_drive",
+        "module": "Tests.three_tone_gate_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_avoided_crossing_keeps_adiabatic_labels",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_opposite_parity_levels_cross",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_fock_overlap_identity_and_unitarity",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_hermite_functions_are_orthonormal",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_with_caps_maps_zero_cross_capacitance_to_infinite_eC",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      }
+    ]
+  },
+  "DEC05_B_post_repair": {
+    "counts": {
+      "passed": 25,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "test_phase_and_permutation[phases0-ordering0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases1-ordering1]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases2-ordering2]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases3-ordering3]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases4-ordering4]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_multistep_complex_ring_assignment",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[tie]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[tiny]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[wrong_parity]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_parity_rotation_keeps_diagonal_eigenbasis[0.0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_parity_rotation_keeps_diagonal_eigenbasis[0.0004]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_weak_logical_gauge_requires_explicit_target[0.0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_weak_logical_gauge_requires_explicit_target[(1e-14+1e-14j)]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_covariant_control_metrics[False]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_covariant_control_metrics[True]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_four_mode_overlap_orientation",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_positive_G01_does_not_redefine_an_explicit_target",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_grape_gradient_matches_finite_difference",
+        "module": "Tests.three_tone_gate_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_lab_grape_gradient_and_cfm4_agreement",
+        "module": "Tests.three_tone_gate_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_rwa_matches_lab_for_weak_drive",
+        "module": "Tests.three_tone_gate_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_avoided_crossing_keeps_adiabatic_labels",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_opposite_parity_levels_cross",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_fock_overlap_identity_and_unitarity",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_hermite_functions_are_orthonormal",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_with_caps_maps_zero_cross_capacitance_to_infinite_eC",
+        "module": "Tests.ideal_to_four_mode_tracking_test",
+        "status": "passed"
+      }
+    ]
+  },
+  "DEC05_B_deselected_physical_tests": 2,
+  "DEC05_E": {
+    "counts": {
+      "passed": 28,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0
+    },
+    "cases": [
+      {
+        "name": "test_independent_junctions[0-0]",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_independent_junctions[0.05-0]",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_independent_junctions[0--0.05]",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_independent_junctions[0.05-0.05]",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_independent_junctions[0.05--0.05]",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_independent_junctions[-0.033-0.012]",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_zero_asymmetry_and_frozen_pulse",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_recalibration_masks_and_metrics",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_gauge_covariance_with_logical_swap",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_waveform_metric_matches_direct_quadrature",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_ambiguous_and_missing_physical_reference",
+        "module": "Tests.asymmetry_sensitivity_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases0-ordering0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases1-ordering1]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases2-ordering2]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases3-ordering3]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_phase_and_permutation[phases4-ordering4]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_multistep_complex_ring_assignment",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[tie]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[tiny]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_ambiguous_assignment_is_not_used[wrong_parity]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_parity_rotation_keeps_diagonal_eigenbasis[0.0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_parity_rotation_keeps_diagonal_eigenbasis[0.0004]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_weak_logical_gauge_requires_explicit_target[0.0]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_weak_logical_gauge_requires_explicit_target[(1e-14+1e-14j)]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_covariant_control_metrics[False]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_covariant_control_metrics[True]",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_four_mode_overlap_orientation",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      },
+      {
+        "name": "test_positive_G01_does_not_redefine_an_explicit_target",
+        "module": "Tests.phase_covariant_tracking_test",
+        "status": "passed"
+      }
+    ]
+  },
+  "B_diagnostics": {
+    "ring_assignment": [
+      {
+        "indices": [
+          [
+            1,
+            3,
+            11,
+            0
+          ],
+          [
+            0,
+            4,
+            9,
+            1
+          ]
+        ],
+        "min_overlap": 0.9999999999999999,
+        "max_competitor": 0.0,
+        "operator_error": 1.831026719408895e-15
+      }
+    ],
+    "ambiguity": [
+      {
+        "kind": "tie",
+        "proposed": [
+          0
+        ],
+        "overlap": [
+          0.7071067811865475
+        ],
+        "competitors": [
+          1.0
+        ],
+        "reasons": [
+          "competing same-parity overlap"
+        ]
+      },
+      {
+        "kind": "tiny",
+        "proposed": [
+          0
+        ],
+        "overlap": [
+          0.0
+        ],
+        "competitors": [
+          0.0
+        ],
+        "reasons": [
+          "vanishing overlap"
+        ]
+      },
+      {
+        "kind": "wrong_parity",
+        "proposed": [
+          0
+        ],
+        "overlap": [
+          1.0
+        ],
+        "competitors": [
+          0.0
+        ],
+        "reasons": [
+          "no complete same-parity assignment"
+        ]
+      }
+    ],
+    "eigenbasis": [
+      {
+        "split_GHz": 0.0,
+        "orthogonality": 4.677050100851671e-16,
+        "hermiticity": 2.3286976938728844e-48,
+        "residual": 8.881784197001252e-16,
+        "diagonality": 1.5911644087124561e-15,
+        "parity": [
+          -0.9999999999999996,
+          0.9999999999999996,
+          1.0
+        ]
+      },
+      {
+        "split_GHz": 0.0004,
+        "orthogonality": 4.440892098500626e-16,
+        "hermiticity": 4.440892098500137e-20,
+        "residual": 1.2560739669470201e-15,
+        "diagonality": 1.7764012483212358e-15,
+        "parity": [
+          2.465190328815662e-32,
+          -2.465190328815662e-32,
+          1.0
+        ]
+      }
+    ],
+    "control_invariance": [
+      {
+        "swap_logical": false,
+        "F": 2.220446049250313e-16,
+        "F_vz": 0.0,
+        "leak": 6.938893903907228e-18,
+        "population": 2.220446049250313e-16,
+        "fixed_target_error": 0.6020248891105255,
+        "nominal_F": 0.9615620915333721,
+        "nominal_F_vz": 0.9760910936468624,
+        "nominal_leakage": 0.04762416839001829
+      },
+      {
+        "swap_logical": true,
+        "F": 0.0,
+        "F_vz": 0.0,
+        "leak": 6.938893903907228e-18,
+        "population": 0.0,
+        "fixed_target_error": 0.6329584564978521,
+        "nominal_F": 0.9615620915333721,
+        "nominal_F_vz": 0.9760910936468624,
+        "nominal_leakage": 0.04762416839001829
+      }
+    ]
+  },
+  "B_general_degenerate_basis": {
+    "errors": {
+      "strict_fidelity": 4.440892098500626e-16,
+      "virtual_Z_fidelity": 4.440892098500626e-16,
+      "worst_leakage": 2.7755575615628914e-17,
+      "logical_populations": 4.440892098500626e-16,
+      "exact_degenerate_H_diagonality": 0.0,
+      "G_hermiticity": 3.5143709820456035e-17
+    },
+    "split_H_off_diagonal_GHz": 0.0002
+  },
+  "E_diagnostics": {
+    "sensitivity": {
+      "F": 0.8133333333333335,
+      "F_vz": 0.8133333333333335,
+      "leak": 0.36,
+      "rel_phase": -0.0,
+      "carrier_change_from_A_MHz": [
+        0.9999999999998899,
+        -4.0000000000000036,
+        -3.0000000000001137
+      ],
+      "carrier_change_from_B_MHz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relative_peak_change": [
+        0.10000000000000009,
+        0.10000000000000009,
+        0.10000000000000009
+      ],
+      "waveform_difference_from_A": 1.7684231446463143,
+      "waveform_difference_from_B": 0.09999999999999748,
+      "ring_shift_MHz": {
+        "primary": [
+          0.9999999999998899,
+          -4.0000000000000036,
+          -3.0000000000001137
+        ],
+        "mirror": [
+          2.0000000000000018,
+          1.9999999999997797,
+          3.9999999999995595
+        ]
+      },
+      "coupling_magnitude_change": {
+        "primary": [
+          0.1499999999999999,
+          0.0,
+          0.0
+        ],
+        "mirror": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "mirror_minus_primary_MHz": [
+        1.000000000000112,
+        5.999999999999783,
+        1006.9999999999997
+      ],
+      "tracking": {
+        "evidence_kind": "synthetic",
+        "reference_acceptance_id": null,
+        "min_overlap": 1.0,
+        "max_competitor_ratio": 0.0,
+        "endpoint_assignment": [
+          1,
+          0,
+          3,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          10
+        ]
+      }
+    },
+    "gauge_errors": {
+      "F": 5.551115123125783e-16,
+      "F_vz": 3.3306690738754696e-16,
+      "leak": 5.551115123125783e-17
+    },
+    "ring_assignment": {
+      "indices": [
+        [
+          1,
+          3,
+          11,
+          0
+        ],
+        [
+          0,
+          4,
+          9,
+          1
+        ]
+      ],
+      "min_overlap": 0.9999999999999999,
+      "max_competitor": 0.0,
+      "operator_error": 1.831026719408895e-15
+    },
+    "ambiguity": {
+      "kind": "wrong_parity",
+      "proposed": [
+        0
+      ],
+      "overlap": [
+        1.0
+      ],
+      "competitors": [
+        0.0
+      ],
+      "reasons": [
+        "no complete same-parity assignment"
+      ]
+    },
+    "eigenbasis": {
+      "split_GHz": 0.0004,
+      "orthogonality": 4.440892098500626e-16,
+      "hermiticity": 4.440892098500137e-20,
+      "residual": 1.2560739669470201e-15,
+      "diagonality": 1.7764012483212358e-15,
+      "parity": [
+        2.465190328815662e-32,
+        -2.465190328815662e-32,
+        1.0
+      ]
+    },
+    "control_invariance": {
+      "swap_logical": true,
+      "F": 0.0,
+      "F_vz": 0.0,
+      "leak": 6.938893903907228e-18,
+      "population": 0.0,
+      "fixed_target_error": 0.6329584564978521,
+      "nominal_F": 0.9615620915333721,
+      "nominal_F_vz": 0.9760910936468624,
+      "nominal_leakage": 0.04762416839001829
+    }
+  }
+}

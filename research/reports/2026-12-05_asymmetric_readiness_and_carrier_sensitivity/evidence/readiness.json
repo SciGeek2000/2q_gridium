@@ -1,0 +1,241 @@
+{
+  "DEC05_A": {
+    "scope": "Read-only Git and readiness audit with upstream fetch",
+    "provenance": "User-facing DEC05-A audit plus corroboration from the pinned Git tree, DEC05-B original snapshot and DEC05-C reference authentication.",
+    "original_head": "a1d376eafed0d6be9f42df3d2b46c19eb598f493",
+    "audited_upstream": "12f86fe9b0a9428b647ed7570a0e9e9cd6f3db9c",
+    "original_behind": 5,
+    "original_ahead": 0
+  },
+  "DEC05_B": {
+    "synthetic_only": true,
+    "physical_calculations": 0,
+    "review_patch": "dec05b_tracking_gauge.patch"
+  },
+  "DEC05_C": {
+    "decision": {
+      "date": "2026-12-05",
+      "task": "DEC05-C",
+      "work_block": "OPEN",
+      "result": "STOPPED_BEFORE_SOLVE_LOCAL_PREFLIGHT_FAILED",
+      "host_observation_status": "PASS",
+      "scientific_calculations": {
+        "symmetric_static": 0,
+        "asymmetric": 0,
+        "propagation": 0,
+        "optimization": 0,
+        "retries": 0
+      },
+      "stage1_and_coupled_eigenpair_validation": "NOT RUN",
+      "reproduction_against_Thomas": "NO CANDIDATE; HISTORICAL FINGERPRINTS AUTHENTICATED",
+      "physical_ring_correspondence": "UNAVAILABLE; THOMAS SAVED NO PHYSICAL V OR W",
+      "physical_eigenvector_artifacts": {},
+      "symmetric_reference_ready_for_asymmetric_tracking": false,
+      "future_export": {
+        "format": "separate .npy files for V/W with allow_pickle=False and mmap_mode=r",
+        "V_shape": [
+          132613,
+          320
+        ],
+        "W_shape": [
+          3840,
+          80
+        ],
+        "primitive_C_order": [
+          "theta3",
+          "theta2",
+          "n1"
+        ],
+        "primitive_charge_order": [
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n4_FAST_in_coupled_basis": true,
+        "required_metadata": [
+          "w1 and absolute E",
+          "theta2/theta3 grids",
+          "N4 and f4",
+          "Stage-1 parity sectors and final physical parities",
+          "complex grid_phi and logical gauge multipliers",
+          "physical labels and explicit X target",
+          "residuals, basis conventions and provenance hashes"
+        ]
+      },
+      "next_bounded_task": "Check the completed Lawrencium best/80 job and its archived scratch for an existing V/W export. Authenticate it against the frozen input and historical fingerprints if found. Run no additional calculation.",
+      "no_claim_of_historical_overlap": true
+    },
+    "resource_preflight": {
+      "status": "INFEASIBLE_FOR_LOCAL_DISPATCH",
+      "dimensions": {
+        "stage1": 132613,
+        "sectors": [
+          66307,
+          66306
+        ],
+        "primitive_with_fourth": 1591356,
+        "stage2": 3840,
+        "n_final": 80
+      },
+      "sparse": {
+        "H1_structural_nnz_upper": 3481837,
+        "H1_csr_bytes_upper_32bit": 70167196,
+        "sector_structural_nnz_upper": 1740936,
+        "sector_csr_bytes_upper_32bit": 35083952,
+        "LU": "Complex shift-invert sparse LU. Standalone factor memory is unmeasured for best. At 32-bit indices, one million L/U stored entries alone use about 20 MB in compressed-column representation. Internal workspaces and fill add to matrix and Krylov storage."
+      },
+      "known_live_array_bytes": {
+        "each_lifted_sector": 678978560,
+        "both_lifted_sectors": 1357957120,
+        "concatenated_array": 1357957120,
+        "last_raw_sector_vectors": 339486720,
+        "selected_return": 678978560,
+        "concatenate_phase": 3055400960,
+        "selection_phase": 3734379520,
+        "odd_ARPACK_basis_default_ncv_641": 680034336,
+        "odd_stage_lifted_even_plus_raw_even_plus_Arnoldi": 1698504736,
+        "one_coupled_H": 235929600,
+        "equivalent_three_coupled_H_arrays": 707788800,
+        "one_projected_operator_dense_intermediate": 678978560,
+        "saved_V": 678978560,
+        "saved_W": 4915200,
+        "saved_G": 102400,
+        "full_primitive_vectors_if_materialized": 2036935680
+      },
+      "historical_best": {
+        "inner_solve_seconds": 1794.916067123413,
+        "time_v_elapsed": "2:29:52",
+        "time_v_elapsed_seconds": 8992,
+        "peak_rss_KiB": 7832356,
+        "peak_rss_GiB": 7.469516754150391,
+        "source": "Figures/ThreeToneGate/hpc_logs/ttg_ladder_28389342_10.out",
+        "compute_host": "Lawrencium n0052.lr7",
+        "measurement_limit": "RSS is process peak, not standalone LU instrumentation. Timing intervals differ."
+      },
+      "safeguards": {
+        "RSS_bytes_max": 2684354560,
+        "static_watchdog_s": 900
+      },
+      "LU_lifetime": "Ladder defaults use SciPy-managed shift-invert. The carried LU deletion applies only when permc_spec is explicitly supplied. It does not reduce live factor storage inside ARPACK and does not change late parity merge allocations.",
+      "storage_note": "Use separate uncompressed mmap-capable V/W and small metadata. Chunk residuals and exports and avoid materializing the full physical product vectors. The principal V/W/G payload is about 0.64 GiB before metadata.",
+      "interpretation": "Array values are simultaneously live payload estimates, not measured local RSS. The concatenate and return payloads exceed the cap before sparse buffers, interpreter, allocator, and BLAS workspace. Historical peak independently exceeds the cap. No evidence establishes completion inside the existing static watchdog."
+    },
+    "admission_monitor": {
+      "host_observation_status": "PASS",
+      "overall_admission": "DENIED_STATIC_PREFLIGHT",
+      "elapsed_s": 60.530298750000156,
+      "samples": 13,
+      "min_available_GiB": 7.172576904296875
+    }
+  },
+  "DEC05_D": {
+    "decision": {
+      "task": "DEC05-D",
+      "date": "2026-12-05",
+      "outcome": "C",
+      "work_block": "OPEN",
+      "reason": "No suitable local artifact located. Lawrencium project and scratch could not be inspected from this environment.",
+      "search_rejection": "November k320 has 64 output vectors, on N2=N3=61, n1max=4 and L2/L3=20/24. It is not the best/80 calculation.",
+      "unreadable_note": "Unreadable files belong to unrelated k220/k420 research or test packages. No best-job paths had unreadable headers.",
+      "preservation": {
+        "snapshot_manifest_sha256": "449a3bb53a4642739d823e5ad4bb3d30a308c5244f64c37b4ed06e6cb044c692",
+        "original_index_sha256": "9115d4166054d60039c761c0b5f2aac8a24ecda8f0e3fecd65739d3afbc27a84",
+        "original_entries_reverified": 50660,
+        "protected_files": 8,
+        "historical_BO_members": 53
+      },
+      "required_from_Thomas": [
+        "Job 28389342_10 original full-precision complex V (132613x320) and W (3840x80), or equivalent factored physical vectors with an explicit reversible mapping.",
+        "Actual theta2/theta3 grids, n1=-6..6 in C order (theta3,theta2,n1), N4=12 and oscillator width f4 with normalization, and W basis order (parent index, then Fock index).",
+        "Matching raw absolute E and w1, exact physical, cutoff and solver settings, Stage-1 sector signs, final parities, and complex grid_phi in the saved vector gauge.",
+        "Energy-order indices and physical logical and ring labels, relative phases or gauge multipliers and corresponding logical X target; any recorded postsolve parity rotations.",
+        "Run/job and code provenance, SHA-256 checksums and existing eigenpair residual, orthogonality and parity evidence if available."
+      ],
+      "next_bounded_task": "Have Thomas perform a read-only inventory of the completed job workdir and any archive. If a V/W export exists, validate that single package against the saved best/80 fingerprints using chunked overlap checks.",
+      "physical_calculations": 0,
+      "remote_writes": 0
+    },
+    "job": {
+      "id": "28389342_10",
+      "host": "n0052.lr7",
+      "partition": "lr7",
+      "exit_status": 0,
+      "log": "Figures/ThreeToneGate/hpc_logs/ttg_ladder_28389342_10.out",
+      "known_local_output": [
+        "Figures/ThreeToneGate/ladder/best.json",
+        "Figures/ThreeToneGate/ladder/best.npz"
+      ],
+      "archived_npz_shapes": {
+        "E": [
+          80
+        ],
+        "parity": [
+          80
+        ],
+        "G": [
+          80,
+          80
+        ],
+        "w1": [
+          320
+        ]
+      },
+      "inputs": {
+        "physics": {
+          "EJ": 10.0,
+          "EC": 0.5,
+          "EL": 0.2,
+          "ELK": 0.2,
+          "EJS": 4.0,
+          "ECS": 8.0,
+          "eC": 2.5,
+          "eP": 5.5,
+          "eps_J": 0.0,
+          "eps_LK": 0.0,
+          "ng": 0.0,
+          "phi_ext": 0.0,
+          "theta_ext": 3.141592653589793
+        },
+        "cutoffs": {
+          "n1max": 6,
+          "N2": 101,
+          "L2": 26.0,
+          "N3": 101,
+          "L3": 30.0,
+          "N4": 12,
+          "nkeep": 320
+        },
+        "nlev": 80
+      },
+      "remote_job_workdir_confirmed": false,
+      "expected_job_relative_paths": [
+        "Figures/ThreeToneGate/ladder/best.npz",
+        "Figures/ThreeToneGate/ladder/best.json",
+        "logs/ttg_ladder_28389342_10.out"
+      ],
+      "export": "solve_point holds V/W in memory; ladder.run exports E, parity, G and w1 only"
+    },
+    "lawrencium_access": {
+      "status": "UNAVAILABLE",
+      "documented_certificate_present": false,
+      "mounted_project_present": false,
+      "remote_login_attempted": false
+    },
+    "scanned_root_count": 3
+  },
+  "DEC05_E": {
+    "synthetic_only": true,
+    "physical_activities": 0,
+    "review_patch": "dec05e_asymmetric_sensitivity.patch"
+  }
+}

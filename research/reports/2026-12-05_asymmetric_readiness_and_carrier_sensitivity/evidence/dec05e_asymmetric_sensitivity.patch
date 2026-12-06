@@ -1,0 +1,446 @@
+diff --git a/Simulations/ThreeToneGate/sensitivity.py b/Simulations/ThreeToneGate/sensitivity.py
+new file mode 100644
+index 0000000..dd5cf60
+--- /dev/null
++++ b/Simulations/ThreeToneGate/sensitivity.py
+@@ -0,0 +1,282 @@
++"""Prepare pulse transfer and score supplied lab-frame columns. No evolution."""
++from dataclasses import dataclass, replace
++import hashlib
++import json
++from pathlib import Path
++
++import numpy as np
++
++from Simulations.Rabi_3Photon.gridium_params import physics
++from Simulations.StateTracking import four_mode_states as fm
++from Simulations.StateTracking.tracking_core import track_path
++from Simulations.ThreeToneGate.ladder import RUNGS
++from Simulations.ThreeToneGate.pulses import Model, PATH, TONES, X_GATE, all_metrics
++
++PRIMARY = tuple(PATH.values())
++MIRROR = ((1, 3), (3, 11), (0, 11))
++THRESHOLD = .999
++PULSE_SHA256 = '322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323'
++BEST_BARE_GHZ = (2.54895993136594, 2.94399086552078, 5.492844379058687)
++PULSE_PATH = Path(__file__).resolve().parents[2] / 'Figures/ThreeToneGate/pulses/robust_sin2_T200.json'
++
++
++def junction_parameters(delta1, delta2):
++    """Return constructor kwargs and deterministic common/differential changes."""
++    if not all(np.isfinite(d) and abs(d) <= .05 for d in (delta1, delta2)):
++        raise ValueError('Each junction variation must lie in [-0.05, 0.05].')
++    common = (delta1 + delta2) / 2
++    differential = (delta2 - delta1) / 2
++    nominal = physics()['EJ']
++    params = physics(EJ=nominal * (1 + common), eps_J=differential / (1 + common))
++    reconstructed = tuple(params['EJ'] * (1 + s * params['eps_J']) for s in (-1, 1))
++    return params, dict(delta1=delta1, delta2=delta2, common=common,
++                        differential=differential, junctions_GHz=reconstructed)
++
++
++@dataclass(frozen=True)
++class Waveform:
++    carriers_GHz: tuple
++    peak_MHz: tuple
++    phases_rad: tuple
++    duration_ns: float
++
++    def __post_init__(self):
++        for key in ('carriers_GHz', 'peak_MHz', 'phases_rad'):
++            values = tuple(float(x) for x in getattr(self, key))
++            if len(values) != 3 or not np.isfinite(values).all():
++                raise ValueError(f'{key} must contain three finite values in L/M/H order.')
++            object.__setattr__(self, key, values)
++        if min(self.carriers_GHz) <= 0 or not np.isfinite(self.duration_ns) or self.duration_ns <= 0:
++            raise ValueError('Carrier frequencies and duration must be positive.')
++
++
++@dataclass(frozen=True)
++class FrozenPulse:
++    waveform: Waveform
++    bare_GHz: tuple
++    detunings_MHz: tuple
++
++
++def load_frozen_pulse(path=PULSE_PATH):
++    """Read the authenticated 200 ns pulse in its original normalization."""
++    data = Path(path).read_bytes()
++    if hashlib.sha256(data).hexdigest() != PULSE_SHA256:
++        raise ValueError('Frozen pulse hash mismatch.')
++    p = json.loads(data)
++    bare = BEST_BARE_GHZ
++    detunings = tuple(p['params']['delta_' + k] for k in TONES)
++    waveform = Waveform(tuple(f + .001*d for f,d in zip(bare,detunings,strict=True)),
++                        tuple(p['params']['a1_' + k] for k in TONES),
++                        tuple(p['params']['phi_' + k] for k in TONES),p['T'])
++    return FrozenPulse(waveform, bare, detunings)
++
++
++@dataclass(frozen=True)
++class PulsePlan:
++    case: str
++    seed: Waveform
++    free: tuple
++
++    @property
++    def mask(self):
++        """Masks are L/M/H triples for each tone parameter and a scalar for T."""
++        return {key: (key in self.free if key == 'duration_ns' else (key in self.free,)*3)
++                for key in Waveform.__dataclass_fields__}
++
++    def propose(self, **updates):
++        if set(updates) - set(self.free):
++            raise ValueError('Attempt to update a frozen pulse parameter.')
++        return replace(self.seed, **updates)
++
++    def validate(self, waveform):
++        for key in self.mask:
++            if key not in self.free and getattr(waveform,key) != getattr(self.seed,key):
++                raise ValueError(f'Frozen parameter changed: {key}.')
++
++
++def _frequencies(E, edges):
++    return tuple(float(E[j]-E[i]) for i,j in edges)
++
++
++def _comparison(track, frozen, reference_id=None):
++    if track.unresolved is not None or not track.steps:
++        raise ValueError('Physical-state assignment is unresolved.')
++    start, end = track.steps[0], track.steps[-1]
++    if any(s.flagged or s.sign is None or len(s.assignment) < 12
++           or np.min(s.assigned_overlap) < .9 or np.max(s.competitor_ratio) > .5
++           for s in track.steps):
++        raise ValueError('Insufficient tracking confidence.')
++    E0, E1 = track.energies()[[0,-1]]
++    G0, G1 = (track.tracked_matrix(i) for i in (0,-1))
++    primary0, primary1 = (_frequencies(E, PRIMARY) for E in (E0,E1))
++    if not np.allclose(primary0, frozen.bare_GHz, rtol=0, atol=1e-6):
++        raise ValueError('Symmetric primary carriers disagree with the frozen reference.')
++    # The nominal G01-positive gauge defines X. Carry its logical phases along
++    # the overlap path instead of fixing G01 independently at the endpoint.
++    q = Model.from_arrays(E0,G0).basis_phases[:2]
++    logical_phase = end.sign[:2] * q
++    gaps = {}
++    couplings = {}
++    for name, edges in (('primary',PRIMARY),('mirror',MIRROR)):
++        gaps[name] = (np.array(_frequencies(E1,edges))- _frequencies(E0,edges))*1000
++        couplings[name] = np.array([abs(G1[i,j])-abs(G0[i,j]) for i,j in edges])
++    mirror_split = (np.array(_frequencies(E1,MIRROR))-primary1)*1000
++    confidence = dict(evidence_kind='synthetic' if reference_id is None else 'physical',
++                      reference_acceptance_id=reference_id,
++                      min_overlap=min(float(s.assigned_overlap.min()) for s in track.steps),
++                      max_competitor_ratio=max(float(s.competitor_ratio.max()) for s in track.steps),
++                      endpoint_assignment=end.assignment.tolist())
++    return Comparison(frozen,primary1,tuple(end.assignment[:2]),tuple(logical_phase),
++                      len(end.point.energies),gaps,couplings,mirror_split,confidence)
++
++
++def prepare_synthetic(track, frozen):
++    """Exercise the comparison on explicitly synthetic tracking evidence."""
++    return _comparison(track,frozen)
++
++
++@dataclass(frozen=True)
++class PhysicalReference:
++    """An externally accepted best/80 export, with its acceptance receipt ID."""
++    point: fm.FourModePoint
++    acceptance_id: str
++
++
++def prepare_physical(reference, saved_points, frozen):
++    """Track existing physical eigenvectors. The callback only selects saved points."""
++    if (not isinstance(reference, PhysicalReference)
++            or not isinstance(reference.acceptance_id, str) or not reference.acceptance_id.strip()):
++        raise ValueError('An accepted physical best/80 reference with V and W is required.')
++    best = reference.point
++    if (not isinstance(best,fm.FourModePoint) or best.cutoffs != RUNGS['best']
++            or best.params != physics() or not isinstance(best.V,np.ndarray)
++            or not isinstance(best.W,np.ndarray)
++            or best.V.shape != (132613,320) or best.W.shape != (3840,80)):
++        raise ValueError('The physical reference lacks compatible best/80 V and W.')
++    if frozen != load_frozen_pulse():
++        raise ValueError('Physical transfer requires the authenticated symmetric pulse.')
++    points = [best,*saved_points]
++    if len(points) < 2:
++        raise ValueError('A saved physical candidate is required.')
++    for p in points:
++        if (not isinstance(p,fm.FourModePoint) or p.cutoffs != best.cutoffs
++                or not isinstance(p.V,np.ndarray) or not isinstance(p.W,np.ndarray)
++                or p.V.shape != best.V.shape or p.W.shape != (3840,p.nlev)
++                or p.nlev < 80 or not np.array_equal(p.x2,best.x2)
++                or not np.array_equal(p.x3,best.x3) or p.f4 != best.f4
++                or not np.isfinite(p.f4) or p.f4 <= 0
++                or p.energies.shape != (p.nlev,) or not np.isfinite(p.energies).all()
++                or p.grid_phi.shape != (p.nlev,p.nlev) or not np.isfinite(p.grid_phi).all()
++                or p.parity.shape != (p.nlev,)
++                or p.params.keys() != best.params.keys()
++                or not all(np.isfinite(p.params[k]) for k in ('EJ','eps_J'))
++                or any(p.params[k] != v for k,v in best.params.items() if k not in ('EJ','eps_J'))
++                or any(abs(p.params['EJ']*(1+s*p.params['eps_J'])/best.params['EJ']-1) > .05 + 1e-14
++                       for s in (-1,1))
++                or not np.all(np.abs(np.abs(p.parity)-1) <= 1e-8)):
++            raise ValueError('Incompatible saved basis, circuit or parity diagnostics.')
++    result = track_path(lambda i: points[int(i)], fm.overlap, range(len(points)),80,
++                        min_step=1,log=lambda _:None)
++    return _comparison(result,frozen,reference.acceptance_id)
++
++
++def waveform_difference(candidate, baseline):
++    """Relative L2 of the real drive, zero-extended over the longer duration."""
++    def terms(p):
++        return (np.repeat(p.carriers_GHz,3) + np.tile(np.array([0,-1,1])/p.duration_ns,3),
++                np.repeat(p.peak_MHz,3)*np.tile([.5,-.25,-.25],3),
++                np.repeat(p.phases_rad,3))
++
++    def inner(a,b):
++        f,x,p = terms(a)
++        g,y,q = terms(b)
++        t = min(a.duration_ns,b.duration_ns)
++        def integral(freq,phase):
++            return t*np.sinc(freq*t)*np.cos(np.pi*freq*t+phase)
++        kernel = .5*(integral(f[:,None]-g,p[:,None]-q)+integral(f[:,None]+g,p[:,None]+q))
++        return float(x @ kernel @ y)
++
++    norm = inner(baseline,baseline)
++    if norm <= 0:
++        raise ValueError('Baseline waveform must have nonzero norm.')
++    if candidate == baseline:
++        return 0.
++    return float(np.sqrt(max(0.,inner(candidate,candidate)+norm-2*inner(candidate,baseline))/norm))
++
++
++@dataclass(frozen=True)
++class Comparison:
++    frozen: FrozenPulse
++    bare_GHz: tuple
++    logical_indices: tuple
++    logical_phases: tuple
++    nlev: int
++    ring_shift_MHz: dict
++    coupling_magnitude_change: dict
++    mirror_minus_primary_MHz: np.ndarray
++    confidence: dict
++
++    def plan(self, case, *, restricted=None, extra=()):
++        a = self.frozen.waveform
++        # Shift the absolute carriers by the bare-frequency changes. This
++        # leaves each optimized detuning fixed and preserves exact zero shift.
++        recal = tuple(a_f + (f-f0) for a_f,f,f0 in
++                      zip(a.carriers_GHz,self.bare_GHz,self.frozen.bare_GHz,strict=True))
++        b = replace(a,carriers_GHz=recal)
++        free = ('carriers_GHz','peak_MHz')
++        if case in ('A','B','C') and (restricted is not None or extra):
++            raise ValueError('Additional freedom is reserved for case D.')
++        if case == 'A':
++            return PulsePlan(case,a,())
++        if case in ('B','C'):
++            return PulsePlan(case,b,() if case == 'B' else free)
++        if case != 'D':
++            raise ValueError('Unknown transfer case.')
++        if (not isinstance(restricted,Assessment) or restricted.comparison is not self
++                or restricted.case != 'C' or restricted.strict_fidelity >= THRESHOLD
++                or not restricted.search_receipt
++                or not extra or set(extra)-{'phases_rad','duration_ns'}):
++            raise ValueError('D requires a completed, below-threshold C search and explicit additional freedom.')
++        return PulsePlan(case,restricted.waveform,free+tuple(extra))
++
++    def assess(self, case, waveform, lab_columns, *, restricted=None, extra=(),
++               search_receipt=None):
++        """Score native-order lab rows with input columns in tracked 0,1 order.
++
++        A search receipt records completion of a separately executed C search.
++        A C score alone is insufficient to enable D.
++        """
++        if search_receipt is not None and (case != 'C' or not isinstance(search_receipt,str)
++                                           or not search_receipt.strip()):
++            raise ValueError('A completed search receipt belongs to case C only.')
++        self.plan(case,restricted=restricted,extra=extra).validate(waveform)
++        u = np.asarray(lab_columns,complex)
++        if (u.shape != (self.nlev,2) or not np.isfinite(u).all()
++                or not np.allclose(u.conj().T @ u,np.eye(2),rtol=0,atol=1e-8)):
++            raise ValueError('Expected two finite, orthonormal lab-frame columns.')
++        logical = list(self.logical_indices)
++        others = [i for i in range(self.nlev) if i not in logical]
++        u = u[logical+others] * np.asarray(self.logical_phases)[None,:]
++        u[:2] *= np.asarray(self.logical_phases).conj()[:,None]
++        metrics = all_metrics(u,target=X_GATE)
++        a,b = self.plan('A').seed,self.plan('B').seed
++        metrics.update(carrier_change_from_A_MHz=(np.array(waveform.carriers_GHz)-a.carriers_GHz)*1000,
++                       carrier_change_from_B_MHz=(np.array(waveform.carriers_GHz)-b.carriers_GHz)*1000,
++                       relative_peak_change=np.array(waveform.peak_MHz)/a.peak_MHz-1,
++                       waveform_difference_from_A=waveform_difference(waveform,a),
++                       waveform_difference_from_B=waveform_difference(waveform,b),
++                       ring_shift_MHz=self.ring_shift_MHz,
++                       coupling_magnitude_change=self.coupling_magnitude_change,
++                       mirror_minus_primary_MHz=self.mirror_minus_primary_MHz,
++                       tracking=self.confidence)
++        return Assessment(self,case,waveform,metrics['F'],search_receipt,metrics)
++
++
++@dataclass(frozen=True)
++class Assessment:
++    comparison: Comparison
++    case: str
++    waveform: Waveform
++    strict_fidelity: float
++    search_receipt: str | None
++    metrics: dict
+diff --git a/Tests/asymmetry_sensitivity_test.py b/Tests/asymmetry_sensitivity_test.py
+new file mode 100644
+index 0000000..d6900b6
+--- /dev/null
++++ b/Tests/asymmetry_sensitivity_test.py
+@@ -0,0 +1,152 @@
++"""Deterministic pulse and spectrum fixtures with analytic lab columns."""
++import json
++from pathlib import Path
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++
++from Simulations.Rabi_3Photon.gridium_params import physics
++from Simulations.StateTracking.tracking_core import track_path
++from Simulations.ThreeToneGate import sensitivity as s
++from Simulations.ThreeToneGate.pulses import X_GATE
++
++ROOT = Path(__file__).resolve().parents[1]
++PARITY = np.array([1,-1,-1,1,1,-1,1,-1,1,-1,1,-1])
++E = np.arange(12,dtype=float)/2
++FROZEN = s.FrozenPulse(s.Waveform((1.022,4.001,4.524),(9.,27.,19.),
++                                 (-1.1,-1.05,-2.0),200.),(1.,4.,4.5),(22.,1.,24.))
++
++
++def tracking(offsets=None, permute=False, rephase=False, ambiguous=False, coupling_scale=1.):
++    G = np.zeros((12,12),complex)
++    for i,j in (*s.PRIMARY,*s.MIRROR,(0,1)):
++        G[i,j],G[j,i] = 1.,1.
++    order = [1,0,3,2,4,5,6,7,8,9,11,10] if permute else np.arange(12)
++    S = np.eye(12,dtype=complex)[:,order]
++    if rephase:
++        S *= np.exp(1j*np.linspace(-2.3,1.4,12))
++    if ambiguous:
++        S[:,[2,5]] = S[:,[2,5]] @ np.array([[1,1],[1,-1]])/np.sqrt(2)
++    changes = np.zeros(12) if offsets is None else np.asarray(offsets)
++    v0 = SimpleNamespace(energies=E,grid_phi=G,parity=PARITY,vec=np.eye(12))
++    changed_G = G.copy()
++    changed_G[0,2] *= coupling_scale
++    changed_G[2,0] *= coupling_scale
++    v1 = SimpleNamespace(energies=(E+changes)[order],grid_phi=S.conj().T@changed_G@S,
++                         parity=PARITY[order],vec=S)
++    return track_path(lambda x:(v0,v1)[int(x)],lambda a,b:a.vec.conj().T@b.vec,
++                      [0,1],12,min_step=1,log=lambda _:None), S, order
++
++
++@pytest.mark.parametrize('d1,d2', [(0,0),(.05,0),(0,-.05),(.05,.05),(.05,-.05),(-.033,.012)])
++def test_independent_junctions(d1,d2):
++    params, info = s.junction_parameters(d1,d2)
++    np.testing.assert_allclose(info['junctions_GHz'],[10*(1+d1),10*(1+d2)],atol=1e-14,rtol=0)
++    assert all(params[k]==v for k,v in physics().items() if k not in ('EJ','eps_J'))
++    assert info['common']==(d1+d2)/2 and info['differential']==(d2-d1)/2
++    if d1==d2:
++        assert params['eps_J']==0
++    if d1==-d2:
++        assert params['EJ']==10
++    with pytest.raises(ValueError):
++        s.junction_parameters(.051,d2)
++
++
++def lab_columns():
++    U = np.zeros((12,2),complex)
++    U[:2] = X_GATE
++    U[0] *= .8
++    U[4,1] = .6j
++    return U
++
++
++def test_zero_asymmetry_and_frozen_pulse():
++    tr, _, _ = tracking()
++    comparison = s.prepare_synthetic(tr,FROZEN)
++    a,b = (comparison.plan(case).seed for case in ('A','B'))
++    assert a==b==FROZEN.waveform
++    scores = comparison.assess('B',b,lab_columns()).metrics
++    assert all(scores[k]==0 for k in ('waveform_difference_from_A','waveform_difference_from_B'))
++    assert scores['F'] == pytest.approx((1+.8**2+1.8**2)/6)
++    assert scores['leak'] == pytest.approx(.36)
++    path = ROOT/'Figures/ThreeToneGate/pulses/robust_sin2_T200.json'
++    p = s.load_frozen_pulse(path)
++    assert p.waveform.carriers_GHz == (2.571518008860744,2.9446258817342232,5.5163990303097075)
++
++
++def test_recalibration_masks_and_metrics(record_property):
++    off = np.zeros(12)
++    off[[2,3,10,11]] = [.001,.002,-.003,.004]
++    tr,_,_ = tracking(off,permute=True,coupling_scale=1.15)
++    c = s.prepare_synthetic(tr,FROZEN)
++    a,b = (c.plan(case).seed for case in ('A','B'))
++    np.testing.assert_allclose((np.array(b.carriers_GHz)-a.carriers_GHz)*1000,[1,-4,-3])
++    assert b.peak_MHz==a.peak_MHz and b.phases_rad==a.phases_rad and b.duration_ns==200
++    restricted = c.plan('C')
++    assert restricted.mask == dict(carriers_GHz=(True,)*3,peak_MHz=(True,)*3,
++                                   phases_rad=(False,)*3,duration_ns=False)
++    for case in ('A','B','C'):
++        with pytest.raises(ValueError,match='frozen'):
++            c.plan(case).propose(phases_rad=(0.,0.,0.))
++    with pytest.raises(ValueError,match='Frozen parameter changed'):
++        c.assess('C',s.Waveform(b.carriers_GHz,b.peak_MHz,b.phases_rad,201),lab_columns())
++    altered = restricted.propose(peak_MHz=tuple(1.1*np.array(b.peak_MHz)))
++    native = lab_columns()[tr.steps[-1].point.vec.argmax(axis=0)]
++    scores = c.assess('C',altered,native,search_receipt='synthetic-completed-C')
++    assert scores.metrics['waveform_difference_from_B']==pytest.approx(.1)
++    assert scores.metrics['waveform_difference_from_A']>.1
++    np.testing.assert_allclose(scores.metrics['ring_shift_MHz']['mirror'],[2,2,4])
++    np.testing.assert_allclose(scores.metrics['mirror_minus_primary_MHz'],[1,6,1007],atol=1e-10)
++    np.testing.assert_allclose(scores.metrics['coupling_magnitude_change']['primary'],[.15,0,0])
++    assert c.plan('D',restricted=scores,extra=('duration_ns',)).mask['duration_ns']
++    for missing in (None,c.assess('B',b,native),c.assess('C',b,native)):
++        with pytest.raises(ValueError,match='below-threshold'):
++            c.plan('D',restricted=missing,extra=('duration_ns',))
++    perfect = np.zeros((12,2),complex)
++    perfect[:2] = X_GATE
++    passed = c.assess('C',b,perfect[tr.steps[-1].point.vec.argmax(axis=0)],
++                      search_receipt='synthetic-completed-C')
++    with pytest.raises(ValueError,match='below-threshold'):
++        c.plan('D',restricted=passed,extra=('phases_rad',))
++    record_property('sensitivity',json.dumps(scores.metrics,default=lambda a:a.tolist()))
++
++
++def test_gauge_covariance_with_logical_swap(record_property):
++    tr,S,_ = tracking(permute=True,rephase=True)
++    c = s.prepare_synthetic(tr,FROZEN)
++    inp = S[:2,list(c.logical_indices)]
++    u = lab_columns()
++    u[:,1] *= np.exp(.37j)
++    got = c.assess('A',c.plan('A').seed,S.conj().T@u@inp).metrics
++    ref = s.all_metrics(u)
++    errors = {k:abs(got[k]-ref[k]) for k in ('F','F_vz','leak')}
++    assert max(errors.values())<1e-14
++    for change in got['coupling_magnitude_change'].values():
++        np.testing.assert_allclose(change,0,atol=1e-14)
++    record_property('gauge_errors',json.dumps(errors))
++
++
++def test_waveform_metric_matches_direct_quadrature():
++    a = FROZEN.waveform
++    b = s.Waveform((a.carriers_GHz[0]-.001,*a.carriers_GHz[1:]),a.peak_MHz,
++                   (0.,*a.phases_rad[1:]),173.)
++    t = np.linspace(0,200,40001)
++    def evaluate(w):
++        envelope = np.where(t<=w.duration_ns,np.sin(np.pi*t/w.duration_ns)**2,0.)
++        return envelope*(np.cos(2*np.pi*t[:,None]*w.carriers_GHz+w.phases_rad) @ w.peak_MHz)
++    x,y = evaluate(a),evaluate(b)
++    want = np.sqrt(np.trapezoid((y-x)**2,t)/np.trapezoid(x**2,t))
++    assert s.waveform_difference(b,a)==pytest.approx(want,abs=1e-10)
++
++
++def test_ambiguous_and_missing_physical_reference():
++    tr,_,_ = tracking(ambiguous=True)
++    assert tr.unresolved is not None
++    with pytest.raises(ValueError,match='unresolved'):
++        s.prepare_synthetic(tr,FROZEN)
++    with pytest.raises(ValueError,match='accepted physical'):
++        s.prepare_physical(None,[],FROZEN)
++    missing = SimpleNamespace(energies=E,grid_phi=np.eye(12),parity=PARITY)
++    with pytest.raises(ValueError,match='lacks compatible'):
++        s.prepare_physical(s.PhysicalReference(missing,'synthetic missing-vector test'),[],FROZEN)

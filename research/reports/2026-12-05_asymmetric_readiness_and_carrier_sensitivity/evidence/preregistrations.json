@@ -1,0 +1,786 @@
+{
+  "DEC05-C": {
+    "task": "DEC05-C",
+    "date": "2026-12-05",
+    "block": "OPEN",
+    "configuration": {
+      "physics": {
+        "EJ": 10.0,
+        "EC": 0.5,
+        "EL": 0.2,
+        "ELK": 0.2,
+        "EJS": 4.0,
+        "ECS": 8.0,
+        "eC": 2.5,
+        "eP": 5.5,
+        "eps_J": 0.0,
+        "eps_LK": 0.0,
+        "ng": 0.0,
+        "phi_ext": 0.0,
+        "theta_ext": 3.141592653589793
+      },
+      "cutoffs": {
+        "n1max": 6,
+        "N2": 101,
+        "L2": 26.0,
+        "N3": 101,
+        "L3": 30.0,
+        "N4": 12,
+        "nkeep": 320
+      },
+      "nlev": 80
+    },
+    "pulse_sha256": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+    "solver": {
+      "stage1_parity_sectors": true,
+      "keep_states": true,
+      "shift_GHz": -34.0,
+      "which": "LM",
+      "tol": 1e-08,
+      "stage1_ncv": null,
+      "default_local_ncv": 641,
+      "stage1_permc_spec": null,
+      "stage2_driver": "evr",
+      "stage2_subset": [
+        0,
+        79
+      ],
+      "rotation": "DEC05-B roundoff-only"
+    },
+    "scientific_caps": {
+      "symmetric_calculations": 1,
+      "asymmetric_calculations": 0,
+      "propagations": 0,
+      "optimizations": 0,
+      "retries": 0
+    },
+    "resources": {
+      "admission_s": 60,
+      "sample_every_s": 5,
+      "available_GiB_min": 5,
+      "normal_pressure_code": 1,
+      "net_swap_growth_MiB_exclusive_max": 64,
+      "competing_scientific_processes": 0,
+      "process_tree_RSS_GiB_max": 2.5,
+      "static_wall_s_max": 900,
+      "watchdog_poll_s": 0.5,
+      "watchdog_grace_s": 3,
+      "runtime_host_reserve_GiB": 2,
+      "progress_timeout_s": 120
+    },
+    "eigenbasis_acceptance": {
+      "stage1_scaled_residual_per_vector_max": 1e-08,
+      "stage1_residual_definition": "norm(H1*v-w1*v)_2/max(1,abs(w1)) in GHz-normalized coordinates",
+      "coupled_abs_residual_GHz_per_vector_max": 1e-08,
+      "orthogonality_max_element": 1e-10,
+      "H_hermiticity_scaled_max_element": 1e-12,
+      "G_hermiticity_abs_max_element": 1e-10,
+      "rotated_H_offdiag_GHz_max_element": 1e-10,
+      "stage1_commutator_relative_max_element": 1e-09,
+      "parity_action_residual_2norm_per_vector_max": 1e-08,
+      "same_parity_G_abs_max_element": 1e-08
+    },
+    "historical_reproduction": {
+      "relative_energy_80_max_error_GHz": 1e-05,
+      "ring_and_logical_frequency_max_error_GHz": 1e-06,
+      "relevant_same_parity_gap_max_error_GHz": 1e-05,
+      "parity_signs": "must match",
+      "primary_and_mirror_abs_G_max_error": 1e-05,
+      "identifiable_block_abs_G_max_error": 1e-05,
+      "identifiable_aligned_complex_G_max_error": 1e-05,
+      "nonvanishing_loop_phase_max_wrapped_error_rad": 0.0001,
+      "rules": [
+        "Use all 80 levels and log unmatched or ambiguous assignments.",
+        "Crossmatch spectra and parity, then use magnitudes and nonzero phase cycles.",
+        "Align phases consistently on a connected reliable-edge graph. Log disconnected components.",
+        "Do not infer a unique vector within unresolved same-parity clusters.",
+        "Reject ambiguity involving the two logical states or either ring.",
+        "Saved historical artifact has no physical eigenvectors, so it cannot be overlap matched."
+      ]
+    },
+    "output_reopen_checks": [
+      "hashes",
+      "finiteness",
+      "shapes",
+      "basis ordering",
+      "normalized logical target",
+      "V and W orthogonality",
+      "reference comparison receipts"
+    ]
+  },
+  "DEC05-E": {
+    "task": "DEC05-E",
+    "date": "2026-12-05",
+    "status": "PROPOSED_NOT_EXECUTED",
+    "anchor": "Authenticated symmetric best/80 reference at the protected bias and frozen robust_sin2_T200 pulse",
+    "checkpoints": [
+      {
+        "delta1": 0.05,
+        "delta2": 0.0,
+        "contrast": "junction 1 only"
+      },
+      {
+        "delta1": -0.05,
+        "delta2": 0.0,
+        "contrast": "junction 1 only"
+      },
+      {
+        "delta1": 0.0,
+        "delta2": 0.05,
+        "contrast": "junction 2 only"
+      },
+      {
+        "delta1": 0.0,
+        "delta2": -0.05,
+        "contrast": "junction 2 only"
+      },
+      {
+        "delta1": 0.05,
+        "delta2": 0.05,
+        "contrast": "common mode"
+      },
+      {
+        "delta1": -0.05,
+        "delta2": -0.05,
+        "contrast": "common mode"
+      },
+      {
+        "delta1": 0.05,
+        "delta2": -0.05,
+        "contrast": "differential"
+      },
+      {
+        "delta1": -0.05,
+        "delta2": 0.05,
+        "contrast": "differential"
+      }
+    ],
+    "ensemble": "Deterministic contrasts with no probability weights. A future statistically sampled fabrication ensemble needs explicitly documented marginal distributions, an independence model, seed and sampling plan. No distribution is assumed here.",
+    "entry_conditions": [
+      "Authenticate a tracking-capable best/80 reference with V, W, physical embedding, parity and residual evidence, logical gauge and provenance.",
+      "Use accepted parity and overlap assignments for all compared states. Resolve or explicitly stop at ambiguous assignments. Intermediate saved points may be needed before matching an endpoint.",
+      "Obtain separate physical execution authorization and a resource-admitted calculation plan."
+    ],
+    "comparisons": [
+      "A uses the identical absolute laboratory waveform.",
+      "B adds the tracked primary bare-frequency shifts to the frozen absolute frequencies and preserves optimized detunings, peak amplitudes, phases and 200 ns duration.",
+      "C starts at B and prospectively tunes only three absolute frequencies and three peak amplitudes. Strict F_lab is the acceptance metric.",
+      "D starts from an assessed below-threshold C waveform and adds explicitly chosen phase and/or duration freedom."
+    ],
+    "analysis": [
+      "Use matched cutoff and time-step validation, frozen logical X and identical scoring across cases. Keep virtual-Z fidelity and final leakage separate.",
+      "A to B measures the effect of spectroscopy alone. B to C tests whether six controls suffice to reach strict F_lab >= 0.999. Report recovery at each deterministic point, and report inability to resolve states or validate numerical convergence separately.",
+      "A below-threshold C result describes the outcome of the chosen optimization budget, not proof that every six-parameter pulse fails. D diagnoses added flexibility only after a separately approved restricted search.",
+      "No claim about fabrication yield follows from the deterministic contrasts."
+    ],
+    "executed_checkpoints": 0
+  },
+  "DEC05-F": {
+    "task": "DEC05-F",
+    "date": "2026-12-05",
+    "head": "12f86fe9b0a9428b647ed7570a0e9e9cd6f3db9c",
+    "samples": [
+      [
+        "nominal",
+        0
+      ],
+      [
+        "minus",
+        -0.1
+      ],
+      [
+        "plus",
+        0.1
+      ]
+    ],
+    "max_propagations": 3,
+    "wave": {
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "peak_MHz": [
+        9.630301722557885,
+        27.06104112225005,
+        19.66418397328495
+      ],
+      "phases_rad": [
+        -1.0966645500088283,
+        -1.0930363058490178,
+        -2.0467413098760145
+      ],
+      "duration_ns": 200.0,
+      "envelope": "sin\u00b2(pi*t/T)",
+      "target": "-i sigma_x in nominal G01-positive gauge"
+    },
+    "dt_ns": 0.005,
+    "acceptance": {
+      "F_abs": 1e-07,
+      "leak_abs": 1e-07,
+      "isometry_max_element": 1e-08,
+      "strict_target": 0.999
+    },
+    "limits": {
+      "admission_s": 60,
+      "admission_available_GiB": 5,
+      "normal_pressure": 1,
+      "admission_poll_s": 5,
+      "swap_growth_bytes": 67108864,
+      "worker_RSS_GiB": 2.5,
+      "live_reserve_GiB": 2,
+      "per_case_wall_s": 360,
+      "live_poll_s": 0.5,
+      "grace_s": 3,
+      "stall_s": 120
+    },
+    "inputs_sha256": {
+      "Figures/ThreeToneGate/ladder/best.npz": "7e8b9d32f3d52eb97c9c453741e3c706d994178e1f8a44e48abd8e438026e7ae",
+      "Figures/ThreeToneGate/pulses/robust_sin2_T200.json": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+      "Figures/ThreeToneGate/report/validate_robust_sin2_T200.txt": "1cdd52b7191f1b1e91bce2686632b1b29529f1cc3d55697f707d615b2ed345bc",
+      "Simulations/ThreeToneGate/pulses.py": "8f91e9d3870db6c04421219d09a4584262c067fce71946fb378f1f97f36edc57",
+      "Simulations/ThreeToneGate/sensitivity.py": "12680e392095778fd7713dcd4c3926429176fb232055f3b471069d69dc84d93f"
+    }
+  },
+  "DEC05-G": {
+    "task": "DEC05-G",
+    "date": "2026-12-05",
+    "head": "12f86fe9b0a9428b647ed7570a0e9e9cd6f3db9c",
+    "samples": [
+      [
+        "plus_0p05",
+        0.05
+      ]
+    ],
+    "max_propagations": 1,
+    "wave": {
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "peak_MHz": [
+        9.630301722557885,
+        27.06104112225005,
+        19.66418397328495
+      ],
+      "phases_rad": [
+        -1.0966645500088283,
+        -1.0930363058490178,
+        -2.0467413098760145
+      ],
+      "duration_ns": 200.0,
+      "envelope": "sin\u00b2(pi*t/T)",
+      "target": "-i sigma_x in nominal G01-positive gauge"
+    },
+    "dt_ns": 0.005,
+    "acceptance": {
+      "F_abs": 1e-07,
+      "leak_abs": 1e-07,
+      "isometry_max_element": 1e-08,
+      "strict_target": 0.999
+    },
+    "limits": {
+      "admission_s": 60,
+      "admission_available_GiB": 5,
+      "normal_pressure": 1,
+      "admission_poll_s": 5,
+      "swap_growth_bytes": 67108864,
+      "worker_RSS_GiB": 2.5,
+      "live_reserve_GiB": 2,
+      "per_case_wall_s": 360,
+      "live_poll_s": 0.5,
+      "grace_s": 3,
+      "stall_s": 120
+    },
+    "inputs_sha256": {
+      "Figures/ThreeToneGate/ladder/best.npz": "7e8b9d32f3d52eb97c9c453741e3c706d994178e1f8a44e48abd8e438026e7ae",
+      "Figures/ThreeToneGate/pulses/robust_sin2_T200.json": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+      "Figures/ThreeToneGate/report/validate_robust_sin2_T200.txt": "1cdd52b7191f1b1e91bce2686632b1b29529f1cc3d55697f707d615b2ed345bc",
+      "Simulations/ThreeToneGate/pulses.py": "8f91e9d3870db6c04421219d09a4584262c067fce71946fb378f1f97f36edc57",
+      "Simulations/ThreeToneGate/sensitivity.py": "12680e392095778fd7713dcd4c3926429176fb232055f3b471069d69dc84d93f"
+    },
+    "predictions": {
+      "F": {
+        "a": -0.11046484061281167,
+        "b": -0.012065356945103467,
+        "c": 0.9995489008474676,
+        "at_plus_0p05": 0.9986694708986804
+      },
+      "worst_final_leakage": {
+        "a": 0.00031790608856435226,
+        "b": 0.00014614838504949942,
+        "c": 0.00024244278192563415,
+        "at_plus_0p05": 0.00025054496639952
+      },
+      "average_final_leakage": {
+        "a": 0.001080225884214457,
+        "b": 0.00023869160928428472,
+        "c": 0.00016063966424753663,
+        "at_plus_0p05": 0.000175274809422287
+      },
+      "transfer_input_0": {
+        "a": -0.16509005314938593,
+        "b": -0.01792386937331636,
+        "c": 0.999409572647169,
+        "at_plus_0p05": 0.9981006540456298
+      },
+      "transfer_input_1": {
+        "a": -0.16510021609528744,
+        "b": -0.017947911946527006,
+        "c": 0.9994159128250858,
+        "at_plus_0p05": 0.9981057666875213
+      }
+    },
+    "predicted_positive_crossing_MHz": 0.03455916818714082,
+    "agreement_abs_F": 5e-05
+  },
+  "DEC05-H": {
+    "task": "DEC05-H",
+    "date": "2026-12-05",
+    "head": "12f86fe9b0a9428b647ed7570a0e9e9cd6f3db9c",
+    "samples": [
+      [
+        "low_minus",
+        -0.1
+      ],
+      [
+        "low_plus",
+        0.1
+      ],
+      [
+        "middle_minus",
+        -0.1
+      ],
+      [
+        "middle_plus",
+        0.1
+      ]
+    ],
+    "max_propagations": 4,
+    "wave": {
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "peak_MHz": [
+        9.630301722557885,
+        27.06104112225005,
+        19.66418397328495
+      ],
+      "phases_rad": [
+        -1.0966645500088283,
+        -1.0930363058490178,
+        -2.0467413098760145
+      ],
+      "duration_ns": 200.0,
+      "envelope": "sin\u00b2(pi*t/T)",
+      "target": "-i sigma_x in nominal G01-positive gauge"
+    },
+    "dt_ns": 0.005,
+    "acceptance": {
+      "F_abs": 1e-07,
+      "leak_abs": 1e-07,
+      "isometry_max_element": 1e-08,
+      "strict_target": 0.999
+    },
+    "limits": {
+      "admission_s": 60,
+      "admission_available_GiB": 5,
+      "normal_pressure": 1,
+      "admission_poll_s": 5,
+      "swap_growth_bytes": 67108864,
+      "worker_RSS_GiB": 2.5,
+      "live_reserve_GiB": 2,
+      "per_case_wall_s": 360,
+      "live_poll_s": 0.5,
+      "grace_s": 3,
+      "stall_s": 120
+    },
+    "inputs_sha256": {
+      "Figures/ThreeToneGate/ladder/best.npz": "7e8b9d32f3d52eb97c9c453741e3c706d994178e1f8a44e48abd8e438026e7ae",
+      "Figures/ThreeToneGate/pulses/robust_sin2_T200.json": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+      "Figures/ThreeToneGate/report/validate_robust_sin2_T200.txt": "1cdd52b7191f1b1e91bce2686632b1b29529f1cc3d55697f707d615b2ed345bc",
+      "Simulations/ThreeToneGate/pulses.py": "8f91e9d3870db6c04421219d09a4584262c067fce71946fb378f1f97f36edc57",
+      "Simulations/ThreeToneGate/sensitivity.py": "12680e392095778fd7713dcd4c3926429176fb232055f3b471069d69dc84d93f"
+    },
+    "carrier_indices": {
+      "low_minus": 0,
+      "low_plus": 0,
+      "middle_minus": 1,
+      "middle_plus": 1
+    }
+  },
+  "DEC05-I": {
+    "task": "DEC05-I",
+    "date": "2026-12-05",
+    "head": "12f86fe9b0a9428b647ed7570a0e9e9cd6f3db9c",
+    "samples": [
+      [
+        "joint_MH",
+        [
+          0.0,
+          0.1,
+          0.1
+        ]
+      ]
+    ],
+    "max_propagations": 1,
+    "wave": {
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "peak_MHz": [
+        9.630301722557885,
+        27.06104112225005,
+        19.66418397328495
+      ],
+      "phases_rad": [
+        -1.0966645500088283,
+        -1.0930363058490178,
+        -2.0467413098760145
+      ],
+      "duration_ns": 200.0,
+      "envelope": "sin\u00b2(pi*t/T)",
+      "target": "-i sigma_x in nominal G01-positive gauge"
+    },
+    "dt_ns": 0.005,
+    "acceptance": {
+      "F_abs": 1e-07,
+      "leak_abs": 1e-07,
+      "isometry_max_element": 1e-08,
+      "strict_target": 0.999
+    },
+    "limits": {
+      "admission_s": 60,
+      "admission_available_GiB": 5,
+      "normal_pressure": 1,
+      "admission_poll_s": 5,
+      "swap_growth_bytes": 67108864,
+      "worker_RSS_GiB": 2.5,
+      "live_reserve_GiB": 2,
+      "per_case_wall_s": 360,
+      "live_poll_s": 0.5,
+      "grace_s": 3,
+      "stall_s": 120
+    },
+    "inputs_sha256": {
+      "Figures/ThreeToneGate/ladder/best.npz": "7e8b9d32f3d52eb97c9c453741e3c706d994178e1f8a44e48abd8e438026e7ae",
+      "Figures/ThreeToneGate/pulses/robust_sin2_T200.json": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+      "Figures/ThreeToneGate/report/validate_robust_sin2_T200.txt": "1cdd52b7191f1b1e91bce2686632b1b29529f1cc3d55697f707d615b2ed345bc",
+      "Simulations/ThreeToneGate/pulses.py": "8f91e9d3870db6c04421219d09a4584262c067fce71946fb378f1f97f36edc57",
+      "Simulations/ThreeToneGate/sensitivity.py": "12680e392095778fd7713dcd4c3926429176fb232055f3b471069d69dc84d93f"
+    },
+    "joint_carriers_GHz": [
+      2.571518008860744,
+      2.9447258817342234,
+      5.516499030309707
+    ],
+    "nominal_closure_MHz": -0.2551397147403378,
+    "joint_closure_MHz": -0.25513971473944963,
+    "additive_null": {
+      "F": {
+        "nominal": 0.9995489008474676,
+        "middle_plus": 0.9997227228614519,
+        "high_plus": 0.9972377167468292,
+        "additive": 0.9974115387608133
+      },
+      "worst_final_leakage": {
+        "nominal": 0.00024244278192563415,
+        "middle_plus": 0.00022747334380211672,
+        "high_plus": 0.0002602366813162276,
+        "additive": 0.0002452672431927102
+      },
+      "average_final_leakage": {
+        "nominal": 0.00016063966424753663,
+        "middle_plus": 0.00014815733621413325,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.0001828287559847063
+      },
+      "transfer_input_0": {
+        "nominal": 0.999409572647169,
+        "middle_plus": 0.999660122213801,
+        "high_plus": 0.9959662851783435,
+        "additive": 0.9962168347449756
+      },
+      "transfer_input_1": {
+        "nominal": 0.9994159128250858,
+        "middle_plus": 0.9996669777087835,
+        "high_plus": 0.9959701194694802,
+        "additive": 0.996221184353178
+      },
+      "mean_loss": {
+        "nominal": 0.00016063966424753663,
+        "middle_plus": 0.00014815733621413325,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.0001828287559847063
+      },
+      "incomplete_swap": {
+        "nominal": 0.0002844117487995224,
+        "middle_plus": 0.00012552848429671611,
+        "high_plus": 0.002557657742711451,
+        "additive": 0.0023987744782086448
+      },
+      "phase": {
+        "nominal": 6.0477605460240724e-06,
+        "middle_plus": 3.5913390503683473e-06,
+        "high_plus": 9.31444751595123e-06,
+        "additive": 6.8580260202955046e-06
+      }
+    }
+  },
+  "DEC05-J": {
+    "task": "DEC05-J",
+    "date": "2026-12-05",
+    "head": "12f86fe9b0a9428b647ed7570a0e9e9cd6f3db9c",
+    "samples": [
+      [
+        "joint_LH",
+        [
+          0.1,
+          0.0,
+          0.1
+        ]
+      ]
+    ],
+    "max_propagations": 1,
+    "wave": {
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "peak_MHz": [
+        9.630301722557885,
+        27.06104112225005,
+        19.66418397328495
+      ],
+      "phases_rad": [
+        -1.0966645500088283,
+        -1.0930363058490178,
+        -2.0467413098760145
+      ],
+      "duration_ns": 200.0,
+      "envelope": "sin\u00b2(pi*t/T)",
+      "target": "-i sigma_x in nominal G01-positive gauge"
+    },
+    "dt_ns": 0.005,
+    "acceptance": {
+      "F_abs": 1e-07,
+      "leak_abs": 1e-07,
+      "isometry_max_element": 1e-08,
+      "strict_target": 0.999
+    },
+    "limits": {
+      "admission_s": 60,
+      "admission_available_GiB": 5,
+      "normal_pressure": 1,
+      "admission_poll_s": 5,
+      "swap_growth_bytes": 67108864,
+      "worker_RSS_GiB": 2.5,
+      "live_reserve_GiB": 2,
+      "per_case_wall_s": 360,
+      "live_poll_s": 0.5,
+      "grace_s": 3,
+      "stall_s": 120
+    },
+    "inputs_sha256": {
+      "Figures/ThreeToneGate/ladder/best.npz": "7e8b9d32f3d52eb97c9c453741e3c706d994178e1f8a44e48abd8e438026e7ae",
+      "Figures/ThreeToneGate/pulses/robust_sin2_T200.json": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+      "Figures/ThreeToneGate/report/validate_robust_sin2_T200.txt": "1cdd52b7191f1b1e91bce2686632b1b29529f1cc3d55697f707d615b2ed345bc",
+      "Simulations/ThreeToneGate/pulses.py": "8f91e9d3870db6c04421219d09a4584262c067fce71946fb378f1f97f36edc57",
+      "Simulations/ThreeToneGate/sensitivity.py": "12680e392095778fd7713dcd4c3926429176fb232055f3b471069d69dc84d93f"
+    },
+    "joint_carriers_GHz": [
+      2.571618008860744,
+      2.9446258817342232,
+      5.516499030309707
+    ],
+    "nominal_closure_MHz": -0.2551397147403378,
+    "joint_closure_MHz": -0.25513971473944963,
+    "additive_null": {
+      "F": {
+        "nominal": 0.9995489008474676,
+        "low_plus": 0.9997657244411476,
+        "high_plus": 0.9972377167468292,
+        "additive": 0.9974545403405091
+      },
+      "worst_final_leakage": {
+        "nominal": 0.00024244278192563415,
+        "low_plus": 0.00022890823465751773,
+        "high_plus": 0.0002602366813162276,
+        "additive": 0.0002467021340481112
+      },
+      "average_final_leakage": {
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.00018143616510240372
+      },
+      "transfer_input_0": {
+        "nominal": 0.999409572647169,
+        "low_plus": 0.9997238246952104,
+        "high_plus": 0.9959662851783435,
+        "additive": 0.996280537226385
+      },
+      "transfer_input_1": {
+        "nominal": 0.9994159128250858,
+        "low_plus": 0.9997309049508611,
+        "high_plus": 0.9959701194694802,
+        "additive": 0.9962851115952555
+      },
+      "mean_loss": {
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.00018143616510240372
+      },
+      "incomplete_swap": {
+        "nominal": 0.0002844117487995224,
+        "low_plus": 8.391363710142642e-05,
+        "high_plus": 0.002557657742711451,
+        "additive": 0.002357159631013355
+      },
+      "phase": {
+        "nominal": 6.0477605460240724e-06,
+        "low_plus": 3.5971973049164774e-06,
+        "high_plus": 9.31444751595123e-06,
+        "additive": 6.863884274843635e-06
+      }
+    }
+  },
+  "DEC05-K": {
+    "task": "DEC05-K",
+    "date": "2026-12-05",
+    "head": "12f86fe9b0a9428b647ed7570a0e9e9cd6f3db9c",
+    "samples": [
+      [
+        "joint_LM",
+        [
+          0.1,
+          0.1,
+          0.0
+        ]
+      ]
+    ],
+    "max_propagations": 1,
+    "wave": {
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "peak_MHz": [
+        9.630301722557885,
+        27.06104112225005,
+        19.66418397328495
+      ],
+      "phases_rad": [
+        -1.0966645500088283,
+        -1.0930363058490178,
+        -2.0467413098760145
+      ],
+      "duration_ns": 200.0,
+      "envelope": "sin\u00b2(pi*t/T)",
+      "target": "-i sigma_x in nominal G01-positive gauge"
+    },
+    "dt_ns": 0.005,
+    "acceptance": {
+      "F_abs": 1e-07,
+      "leak_abs": 1e-07,
+      "isometry_max_element": 1e-08,
+      "strict_target": 0.999
+    },
+    "limits": {
+      "admission_s": 60,
+      "admission_available_GiB": 5,
+      "normal_pressure": 1,
+      "admission_poll_s": 5,
+      "swap_growth_bytes": 67108864,
+      "worker_RSS_GiB": 2.5,
+      "live_reserve_GiB": 2,
+      "per_case_wall_s": 360,
+      "live_poll_s": 0.5,
+      "grace_s": 3,
+      "stall_s": 120
+    },
+    "inputs_sha256": {
+      "Figures/ThreeToneGate/ladder/best.npz": "7e8b9d32f3d52eb97c9c453741e3c706d994178e1f8a44e48abd8e438026e7ae",
+      "Figures/ThreeToneGate/pulses/robust_sin2_T200.json": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+      "Figures/ThreeToneGate/report/validate_robust_sin2_T200.txt": "1cdd52b7191f1b1e91bce2686632b1b29529f1cc3d55697f707d615b2ed345bc",
+      "Simulations/ThreeToneGate/pulses.py": "8f91e9d3870db6c04421219d09a4584262c067fce71946fb378f1f97f36edc57",
+      "Simulations/ThreeToneGate/sensitivity.py": "12680e392095778fd7713dcd4c3926429176fb232055f3b471069d69dc84d93f"
+    },
+    "joint_carriers_GHz": [
+      2.571618008860744,
+      2.9447258817342234,
+      5.5163990303097075
+    ],
+    "nominal_closure_MHz": -0.2551397147403378,
+    "joint_closure_MHz": -0.055139714739915746,
+    "additive_null": {
+      "F": {
+        "nominal": 0.9995489008474676,
+        "low_plus": 0.9997657244411476,
+        "middle_plus": 0.9997227228614519,
+        "additive": 0.999939546455132
+      },
+      "worst_final_leakage": {
+        "nominal": 0.00024244278192563415,
+        "low_plus": 0.00022890823465751773,
+        "middle_plus": 0.00022747334380211672,
+        "additive": 0.00021393879653400027
+      },
+      "average_final_leakage": {
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "middle_plus": 0.00014815733621413325,
+        "additive": 0.00013428241729842723
+      },
+      "transfer_input_0": {
+        "nominal": 0.999409572647169,
+        "low_plus": 0.9997238246952104,
+        "middle_plus": 0.999660122213801,
+        "additive": 0.9999743742618423
+      },
+      "transfer_input_1": {
+        "nominal": 0.9994159128250858,
+        "low_plus": 0.9997309049508611,
+        "middle_plus": 0.9996669777087835,
+        "additive": 0.9999819698345588
+      },
+      "mean_loss": {
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "middle_plus": 0.00014815733621413325,
+        "additive": 0.00013428241729842723
+      },
+      "incomplete_swap": {
+        "nominal": 0.0002844117487995224,
+        "low_plus": 8.391363710142642e-05,
+        "middle_plus": 0.00012552848429671611,
+        "additive": -7.49696274013799e-05
+      },
+      "phase": {
+        "nominal": 6.0477605460240724e-06,
+        "low_plus": 3.5971973049164774e-06,
+        "middle_plus": 3.5913390503683473e-06,
+        "additive": 1.1407758092607523e-06
+      }
+    },
+    "hypotheses": {
+      "additive": "I_LM=0",
+      "closure_dominated": "I_LM<0 (qualitative sign only)",
+      "magnitude": "No quantitative rank-one prediction preregistered."
+    },
+    "surrogate_plan": {
+      "diagonals": "H centered at \u00b10.1 MHz",
+      "off_diagonals": "I/J/K forward squares of 0.1 MHz",
+      "rank_one": "Post-measurement orthogonal Frobenius projection onto v1 v1^T with equal element weights; descriptive comparison, no sampling uncertainty estimate.",
+      "error_scope": "Centered diagonals and forward mixed stencils have different truncation errors."
+    }
+  }
+}

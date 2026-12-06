@@ -815,3 +815,31 @@ At 56 levels, a +0.10 rad middle-tone phase perturbation reduced X fidelity from
 **Detailed evidence:** [Scientific report, verified figures and numerical comparisons](research/reports/2026-11-24_25_three_tone_control/REPORT.md).
 
 **Status:** CLOSED by MAIN CHAT; November 24 work block continued into November 25.
+
+---
+
+## Work Block — 2026-12-05
+
+**Completed:** Integrated Thomas's latest symmetric three-tone gate results into the research workflow through a preserved isolated checkout. Authenticated and independently reproduced the saved 200 ns sin² best/80 gate with **99.95489% strict leakage-inclusive lab-frame X fidelity** and **0.02424% worst-case final leakage**. Established the exact independent kite-junction ±5% asymmetry mapping while preserving symmetric capacitors and the protected flux operating point.
+
+Validated complex phase-covariant state tracking, near-degenerate eigenbasis handling and logical target gauge consistency. Prepared the asymmetric pulse-transfer framework, with 25 passing tracking-validation tests and 28 passing sensitivity-validation tests. Physical validation remains pending.
+
+**Major finding:** Independent ±100 kHz carrier perturbations demonstrated strong direction-dependent frequency sensitivity, dominated by incomplete logical population transfer. Correlated M/H and L/H shifts preserving three-tone frequency closure recovered strict fidelity to **99.94375%** and **99.93435%**, respectively. The closure-changing L/M shift produced a negative interaction but maintained **99.90901%** fidelity.
+
+The finite-difference frequency sensitivity analysis indicates that **99.50% of the squared estimated fidelity-gradient magnitude** lies along the closure-normal direction. A fixed closure-normal rank-one fit captures **92.69% of the squared curvature-matrix Frobenius norm**. These results motivate a closure-based frequency parameterization while retaining all three frequency degrees of freedom.
+
+**Limitations:** All new gate propagations used Thomas's saved symmetric 80-level model. No physical asymmetric eigensolves or pulse optimizations were performed. The +50 kHz high-carrier quadratic prediction failed its quantitative accuracy criterion. The curvature matrix remains a finite-interval surrogate rather than an exact Hessian.
+
+The tracking-capable symmetric physical reference remains blocked pending the required V/W eigenvector export. Local reproduction exceeded the established resource safeguards, and no suitable existing export was recovered from accessible archives.
+
+**Next:** Authenticate the pending symmetric eigenvector export and proceed toward the preregistered independent kite-junction asymmetry checkpoints. Compare identical waveform transfer, spectroscopy-based carrier recalibration and restricted frequency/amplitude optimization. Independent amplitude sensitivity remains a complementary proposed task and was not executed during this block.
+
+**Detailed evidence:** [Scientific report and reproducibility evidence](research/reports/2026-12-05_asymmetric_readiness_and_carrier_sensitivity/REPORT.md).
+
+**Status:** CLOSED by MAIN CHAT on December 6, 2026.
+
+### Questions for Thomas
+
+1. Can we obtain the tracking-capable symmetric eigenvector export, including the physical basis and residual metadata?
+2. Does the observed frequency-closure compensation align with the expected three-tone control mechanism?
+3. Would a closure-based frequency parameterization be useful for the restricted asymmetric pulse optimization?
