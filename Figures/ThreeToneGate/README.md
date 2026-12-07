@@ -9,9 +9,32 @@ This builds on Emiliano's three-tone ring drive (carriers 2.558 / 2.960 / 5.518 
   - Circuit: EJ = 10, EC = 0.5, EL = ELK = 0.2, EJS = 4, ECS = 8, eC = 2.5, eP = 5.5 (GHz), symmetric, protected bias.
   - Stage-1 is solved per parity sector, so every state has exact parity.
   - The drive operator is `grid_phi` (P-odd).
-- **The two rings.** The tones close two mirror rings with identical |G| (parity):
-  - 0 -> 2 (L) -> 10 (M) -> 1 (H);
-  - 1 -> 3 -> 11 -> 0.
+- **The "ring" (driven loop).**
+  - **States involved.** Six states take part, forming three near-degenerate parity doublets. Energies are from k320:
+
+    | doublet | states (parity) | energy (MHz) | splitting |
+    |---|---|---|---|
+    | logical | 0 (+), 1 (−) | 0 | 0.116 MHz |
+    | first | 2 (−), 3 (+) | 2550.36 | 0.056 MHz |
+    | second | 10 (+), 11 (−) | 5496.28 | 0.51 MHz |
+
+  - **Couplings.** `grid_phi` is parity-odd, so it only couples states of opposite parity. Among these six states the strong couplings are:
+
+    | link | \|G\| | driven by |
+    |---|---|---|
+    | 0–2 and 1–3 | 2.96 | L tone |
+    | 2–10 and 3–11 | 1.02 | M tone |
+    | 1–10 and 0–11 | 1.23 | H tone |
+
+    The intra-doublet elements (0–1: 0.15, 2–3: 1.18, 10–11: 0.42) are at near-zero frequency and are not resonantly driven.
+  - **One loop, two halves.** The two transitions in each pair above differ in frequency by 0.06–0.6 MHz. That is much less than the 10–40 MHz drive Rabi rates, so each tone drives both transitions at once. The driven links therefore form one closed six-state loop (a hexagon):
+
+    0 −L− 2 −M− 10 −H− 1 −L− 3 −M− 11 −H− 0
+
+    The logical states sit at opposite corners.
+  - **Terminology.** Throughout this README, "the ring" means the half 0 → 2 → 10 → 1, and "the mirror ring" means the half 1 → 3 → 11 → 0. The two halves are related by the parity symmetry and have identical |G| on corresponding links.
+  - **How the gate works.** Starting from |0⟩, population goes out along both halves at once: 0 → 2 → 10 → 1 and 0 → 11 → 3 → 1. The two paths interfere at |1⟩. Starting from |1⟩ is the mirror image. This is why the population plots show 2 and 11 filling first and 3 and 10 later.
+  - **Closure condition.** Each half is a three-photon process. Its energy mismatch is f_L + f_M − f_H − f₀₁, about 0.1 MHz on the bare carriers. Going all the way round the loop also accumulates a synthetic loop phase, 2(φ_L + φ_M − φ_H). With the virtual-Z metric, this loop phase together with the closure detuning are the parameters that actually matter.
 - **Gauge.** Eigenvector phases are fixed so that G01 is real-positive, and every other state's largest coupling to {0, 1} is real-positive. Without this the X target is ill-defined, and the optimiser stalled at F ≈ 0.80.
 - **Fidelity.**
   - Strict: leakage-inclusive average gate fidelity to X = -i sigma_x, F = (Tr M^+M + |Tr X^+M|^2) / 6, with M the 2x2 logical block.
