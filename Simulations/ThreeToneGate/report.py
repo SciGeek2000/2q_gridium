@@ -18,7 +18,7 @@ import numpy as np
 
 from Simulations.ThreeToneGate import ladder
 from Simulations.ThreeToneGate.optimize import OUT as PULSES, load_models, param_from_dict
-from Simulations.ThreeToneGate.pulses import LabProblem
+from Simulations.ThreeToneGate.pulses import TONES, LabProblem, PulseParam
 
 REPORT = ladder.ROOT / 'Figures' / 'ThreeToneGate' / 'report'
 
@@ -196,6 +196,112 @@ def populations(pulse, rung='best', nlev=80, dt=0.005, offsets_MHz=(0.0, 0.0, 0.
     return summary
 
 
+def ripple(pulse, rung='k320', nlev=56, dt=0.01, out=None):
+    """Origin of the fast ripple on the population curves.
+
+    Propagates the pulse (midpoint lab frame, step ``dt``), removes the slow
+    part of each P(0 -> k)(t) with a 10 ns running mean and Fourier-analyses
+    the remainder.  The peaks are compared with the actual tone frequencies
+    f_k + delta_k and their differences; the off-resonant cross-drive of each
+    tone on each strongly coupled logical transition is estimated as
+    g / Delta, g = A |G_ij| / 2 (peak amplitude A).
+    """
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from Simulations.ThreeToneGate.pulses import TWO_PI
+    d = json.loads((PULSES / (pulse + '.json')).read_text())
+    p = PulseParam(T=d['T'], nfourier=d['nfourier'], drag=d['drag'],
+                   qfourier=d['qfourier'])
+    x = np.asarray(d['x'], float)
+    m = load_models([rung], nlev)[0]
+    nt = int(np.ceil(p.T / dt)); dt = p.T / nt
+    t = (np.arange(nt) + 0.5) * dt
+    f = m.path_freqs()
+    eps = p.envelopes(x, t)
+    drv = np.sum(np.real(eps * np.exp(-1j * TWO_PI * f[:, None] * t[None, :])), axis=0)
+    psi = np.zeros(m.n, complex); psi[0] = 1.0
+    P = np.empty((nt, m.n))
+    for k in range(nt):
+        H = drv[k] * m.G
+        H[np.diag_indices(m.n)] += m.E
+        w, V = np.linalg.eigh(H)
+        psi = V @ (np.exp(-1j * TWO_PI * w * dt) * (V.conj().T @ psi))
+        P[k] = np.abs(psi) ** 2
+    #actual tone frequencies (carrier + pulse detuning)
+    tone = {k: float(f[i] + 1e-3 * p.get(x, 'delta_' + k)) for i, k in enumerate(TONES)}
+    lines = dict(tone)
+    lines.update({'%s-%s' % (b, a): abs(tone[b] - tone[a])
+                  for a, b in (('L', 'M'), ('M', 'H'), ('L', 'H'))})
+    nsm = int(round(10.0 / dt))
+    cut = 2 * nsm
+    fr = None
+    res = dict(pulse=pulse, rung=rung, nlev=nlev, dt=dt, tone_GHz=tone,
+               states={}, cross_drive=[])
+    spectra = {}
+    for s in (0, 2, 3, 10):
+        y = P[:, s]
+        fast = (y - np.convolve(y, np.ones(nsm) / nsm, 'same'))[cut:-cut]
+        F = np.abs(np.fft.rfft(fast * np.hanning(len(fast))))
+        fr = np.fft.rfftfreq(len(fast), dt)
+        peaks = []
+        for i in np.argsort(F)[::-1]:
+            if fr[i] > 0.01 and all(abs(fr[i] - q) > 0.03 for q in peaks):
+                peaks.append(float(fr[i]))
+            if len(peaks) == 5:
+                break
+        spectra[s] = F
+        res['states'][str(s)] = dict(rms_fast=float(fast.std()), peaks_GHz=peaks)
+    #cross-drive of each tone on the strongly coupled transitions out of {0,1}
+    A = {k: float(np.max(np.abs(eps[i])) * 1e3) for i, k in enumerate(TONES)}   #MHz
+    E = m.E
+    for k in TONES:
+        for i in (0, 1):
+            for j in range(2, m.n):
+                g = 0.5 * A[k] * abs(m.G[i, j])                     #MHz
+                Delta = abs(abs(E[j] - E[i]) - tone[k]) * 1e3       #MHz
+                if g > 1.0 and Delta > 1.0 and g / Delta > 0.02:
+                    res['cross_drive'].append(dict(tone=k, i=i, j=j, g_MHz=g,
+                                                   Delta_MHz=Delta, ratio=g / Delta))
+    res['cross_drive'].sort(key=lambda r: -r['ratio'])
+    #figure
+    fig, axs = plt.subplots(2, 1, figsize=(11, 7.5))
+    ax = axs[0]
+    from scipy.ndimage import uniform_filter1d
+    tbeat = 1.0 / lines['M-L']
+    for s, c in ((0, 'C0'), (2, 'C2'), (3, 'C3')):
+        ax.plot(t, P[:, s], c, lw=0.8, alpha=0.6)
+        ax.plot(t, uniform_filter1d(P[:, s], int(round(tbeat / dt)), mode='nearest'),
+                c, lw=2, label=r'$P(0\rightarrow%d)$ (thin: raw, thick: %.2f ns mean)'
+                % (s, tbeat))
+    ax.set_xlim(0, p.T); ax.set_xlabel('Time (ns)'); ax.set_ylabel('population')
+    ax.legend(fontsize=9); ax.grid(alpha=0.3)
+    ax.set_title('%s on %s: raw populations vs. average over the L-M beat period' % (pulse, rung))
+    ax = axs[1]
+    for s, c in ((0, 'C0'), (2, 'C2'), (10, 'C4')):
+        ax.semilogy(fr, spectra[s] / spectra[0].max(), c, lw=1,
+                    label=r'$P(0\rightarrow%d)$, rms %.3f' % (s, res['states'][str(s)]['rms_fast']))
+    for nm, v in lines.items():
+        ax.axvline(v, color='k', ls=':', lw=0.8)
+        ax.text(v, 1.5, nm, rotation=90, fontsize=8, ha='right', va='top')
+    ax.set_xlim(0, 9); ax.set_ylim(1e-5, 2)
+    ax.set_xlabel('frequency (GHz)'); ax.set_ylabel('|FFT| of fast part (norm.)')
+    ax.legend(fontsize=9, loc='upper right'); ax.grid(alpha=0.3)
+    ax.set_title('Spectrum of P(t) minus its 10 ns running mean; dotted: tones and tone differences')
+    fig.tight_layout()
+    REPORT.mkdir(parents=True, exist_ok=True)
+    out = out or REPORT / ('ripple_%s_%s.png' % (pulse, rung))
+    fig.savefig(out, dpi=150)
+    plt.close(fig)
+    Path(str(out).replace('.png', '.json')).write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ('tone_GHz', 'states')}, indent=1))
+    for r in res['cross_drive'][:6]:
+        print('tone %s on %d-%d: g = %.1f MHz, Delta = %.1f MHz, g/Delta = %.3f'
+              % (r['tone'], r['i'], r['j'], r['g_MHz'], r['Delta_MHz'], r['ratio']))
+    print('wrote', out)
+    return res
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -210,7 +316,12 @@ def main(argv=None):
     s.add_argument('--dt', type=float, default=0.005)
     s.add_argument('--offsets', default='0,0,0', help='per-tone carrier offsets (MHz)')
     s.add_argument('--nshow', type=int, default=6)
+    s = sub.add_parser('ripple'); s.add_argument('--pulse', default='robust_sin2_T200')
+    s.add_argument('--rung', default='k320'); s.add_argument('--nlev', type=int, default=56)
     a = ap.parse_args(argv)
+    if a.cmd == 'ripple':
+        ripple(a.pulse, a.rung, a.nlev)
+        return
     if a.cmd == 'populations':
         for pl in a.pulses.split(','):
             populations(pl, a.rung, a.nlev, a.dt,

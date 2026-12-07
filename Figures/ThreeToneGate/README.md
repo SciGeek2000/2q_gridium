@@ -79,8 +79,34 @@ This builds on Emiliano's three-tone ring drive (carriers 2.558 / 2.960 / 5.518 
   - Up to ~38 % transient population passes through the ring states.
   - Both mirror rings carry population: 2/3 at 2.549 GHz and 10/11 at 5.493 GHz.
   - All of it returns by ~185 ns, leaving 1.6e-4 leakage per input.
-  - The fast ripples are the off-resonant (counter-rotating and cross-tone) terms that the lab-frame simulation keeps.
+  - The fast ripples are explained in the next subsection.
 - **DRAG+3F T120** passes through a similar ring path but leaves 3.5e-3 behind.
+
+### Origin of the fast population ripple (`report/ripple_robust_sin2_T200_k320.png`)
+Regenerate with `python -m Simulations.ThreeToneGate.report ripple --pulse robust_sin2_T200 --rung k320`, which also writes a `.json`. The analysis:
+- propagates the pulse in the lab frame at dt = 0.01 ns;
+- subtracts a 10 ns running mean from each P(0 -> k)(t);
+- Fourier-transforms what is left.
+
+**Suggested paper text.**
+> The populations in Fig. X carry a percent-level ripple on top of the smooth ring transfer. All three tones couple through the same operator, so each tone also drives every allowed transition near its frequency, not only the one it targets. The strongest such crosstalk is the middle tone acting on the first ring link 0↔2 (and its mirror 1↔3). This link has the largest matrix element in the ring, |⟨0|φ̂|2⟩| ≈ 2.96, compared with 1.02 for the 2↔10 link that the middle tone targets. That is why the middle tone needs the largest amplitude (27 MHz peak). The same amplitude drives 0↔2 at g ≈ 40 MHz, detuned by Δ ≈ 396 MHz (g/Δ ≈ 0.1). In the frame of the first tone, this term rotates at the difference of the two drive frequencies, f_M − f_L ≈ 0.373 GHz. The result is a beat of period about 2.7 ns, with a population amplitude of order g/Δ. Smaller lines at the individual tone frequencies, their sums and their differences (about 2.6, 2.9, 5.1, 5.5, 8.1 and 8.5 GHz) come from the counter-rotating terms. The dynamics are computed in the lab frame without the rotating-wave approximation, so these lines appear in the simulation. The ripple follows the pulse envelopes adiabatically and disappears as they ramp to zero. The optimizer was trained on the full lab-frame dynamics, so the gate fidelity already includes all of these terms. Averaged over one beat period, the populations are smooth.
+
+**Numbers behind the text** (robust sin² T200 on k320, 56 levels):
+
+| quantity | value |
+|---|---|
+| actual tone frequencies f_k + δ_k | L 2.573, M 2.946, H 5.520 GHz |
+| δ_L, δ_M, δ_H from the pulse | +22.6, +0.6, +23.5 MHz |
+| strongest ripple line in P(0→0), P(0→2), P(0→3) | **0.375 GHz** (= f_M − f_L) |
+| fast-part rms in P(0→0), P(0→2), P(0→3) | 0.019, 0.018, 0.020 |
+| fast-part rms in P(0→10) | 0.0015 (10/11 is not cross-driven this strongly) |
+| \|G\| on 0-2, 2-10, 1-10 | 2.96, 1.02, 1.23 |
+| M tone on 0-2: g, Δ, g/Δ | 40.1 MHz, 396 MHz, 0.10 |
+| L tone on 0-2 and H tone on 1-10: g/Δ | 0.63 and 0.51 |
+
+The L and H rows have Δ ≈ 23 MHz, the deliberate detuning of the outer tones; that part of the dynamics is intended, not a crosstalk ripple. It shows up as the slow ~0.05 GHz component of the spectrum and in the smooth curves.
+
+**Consequence.** The spacing between the M tone and the 0↔2 transition, about 400 MHz, together with the large |G₀₂|, limits how hard the middle tone can be driven. Shortening the gate scales g_M/Δ up as 1/T. This is the likely reason the T ≤ 120 ns pulses leak more (Stage 4), but it has not been checked directly.
 
 ## Conclusions
 1. **Recommended pulse:** robust sin² at T = 200 ns (`pulses/robust_sin2_T200.json`).
