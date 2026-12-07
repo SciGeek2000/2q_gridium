@@ -122,6 +122,80 @@ def tscan(prefixes):
     return table
 
 
+def populations(pulse, rung='best', nlev=80, dt=0.005, offsets_MHz=(0.0, 0.0, 0.0),
+                nshow=6, out=None):
+    """State populations vs time during the gate (CPhase-notebook style).
+
+    One panel per logical input state (|0>, |1>) showing P(i -> f)(t) for the
+    ``nshow`` states with the largest intermediate population, plus the three
+    drive envelopes.  Exact lab-frame CFM4 propagation; populations are in the
+    static eigenbasis (frame independent)."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from Simulations.ThreeToneGate.pulses import TONES, lab_propagate
+    d = json.loads((PULSES / ('%s.json' % pulse)).read_text())
+    p = param_from_dict(d)
+    x = np.asarray(d['x'])
+    m = load_models([rung], nlev)[0]
+    off = 1e-3 * np.asarray(offsets_MHz, float)
+    r = lab_propagate(m, p, x, offsets=off, dt=dt, return_traj=True)
+    t = np.array([0.0] + [q[0] for q in r['traj']])
+    P0 = np.zeros((m.n, 2)); P0[0, 0] = P0[1, 1] = 1.0
+    P = np.array([P0] + [q[1] for q in r['traj']])          #(nt, n, 2)
+    E = (m.E - m.E[0])
+    fig = plt.figure(figsize=(13, 8.5))
+    gs = fig.add_gridspec(2, 2, height_ratios=[2.2, 1])
+    summary = {}
+    for col in range(2):
+        ax = fig.add_subplot(gs[0, col])
+        top = np.argsort(P[:, :, col].max(axis=0))[::-1][:nshow]
+        for k in sorted(top):
+            ax.plot(t, P[:, k, col], lw=2,
+                    label=r'$P(%d\rightarrow%d)$  [%.3f GHz]' % (col, k, E[k]))
+        leak = 1.0 - P[:, :2, col].sum(axis=1)
+        ax.plot(t, leak, 'k--', lw=1.2, label='leakage (outside {0,1})')
+        tgt = 1 - col
+        ax.text(0.98, 0.95, r'$P(%d\rightarrow%d) = %.6f$' % (col, tgt, P[-1, tgt, col]) +
+                '\nleak = %.2e' % leak[-1], ha='right', va='top',
+                transform=ax.transAxes, fontsize=12,
+                bbox=dict(fc='w', ec='0.7', alpha=0.9))
+        ax.set_xlim(0, t[-1]); ax.set_ylim(-0.02, 1.02)
+        ax.set_xlabel('Time (ns)'); ax.set_ylabel(r'$P_{i\rightarrow f}$')
+        ax.set_title(r'Starting in $|%d\rangle$' % col)
+        ax.legend(loc='center left', fontsize=9)
+        ax.grid(alpha=0.3)
+        summary['from%d' % col] = dict(final={int(k): float(P[-1, k, col]) for k in top},
+                                       max={int(k): float(P[:, k, col].max()) for k in top},
+                                       leak=float(leak[-1]))
+    ax = fig.add_subplot(gs[1, :])
+    tt = np.linspace(0, p.T, 801)
+    eps = p.envelopes(x, tt)
+    for k, tone in enumerate(TONES):
+        i, j = {'L': (0, 2), 'M': (2, 10), 'H': (1, 10)}[tone]
+        ax.plot(tt, 1e3 * np.abs(eps[k]), lw=2,
+                label=r'%s: %d$\leftrightarrow$%d, $f$ = %.4f GHz' % (
+                    tone, i, j, m.path_freqs()[k] + off[k]))
+    ax.set_xlim(0, p.T); ax.set_xlabel('Time (ns)')
+    ax.set_ylabel(r'$|\varepsilon_k(t)|$ (MHz)')
+    ax.set_title('Drive envelopes (coefficient of grid_phi)')
+    ax.legend(fontsize=9); ax.grid(alpha=0.3)
+    fig.suptitle('%s on %s (%d levels, CFM4 dt=%g ns, offsets %s MHz):  F = %.6f,  '
+                 'F_vz = %.6f,  leak = %.2e' % (pulse, rung, nlev, dt,
+                                                list(offsets_MHz), r['F'], r['F_vz'],
+                                                r['leak']), fontsize=12)
+    fig.tight_layout(rect=[0, 0, 1, 0.96])
+    REPORT.mkdir(parents=True, exist_ok=True)
+    out = out or REPORT / ('populations_%s_%s_n%d.png' % (pulse, rung, nlev))
+    fig.savefig(out, dpi=150)
+    plt.close(fig)
+    summary.update(pulse=pulse, rung=rung, nlev=nlev, F=r['F'], F_vz=r['F_vz'],
+                   leak=r['leak'], offsets_MHz=list(offsets_MHz))
+    Path(str(out).replace('.png', '.json')).write_text(json.dumps(summary, indent=1))
+    print('wrote', out, ' F=%.6f leak=%.2e' % (r['F'], r['leak']))
+    return summary
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -131,7 +205,17 @@ def main(argv=None):
     s.add_argument('--rungs', default=None); s.add_argument('--nlev', type=int, default=56)
     s.add_argument('--workers', type=int, default=8)
     s = sub.add_parser('tscan'); s.add_argument('--prefix', required=True)
+    s = sub.add_parser('populations'); s.add_argument('--pulses', required=True)
+    s.add_argument('--rung', default='best'); s.add_argument('--nlev', type=int, default=80)
+    s.add_argument('--dt', type=float, default=0.005)
+    s.add_argument('--offsets', default='0,0,0', help='per-tone carrier offsets (MHz)')
+    s.add_argument('--nshow', type=int, default=6)
     a = ap.parse_args(argv)
+    if a.cmd == 'populations':
+        for pl in a.pulses.split(','):
+            populations(pl, a.rung, a.nlev, a.dt,
+                        tuple(float(v) for v in a.offsets.split(',')), a.nshow)
+        return
     if a.cmd == 'ladder':
         ladder_table(a.nlev)
     elif a.cmd == 'transfer':

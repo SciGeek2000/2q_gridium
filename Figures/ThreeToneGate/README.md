@@ -71,6 +71,17 @@ This builds on Emiliano's three-tone ring drive (carriers 2.558 / 2.960 / 5.518 
 | sin² T250 | best | 0.9989 | 0.9980 | 0.904 | 0.01 % |
 | DRAG+3F T120 | k320 | 0.972 | 0.980 | 0.969 | **3.1 %** |
 
+## Population dynamics (`report/populations_*.png`)
+- **What the figures show.** These follow the CPhase-notebook style: P(i -> f)(t) for each logical input, for the states with the largest intermediate population, plus the three drive envelopes.
+  - Exact lab-frame CFM4 on `best`, 80 levels, dt = 0.005 ns, eigenbasis populations.
+  - Regenerate with `python -m Simulations.ThreeToneGate.report populations --pulses robust_sin2_T200`.
+- **robust sin² T200** (F = 0.99955):
+  - Up to ~38 % transient population passes through the ring states.
+  - Both mirror rings carry population: 2/3 at 2.549 GHz and 10/11 at 5.493 GHz.
+  - All of it returns by ~185 ns, leaving 1.6e-4 leakage per input.
+  - The fast ripples are the off-resonant (counter-rotating and cross-tone) terms that the lab-frame simulation keeps.
+- **DRAG+3F T120** passes through a similar ring path but leaves 3.5e-3 behind.
+
 ## Conclusions
 1. **Recommended pulse:** robust sin² at T = 200 ns (`pulses/robust_sin2_T200.json`).
    - It reaches F = 0.9995 on the converged spectrum at 80 levels, with leakage 2e-4.
