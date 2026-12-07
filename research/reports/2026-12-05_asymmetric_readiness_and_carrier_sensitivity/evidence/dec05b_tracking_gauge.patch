@@ -1,0 +1,515 @@
+diff --git a/Simulations/StateTracking/four_mode_states.py b/Simulations/StateTracking/four_mode_states.py
+index aee9772..d4db22e 100644
+--- a/Simulations/StateTracking/four_mode_states.py
++++ b/Simulations/StateTracking/four_mode_states.py
+@@ -131,6 +131,7 @@ def solve_point(params, cutoffs, nlev, degeneracy_GHz=1e-3, **solver_opts):
+     """Solve Gridium4Mode at ``params`` (Gridium4Mode physical kwargs).
+ 
+     ``solver_opts`` are passed to Gridium4Mode (e.g. ``stage1_parity_sectors``).
++    ``degeneracy_GHz`` caps the roundoff-scale energy window for parity rotations.
+     """
+     model = Gridium4Mode(**params, **{k: cutoffs[k] for k in CUTOFF_KEYS},
+                          nlev=nlev, keep_states=True, **solver_opts)
+@@ -146,15 +147,16 @@ def solve_point(params, cutoffs, nlev, degeneracy_GHz=1e-3, **solver_opts):
+     P4 = (-1.0) ** np.arange(N4)
+     Pm = np.einsum('ams,ab,m,bmt->st', Wr.conj(), P_sector, P4, Wr,
+                    optimize=True)
+-    #Near-degenerate pairs (e.g. doublets split by kHz) come out of eigh in an
+-    #arbitrary basis.  Rotate each such group into parity eigenstates so that
+-    #every stored state has a definite parity (P commutes with H exactly at
+-    #the symmetric protected bias).
++    # Only rotate eigenvectors with energies equal to numerical roundoff.
++    # For a resolved split, diagonalizing projected parity can introduce
++    # off-diagonal H terms that a diagonal-energy caller would discard.
+     Wr = Wr.copy()
+     energies = energies.copy()
++    roundoff_GHz = 64 * np.finfo(energies.dtype).eps * max(1.0, np.max(abs(energies)))
++    rotation_tol = min(degeneracy_GHz, roundoff_GHz)
+     start = 0
+     for idx in range(1, len(energies) + 1):
+-        if idx == len(energies) or energies[idx] - energies[idx - 1] > degeneracy_GHz:
++        if idx == len(energies) or energies[idx] - energies[start] > rotation_tol:
+             if idx - start > 1:
+                 block = Pm[start:idx, start:idx]
+                 _, R = np.linalg.eigh(0.5 * (block + block.conj().T))
+diff --git a/Simulations/StateTracking/run_ideal_to_four_mode.py b/Simulations/StateTracking/run_ideal_to_four_mode.py
+index 16d2593..af77f50 100644
+--- a/Simulations/StateTracking/run_ideal_to_four_mode.py
++++ b/Simulations/StateTracking/run_ideal_to_four_mode.py
+@@ -433,6 +433,9 @@ def main(argv=None):
+         res = tc.track_path(solve, fm.overlap, np.linspace(0, 1, args.steps + 1),
+                             args.ntrack, start=previous,
+                             log=lambda s: print(s, flush=True))
++        if res.unresolved is not None:
++            raise ValueError('Unresolved state assignment in %s at lambda=%.6g (%s)'
++                             % (name, res.unresolved.lam, ', '.join(res.unresolved.issues)))
+         if junc is None:
+             print('Junction J1 at the segment start', flush=True)
+             junc = junction(res.steps[0].point, args.ntrack, args.nideal,
+diff --git a/Simulations/StateTracking/tracking_core.py b/Simulations/StateTracking/tracking_core.py
+index fb3eec4..08c17b2 100644
+--- a/Simulations/StateTracking/tracking_core.py
++++ b/Simulations/StateTracking/tracking_core.py
+@@ -12,12 +12,11 @@ states of the first point.  At each step it:
+   cross, while same-parity levels only avoid each other);
+ * if any assigned overlap is below ``min_overlap``, or a competitor in the
+   same sector is above ``max_ratio`` times the assigned overlap, it inserts
+-  the midpoint and retries, down to ``min_step``.  Steps that stay ambiguous at
+-  the minimum step are accepted and flagged.
++  the midpoint and retries, down to ``min_step``.  If a step remains ambiguous,
++  tracking stops and records the rejected proposal in ``result.unresolved``.
+ 
+-Only the label permutation is tracked.  Eigenvector signs are fixed
+-afterwards by the sign of the step overlap (``sign`` per tracked state), so
+-tracked matrix elements are continuous.
++Tracking permutes and rephases energy eigenvectors without mixing them.
++``sign`` is the multiplier applied to each raw candidate eigenvector.
+ """
+ 
+ from __future__ import annotations
+@@ -36,13 +35,15 @@ class TrackStep:
+     assigned_overlap: np.ndarray  #|<prev|new>| for each tracked label
+     competitor_ratio: np.ndarray
+     flagged: bool
+-    sign: np.ndarray              #complex phase relative to the path start
++    sign: np.ndarray | None       #complex phase, absent for rejected proposals
++    issues: tuple[str, ...] = ()
+ 
+ 
+ @dataclass
+ class TrackResult:
+     steps: list = field(default_factory=list)
+     refinements: list = field(default_factory=list)
++    unresolved: TrackStep | None = None
+ 
+     @property
+     def lambdas(self):
+@@ -73,9 +74,12 @@ def assign(ov, prev_parity, new_parity, max_ratio):
+     """Parity-restricted Hungarian assignment of tracked rows to new columns.
+ 
+     ``ov`` is |<prev_tracked | new>| with shape (ntrack, nnew), nnew >= ntrack.
+-    Returns (assignment, assigned overlap, competitor ratio).
++    Returns a proposed (assignment, assigned overlap, competitor ratio).
++    The caller must reject cross-parity proposals if a sector is undersupplied.
+     """
+     ntrack, nnew = ov.shape
++    if nnew < ntrack:
++        raise ValueError('Tracking requires at least as many candidates as tracked labels.')
+     cost = -np.asarray(ov, dtype=float).copy()
+     pp, pn = parity_sector(prev_parity), parity_sector(new_parity)
+     cost[pp[:, None] != pn[None, :]] = 1e3      #forbid cross-parity matches
+@@ -115,6 +119,8 @@ def track_path(solve, overlap, lambdas, ntrack, min_overlap=0.9,
+             competitor_ratio=np.zeros(ntrack),
+             flagged=False, sign=np.ones(ntrack, dtype=complex)))
+     else:
++        if start.flagged or start.sign is None:
++            raise ValueError('Cannot continue tracking from an ambiguous step.')
+         result.steps.append(TrackStep(
+             lam=lambdas[0], point=start.point, assignment=start.assignment,
+             assigned_overlap=np.ones(ntrack),
+@@ -133,8 +139,17 @@ def track_path(solve, overlap, lambdas, ntrack, min_overlap=0.9,
+         ov = np.abs(rows)
+         a, assigned, ratio = assign(
+             ov, prev.point.parity[prev.assignment], new.parity, max_ratio)
+-        bad = (assigned.min() < min_overlap) or (ratio.max() > max_ratio)
+-        if bad and abs(lam - prev.lam) > 2 * min_step:
++        issues = []
++        if np.any(parity_sector(prev.point.parity[prev.assignment])
++                  != parity_sector(new.parity[a])):
++            issues.append('no complete same-parity assignment')
++        if np.any(assigned <= 1e-15):
++            issues.append('vanishing overlap')
++        elif assigned.min() < min_overlap:
++            issues.append('low overlap')
++        if ratio.max() > max_ratio:
++            issues.append('competing same-parity overlap')
++        if issues and abs(lam - prev.lam) > 2 * min_step:
+             mid = 0.5 * (lam + prev.lam)
+             cache[lam] = new
+             pending.insert(0, mid)
+@@ -142,13 +157,22 @@ def track_path(solve, overlap, lambdas, ntrack, min_overlap=0.9,
+             log('  lambda=%.6g  refine (min ov %.3f, max ratio %.3f) -> %.6g'
+                 % (lam, assigned.min(), ratio.max(), mid))
+             continue
++        if issues:
++            result.unresolved = TrackStep(
++                lam=lam, point=new, assignment=a, assigned_overlap=assigned,
++                competitor_ratio=ratio, flagged=True, sign=None, issues=tuple(issues))
++            log('  lambda=%.6g  unresolved (min ov %.3f, max ratio %.3f): %s'
++                % (lam, assigned.min(), ratio.max(), ', '.join(issues)))
++            break
+         pending.pop(0)
+         step_phase = rows[np.arange(ntrack), a]
+-        step_phase = step_phase / np.maximum(np.abs(step_phase), 1e-15)
++        # c = <prev_raw|new_raw>. Applying prev.sign * conj(c)/|c| to
++        # new_raw makes its overlap with the aligned previous state positive.
++        step_phase = step_phase.conj() / assigned
+         result.steps.append(TrackStep(
+             lam=lam, point=new, assignment=a, assigned_overlap=assigned,
+-            competitor_ratio=ratio, flagged=bool(bad),
++            competitor_ratio=ratio, flagged=False,
+             sign=prev.sign * step_phase))
+-        log('  lambda=%.6g  min ov %.4f  max ratio %.3f%s'
+-            % (lam, assigned.min(), ratio.max(), '  FLAGGED' if bad else ''))
++        log('  lambda=%.6g  min ov %.4f  max ratio %.3f'
++            % (lam, assigned.min(), ratio.max()))
+     return result
+diff --git a/Simulations/ThreeToneGate/pulses.py b/Simulations/ThreeToneGate/pulses.py
+index 3b2beca..9ed595b 100644
+--- a/Simulations/ThreeToneGate/pulses.py
++++ b/Simulations/ThreeToneGate/pulses.py
+@@ -50,18 +50,21 @@ PATH = {'L': (0, 2), 'M': (2, 10), 'H': (1, 10)}
+ 
+ # --------------------------------------------------------------- metrics
+ 
+-def gate_metric(M, metric='strict'):
++def gate_metric(M, metric='strict', *, target=X_GATE):
+     """Fidelity of the logical block M and its costate Y (dF = Re<Y, dM>/3).
+ 
+-    strict  F = (Tr M^+M + |Tr X^+M|^2) / 6, no fitted phases.
++    strict  F = (Tr M^+M + |Tr X^+M|^2) / 6, no fitted phases. Supply
++            the representation of X in the same logical basis as M.
+     vz      maximised over Z(a) M Z(b) (virtual-Z frame updates absorbed
+             into the phases of neighbouring pulses):
+-            F = (Tr M^+M + (|M01| + |M10|)^2) / 6.
++            F = (Tr M^+M + (|M01| + |M10|)^2) / 6. This formula assumes
++            a logical X target and a diagonal logical Z, including rephasings
++            and swaps of the two logical basis states.
+     """
+     if metric == 'strict':
+-        tau = np.trace(X_GATE.conj().T @ M)
++        tau = np.trace(target.conj().T @ M)
+         F = (np.real(np.trace(M.conj().T @ M)) + abs(tau) ** 2) / 6.0
+-        return float(F), M + tau * X_GATE
++        return float(F), M + tau * target
+     a, b = abs(M[0, 1]), abs(M[1, 0])
+     s = a + b
+     F = (np.real(np.trace(M.conj().T @ M)) + s ** 2) / 6.0
+@@ -71,9 +74,9 @@ def gate_metric(M, metric='strict'):
+     return float(F), M + s * U
+ 
+ 
+-def all_metrics(U2):
++def all_metrics(U2, *, target=X_GATE):
+     M, K = U2[:2], U2[2:]
+-    return dict(F=gate_metric(M, 'strict')[0], F_vz=gate_metric(M, 'vz')[0],
++    return dict(F=gate_metric(M, 'strict', target=target)[0], F_vz=gate_metric(M, 'vz')[0],
+                 leak=float(np.linalg.eigvalsh(K.conj().T @ K).max()),
+                 rel_phase=float(np.angle(M[0, 1] / M[1, 0])) if abs(M[1, 0]) > 0 else 0.0)
+ 
+@@ -85,9 +88,11 @@ class Model:
+     E: np.ndarray            #(n,) GHz, E[0] = 0
+     G: np.ndarray            #(n, n) complex
+     name: str = ''
++    target: np.ndarray = field(default_factory=lambda: X_GATE.copy())
++    basis_phases: np.ndarray | None = None
+ 
+     @classmethod
+-    def from_arrays(cls, E, G, nlev=None, name='', gauge=True):
++    def from_arrays(cls, E, G, nlev=None, name='', gauge=True, *, target=None):
+         """Truncate to ``nlev`` and fix the eigenvector phases.
+ 
+         The X target is only defined once the relative phase of |0> and |1>
+@@ -95,22 +100,33 @@ class Model:
+         logical X is the Pauli generated by grid_phi itself.  All other
+         states are rephased so that their largest coupling to {0, 1} is real
+         positive (cosmetic: it does not affect any result).
++
++        An explicit logical X target is in the input basis and undergoes the
++        same rephasing as G. If G01 is too small to fix the gauge, the explicit
++        target and input logical phases are required. With gauge=False and
++        no explicit target, the input basis is assumed already canonical.
+         """
+         n = len(E) if nlev is None else int(nlev)
+         E = np.asarray(E, float)[:n]
+         G = np.asarray(G, complex)[:n, :n].copy()
++        ph = np.ones(n, complex)
+         if gauge:
+-            ph = np.ones(n, complex)
+             #|s> -> ph_s |s>  gives  G'_ks = conj(ph_k) G_ks ph_s
+             if abs(G[0, 1]) > 1e-12:
+                 ph[1] = np.conj(G[0, 1]) / abs(G[0, 1])
++            elif target is None:
++                raise ValueError('G01 is too small to fix the logical gauge. Supply a target in the input basis.')
+             for s in range(2, n):
+                 row = np.array([np.conj(ph[0]) * G[0, s], np.conj(ph[1]) * G[1, s]])
+                 k = int(np.argmax(np.abs(row)))
+                 if abs(row[k]) > 1e-12:
+                     ph[s] = np.conj(row[k]) / abs(row[k])
+             G = ph.conj()[:, None] * G * ph[None, :]
+-        return cls(E=E - E[0], G=G, name=name)
++        if target is None:
++            target = X_GATE.copy()
++        else:
++            target = ph[:2].conj()[:, None] * np.asarray(target, complex) * ph[None, :2]
++        return cls(E=E - E[0], G=G, name=name, target=target, basis_phases=ph)
+ 
+     @property
+     def n(self):
+@@ -268,13 +284,13 @@ class RWAProblem:
+         frame = np.exp(-1j * TWO_PI * self.model.E * self.T)
+         U2 = frame[:, None] * psi                       #lab-frame columns
+         M = U2[:2, :]
+-        out = all_metrics(U2)
++        out = all_metrics(U2, target=self.model.target)
+         out.update(M=M, pops=np.abs(U2) ** 2)
+         if not grad:
+             return out
+         #dF = (1/3) Re sum_ab conj(Y_ab) dM_ab (lab frame).
+         #dM_lab = frame_logical * dM_I, so fold the frame into the costate.
+-        Fm, Y = gate_metric(M, self.metric)
++        Fm, Y = gate_metric(M, self.metric, target=self.model.target)
+         out['Fobj'] = Fm
+         lam_c = np.zeros((n, 2), complex)
+         #dF = (1/3) Re <Lambda, dpsi_I>, Lambda = conj(frame) Y
+@@ -377,11 +393,11 @@ class LabProblem:
+             if grad:
+                 Vs[m], ls[m], store[m + 1] = Vm, lm, psi
+         M = psi[:2]
+-        out = all_metrics(psi)
++        out = all_metrics(psi, target=self.model.target)
+         out.update(M=M, pops=np.abs(psi) ** 2)
+         if not grad:
+             return out
+-        Fm, Y = gate_metric(M, self.metric)
++        Fm, Y = gate_metric(M, self.metric, target=self.model.target)
+         out['Fobj'] = Fm
+         lam_c = np.zeros((n, 2), complex)
+         lam_c[:2] = Y
+@@ -436,7 +452,7 @@ def lab_propagate(model: Model, param: PulseParam, x, carriers=None,
+             psi = V @ (np.exp(-1j * TWO_PI * w * dt)[:, None] * (V.conj().T @ psi))
+         if return_traj and m % max(1, nt // 400) == 0:
+             traj.append((t0[m] + dt, np.abs(psi) ** 2))
+-    out = all_metrics(psi)
++    out = all_metrics(psi, target=model.target)
+     out.update(M=psi[:2], pops=np.abs(psi) ** 2, nt=nt)
+     if return_traj:
+         out['traj'] = traj
+diff --git a/Tests/phase_covariant_tracking_test.py b/Tests/phase_covariant_tracking_test.py
+new file mode 100644
+index 0000000..b83f25a
+--- /dev/null
++++ b/Tests/phase_covariant_tracking_test.py
+@@ -0,0 +1,222 @@
++"""Synthetic regression fixtures for DEC05-B. No circuit models are solved."""
++import json
++from types import SimpleNamespace
++
++import numpy as np
++import pytest
++
++from Simulations.StateTracking import four_mode_states as fm, tracking_core as tc
++from Simulations.ThreeToneGate.pulses import Model, X_GATE, all_metrics, gate_metric
++
++
++def point(energies, vec, parity, operator):
++    return SimpleNamespace(energies=np.asarray(energies), vec=vec,
++                           parity=np.asarray(parity), grid_phi=vec.conj().T @ operator @ vec)
++
++
++def track(points, ntrack=None, **kwargs):
++    return tc.track_path(lambda j: points[int(j)], lambda a, b: a.vec.conj().T @ b.vec,
++                         list(range(len(points))), ntrack or points[0].vec.shape[1],
++                         min_step=1.0, log=lambda _: None, **kwargs)
++
++
++@pytest.mark.parametrize('phases,ordering', [
++    ([0, 0, 0], [0, 1, 2]),
++    ([0.43, -1.25, 2.17], [0, 1, 2]),
++    ([0, 0, 0], [2, 0, 1]),
++    ([0, np.pi, np.pi], [0, 1, 2]),
++    ([0.72, -2.31, 1.22], [2, 0, 1]),
++])
++def test_phase_and_permutation(phases, ordering):
++    initial = np.eye(3, dtype=complex) * np.exp(1j * np.array([0.17, -0.31, 0.6]))
++    later = initial[:, ordering] * np.exp(1j * np.asarray(phases))
++    energies = np.array([0., .4, 1.])
++    parity = np.array([1, -1, 1])
++    G = np.array([[0, 1 + 2j, 0], [1 - 2j, 0, -2 + 1j], [0, -2 - 1j, 0]])
++    a, b = point(energies, initial, parity, G), point(energies, later, parity[ordering], G)
++    result = track([a, b])
++    matched = result.steps[-1]
++    np.testing.assert_array_equal(matched.assignment, np.argsort(ordering))
++    c = np.sum(initial.conj() * later[:, matched.assignment], axis=0)
++    np.testing.assert_allclose(c * matched.sign, 1, atol=1e-14)
++    np.testing.assert_allclose(result.tracked_matrix(1), a.grid_phi, atol=1e-14)
++
++
++def test_multistep_complex_ring_assignment(record_property):
++    energies = np.arange(12, dtype=float)
++    parity = np.array([1, -1, -1, 1, 1, -1, 1, -1, 1, -1, 1, -1])
++    rng = np.random.default_rng(146)
++    raw = rng.normal(size=(12, 12)) + 1j * rng.normal(size=(12, 12))
++    G = (raw + raw.conj().T) * (parity[:, None] != parity[None, :])
++    # Here rank_to_label changes because the synthetic energies cross.
++    orders = [np.arange(12), [1, 0, 3, 2, 4, 5, 6, 7, 8, 9, 11, 10],
++              [1, 0, 5, 2, 3, 4, 6, 7, 8, 11, 9, 10]]
++    points = [point(energies, np.eye(12, dtype=complex)[:, order]
++                    * np.exp(1j * rng.uniform(-np.pi, np.pi, 12)), parity[order], G)
++              for order in orders]
++    result = track(points[:2])
++    continued = track(points[1:], start=result.steps[-1])
++    uninterrupted = track(points)
++    for idx in (1, 2):
++        previous, current = uninterrupted.steps[idx - 1:idx + 1]
++        a = previous.point.vec[:, previous.assignment] * previous.sign
++        b = current.point.vec[:, current.assignment] * current.sign
++        np.testing.assert_allclose(a.conj().T @ b, np.eye(12), atol=1e-14)
++    step = continued.steps[-1]
++    np.testing.assert_allclose(step.sign, uninterrupted.steps[-1].sign, atol=1e-14)
++    assignment = np.argsort(orders[-1])
++    np.testing.assert_array_equal(step.assignment, assignment)
++    assert not step.flagged
++    rings = [[0, 2, 10, 1], [1, 3, 11, 0]]
++    observed = [step.assignment[ring].tolist() for ring in rings]
++    assert observed == [[1, 3, 11, 0], [0, 4, 9, 1]]
++    np.testing.assert_allclose(step.assigned_overlap, 1, atol=1e-14)
++    np.testing.assert_array_equal(step.competitor_ratio, 0)
++    for ring in rings:
++        i, j = np.array(ring[:-1]), np.array(ring[1:])
++        np.testing.assert_allclose(continued.tracked_matrix(1)[i, j], points[0].grid_phi[i, j],
++                                   atol=1e-14)
++    error = np.max(np.abs(continued.tracked_matrix(1) - points[0].grid_phi))
++    record_property('ring_assignment', json.dumps(dict(indices=observed,
++                    min_overlap=step.assigned_overlap.min(), max_competitor=step.competitor_ratio.max(),
++                    operator_error=error)))
++
++
++@pytest.mark.parametrize('kind', ['tie', 'tiny', 'wrong_parity'])
++def test_ambiguous_assignment_is_not_used(kind, record_property):
++    I = np.eye(3, dtype=complex)
++    a = point([0., 1., 2.], I, [1, 1, -1], I)
++    if kind == 'tie':
++        b = point([0., 1., 2.], I @ np.array([[1, 1, 0], [1j, -1j, 0], [0, 0, np.sqrt(2)]])
++                  / np.sqrt(2), [1, 1, -1], I)
++    elif kind == 'tiny':
++        b = point([0., 1.], I[:, 1:], [1, -1], I)
++    else:
++        b = point([0., 1., 2.], I, [-1, -1, -1], I)
++    result = track([a, b, a], ntrack=1, min_overlap=0.0)
++    assert len(result.steps) == 1
++    rejected = result.unresolved
++    assert rejected.flagged and rejected.sign is None and rejected.lam == 1
++    assert rejected.issues == (dict(tie='competing same-parity overlap', tiny='vanishing overlap',
++                                    wrong_parity='no complete same-parity assignment')[kind],)
++    record_property('ambiguity', json.dumps(dict(kind=kind, proposed=rejected.assignment.tolist(),
++                    overlap=rejected.assigned_overlap.tolist(), competitors=rejected.competitor_ratio.tolist(),
++                    reasons=rejected.issues)))
++    with pytest.raises(ValueError, match='ambiguous'):
++        track([b, a], ntrack=1, start=rejected)
++
++
++@pytest.mark.parametrize('split', [0., 4e-4])
++def test_parity_rotation_keeps_diagonal_eigenbasis(split, monkeypatch, record_property):
++    # Reversal has (+,-,+) parity on these three columns. Mix the first
++    # two by a complex unitary to obtain exact eigenvectors of the toy H.
++    p = np.array([[1, 1, 0], [0, 0, np.sqrt(2)], [1, -1, 0]]) / np.sqrt(2)
++    mix = np.array([[1, 1j, 0], [1j, 1, 0], [0, 0, np.sqrt(2)]]) / np.sqrt(2)
++    W = p @ mix
++    E = np.array([-2., -2. + split, 0.4])
++    H = (W * E) @ W.conj().T
++    toy = SimpleNamespace(levels=lambda: E, stage_states=dict(
++        V=np.eye(3), W=W, f4=1., x2=np.zeros(1), x3=np.zeros(1),
++        nvec=np.arange(-1, 2), N4=1, nkeep=3, grid_phi_sector=np.diag([-1., 0., 1.]),
++        w1=E, ECm=np.eye(4), K=np.eye(3)), stage1_cut_info=None)
++    monkeypatch.setattr(fm, 'Gridium4Mode', lambda **_: toy)
++    cut = dict(n1max=1, N2=1, L2=0, N3=1, L3=0, N4=1, nkeep=3)
++    solved = fm.solve_point({}, cut, nlev=3)
++    V = solved.W
++    H_basis = V.conj().T @ H @ V
++    errors = dict(
++        orthogonality=np.linalg.norm(V.conj().T @ V - np.eye(3), ord=np.inf),
++        hermiticity=np.linalg.norm(H_basis - H_basis.conj().T, ord=np.inf),
++        residual=np.linalg.norm(H @ V - V * solved.energies, ord=np.inf),
++        diagonality=np.linalg.norm(H_basis - np.diag(solved.energies), ord=np.inf))
++    record_property('eigenbasis', json.dumps(dict(split_GHz=split, **errors,
++                                                 parity=solved.parity.tolist())))
++    assert max(errors.values()) < 1e-13, errors
++    np.testing.assert_allclose(solved.energies, E, atol=1e-14)
++    if split:
++        np.testing.assert_array_equal(V, W)
++        np.testing.assert_allclose(solved.parity[:2], 0, atol=1e-14)
++    else:
++        np.testing.assert_allclose(np.abs(solved.parity), 1, atol=1e-14)
++        np.testing.assert_allclose(V[::-1], V * solved.parity, atol=1e-14)
++
++
++@pytest.mark.parametrize('value', [0., 1e-14 * (1 + 1j)])
++def test_weak_logical_gauge_requires_explicit_target(value):
++    G = np.array([[0, value], [np.conj(value), 0]], dtype=complex)
++    with pytest.raises(ValueError, match='G01'):
++        Model.from_arrays([0, 1], G)
++    model = Model.from_arrays([0, 1], G, target=X_GATE)
++    np.testing.assert_array_equal(model.target, X_GATE)
++    np.testing.assert_array_equal(model.G, G)
++
++
++@pytest.mark.parametrize('swap_logical', [False, True])
++def test_covariant_control_metrics(swap_logical, record_property):
++    E = np.array([0., .3, 1.1, 1.7])
++    H = np.diag(E)
++    G = np.array([[0, 1.3, 0, 2j], [1.3, 0, 1 - 1j, 0],
++                  [0, 1 + 1j, 0, 0.3j], [-2j, 0, -0.3j, 0]])
++    U = np.eye(4, dtype=complex)
++    U[:2, :2] = X_GATE
++    # Analytical unitary with asymmetric leakage and coherent logical error.
++    a, b = np.cos(0.22), np.sin(0.22)
++    L = np.array([[a, 0, 1j*b, 0], [0, 1, 0, 0], [1j*b, 0, a, 0], [0, 0, 0, 1]])
++    U = np.diag(np.exp(1j * np.array([.12, -.18, 0., .24]))) @ L @ U
++    order = [1, 0, 3, 2] if swap_logical else [0, 1, 3, 2]
++    S = np.eye(4)[:, order] * np.exp(1j * np.array([.41, -1.08, .43, 2.1]))
++    sl = S[:2, :2]
++    transform = lambda A: S.conj().T @ A @ S
++    Xp = sl.conj().T @ X_GATE @ sl
++    Up = transform(U)
++    Gp = transform(G)
++    Hp = transform(H)
++    np.testing.assert_allclose(Hp, np.diag(E[order]), atol=1e-14)
++    np.testing.assert_allclose(Gp, Gp.conj().T, atol=1e-14)
++    np.testing.assert_allclose(Up.conj().T @ Up, np.eye(4), atol=1e-14)
++    ref, cov = all_metrics(U[:, :2]), all_metrics(Up[:, :2], target=Xp)
++    errors = {key: abs(ref[key] - cov[key]) for key in ('F', 'F_vz', 'leak')}
++    back = np.argsort(order)
++    errors['population'] = np.max(np.abs(np.abs(Up[np.ix_(back, back[:2])])**2
++                                         - np.abs(U[:, :2])**2))
++    assert max(errors.values()) < 1e-14
++    _, Y = gate_metric(U[:2, :2])
++    _, Yp = gate_metric(Up[:2, :2], target=Xp)
++    np.testing.assert_allclose(Yp, sl.conj().T @ Y @ sl, atol=1e-14)
++    wrong = abs(ref['F'] - all_metrics(Up[:, :2])['F'])
++    assert wrong > 0.05          # fixed numeric X in a changed basis is a different target
++    model = Model.from_arrays(E[order], Gp, target=Xp)
++    q = model.basis_phases
++    assert model.G[0, 1].real > 0 and abs(model.G[0, 1].imag) < 1e-14
++    np.testing.assert_allclose(model.G, q.conj()[:, None] * Gp * q[None, :], atol=1e-14)
++    np.testing.assert_allclose(model.target, X_GATE, atol=1e-14)
++    Ug = q.conj()[:, None] * Up * q[None, :]
++    np.testing.assert_allclose(all_metrics(Ug[:, :2], target=model.target)['F'],
++                               ref['F'], atol=1e-14)
++    record_property('control_invariance', json.dumps(dict(swap_logical=swap_logical, **errors,
++                    fixed_target_error=wrong, nominal_F=ref['F'], nominal_F_vz=ref['F_vz'],
++                    nominal_leakage=ref['leak'])))
++
++
++def test_four_mode_overlap_orientation():
++    cut = dict(n1max=0, N2=2, L2=1, N3=1, L3=0, N4=1, nkeep=2)
++    common = dict(params={}, cutoffs=cut, energies=np.array([0., 1.]),
++                  V=np.eye(2), f4=1., parity=np.array([1., -1.]),
++                  grid_phi=np.eye(2), x2=np.array([-1., 1.]), x3=np.zeros(1))
++    a = fm.FourModePoint(W=np.eye(2), **common)
++    phase = np.exp(1j * np.array([.8, -1.35]))
++    b = fm.FourModePoint(W=np.diag(phase), **common)
++    np.testing.assert_allclose(fm.overlap(a, b), np.diag(phase), atol=1e-14)
++    np.testing.assert_allclose(fm.overlap(b, a), np.diag(phase.conj()), atol=1e-14)
++
++
++def test_positive_G01_does_not_redefine_an_explicit_target():
++    E = np.array([0., 1.])
++    G = np.array([[0, 1j], [-1j, 0]])
++    model = Model.from_arrays(E, G, target=X_GATE)
++    np.testing.assert_allclose(model.G[0, 1], 1)
++    assert np.max(np.abs(model.target - X_GATE)) > 0.5
++    S = np.diag(model.basis_phases)
++    U = S.conj().T @ X_GATE @ S
++    np.testing.assert_allclose(all_metrics(U, target=model.target)['F'], 1)
++    assert all_metrics(U)['F'] < 0.5

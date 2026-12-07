@@ -1,0 +1,3200 @@
+{
+  "nominal_saved_validation": {
+    "F_lab": 0.9995489008558841,
+    "leak_lab": 0.00024244278193005336
+  },
+  "count_ledger": {
+    "saved_model_propagations": 11,
+    "physical_circuit_eigensolves": 0,
+    "asymmetric_physical_models": 0,
+    "pulse_optimizations": 0,
+    "hpc_submissions_by_these_tasks": 0,
+    "DEC05_L": "NOT EXECUTED",
+    "earlier_Thomas_runs_excluded": true,
+    "basis": "A/D read-only audit; B/E synthetic receipts; C stop receipt; F\u2013K unique dispatch, watchdog, endpoint and summary records",
+    "run_receipts": {
+      "DEC05-F": {
+        "count": 3,
+        "completed": [
+          "nominal",
+          "minus",
+          "plus"
+        ],
+        "admission_min_available_GiB": 5.1968536376953125
+      },
+      "DEC05-G": {
+        "count": 1,
+        "completed": [
+          "plus_0p05"
+        ],
+        "admission_min_available_GiB": 5.6645355224609375
+      },
+      "DEC05-H": {
+        "count": 4,
+        "completed": [
+          "low_minus",
+          "low_plus",
+          "middle_minus",
+          "middle_plus"
+        ],
+        "admission_min_available_GiB": 5.8807830810546875
+      },
+      "DEC05-I": {
+        "count": 1,
+        "completed": [
+          "joint_MH"
+        ],
+        "admission_min_available_GiB": 5.6441650390625
+      },
+      "DEC05-J": {
+        "count": 1,
+        "completed": [
+          "joint_LH"
+        ],
+        "admission_min_available_GiB": 5.1866302490234375
+      },
+      "DEC05-K": {
+        "count": 1,
+        "completed": [
+          "joint_LM"
+        ],
+        "admission_min_available_GiB": 5.1009979248046875
+      }
+    }
+  },
+  "cases": {
+    "nominal": {
+      "task": "DEC05-F",
+      "carrier_offsets_MHz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "telemetry": {
+        "samples": 189,
+        "peak_rss_bytes": 120717312,
+        "min_available_GiB": 4.6718902587890625,
+        "max_swap_growth_bytes": 0,
+        "pressure_levels": [
+          1
+        ]
+      },
+      "label": "nominal",
+      "offset_H_MHz": 0,
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9995489008474676,
+      "F_vz": 0.9995549486080136,
+      "worst_final_leakage": 0.00024244278192563415,
+      "average_final_leakage": 0.00016063966424753663,
+      "final_leakage_by_input": [
+        0.00016439043851311673,
+        0.00015688888998195653
+      ],
+      "transfer_probabilities": [
+        0.999409572647169,
+        0.9994159128250858
+      ],
+      "relative_phase_rad": 0.006025611603856894,
+      "isometry_max_error": 2.1098234270766625e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {
+        "F": 8.41648972738085e-12,
+        "leak": 4.419208055050916e-15
+      },
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00016063966424753663,
+        "incomplete_swap": 0.0002844117487995224,
+        "phase": 6.0477605460240724e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 5.896292765007988e-05
+            },
+            {
+              "state": 68,
+              "population": 4.742534168537216e-05
+            },
+            {
+              "state": 11,
+              "population": 1.892910941003327e-05
+            },
+            {
+              "state": 10,
+              "population": 1.638739040735324e-05
+            },
+            {
+              "state": 2,
+              "population": 1.3894246389422399e-05
+            },
+            {
+              "state": 38,
+              "population": 4.2846880905139995e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18777618196323442,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.17336658516319733,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10519866076142731,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.08088224894431287,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.012620255464405714,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.010031538225676975,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.006130696175115893,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005577688374857363,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3818927620166268
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 5.8648002728463165e-05
+            },
+            {
+              "state": 3,
+              "population": 3.961159965614735e-05
+            },
+            {
+              "state": 69,
+              "population": 3.585588388273022e-05
+            },
+            {
+              "state": 38,
+              "population": 9.922655799796779e-06
+            },
+            {
+              "state": 10,
+              "population": 8.1639977354736e-06
+            },
+            {
+              "state": 11,
+              "population": 3.1231408049894073e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18741293556510663,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17563485753717734,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10391365051166451,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08290412041392575,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012628902128032077,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.009885738128928553,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.005996971012466817,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005589636482974563,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.38054483613527074
+        }
+      ],
+      "wall_seconds": 96.70410754100067,
+      "worker_peak_rss_bytes": 122273792,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "b7aee14264c8e7a468de81dd9969c42516ff191e1ed1ae59e0df7e5f95fd2aa9",
+      "delta_F": 0.0,
+      "strict_target_pass": true
+    },
+    "high_minus": {
+      "task": "DEC05-F",
+      "carrier_offsets_MHz": [
+        0.0,
+        0.0,
+        -0.1
+      ],
+      "telemetry": {
+        "samples": 187,
+        "peak_rss_bytes": 116277248,
+        "min_available_GiB": 4.928253173828125,
+        "max_swap_growth_bytes": 0,
+        "pressure_levels": [
+          1
+        ]
+      },
+      "label": "minus",
+      "offset_H_MHz": -0.1,
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.516299030309708
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9996507881358498,
+      "F_vz": 0.9996543960536975,
+      "worst_final_leakage": 0.00023100700430632773,
+      "average_final_leakage": 0.00014757276216125273,
+      "final_leakage_by_input": [
+        0.00015250625741904987,
+        0.0001426392669034556
+      ],
+      "transfer_probabilities": [
+        0.9995510590530068,
+        0.9995597018587856
+      ],
+      "relative_phase_rad": 0.004653727039526462,
+      "isometry_max_error": 2.0931034683258076e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00014757276216125273,
+        "incomplete_swap": 0.0001980312049443986,
+        "phase": 3.6079178477033125e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 5.58871674375012e-05
+            },
+            {
+              "state": 68,
+              "population": 4.6585514685880106e-05
+            },
+            {
+              "state": 2,
+              "population": 1.8332517218879345e-05
+            },
+            {
+              "state": 11,
+              "population": 1.4241042911109958e-05
+            },
+            {
+              "state": 10,
+              "population": 1.2217397223275943e-05
+            },
+            {
+              "state": 38,
+              "population": 3.882561159279182e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18676576172558318,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.17267582926886146,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10220858068149817,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.08318822652520304,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.01257988321604483,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.009989085052886324,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.0060958194498631265,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005859209116112339,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.37935617456987497
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 5.542004650811601e-05
+            },
+            {
+              "state": 69,
+              "population": 3.555495225617597e-05
+            },
+            {
+              "state": 3,
+              "population": 2.9966884368328536e-05
+            },
+            {
+              "state": 38,
+              "population": 9.685571436295804e-06
+            },
+            {
+              "state": 10,
+              "population": 8.338449091782654e-06
+            },
+            {
+              "state": 2,
+              "population": 2.3148906312992136e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18634950765907515,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17499111786703453,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10099058609954492,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08531067528974046,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012585553550434244,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.009846367179581447,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.005968702446497419,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005868773151490311,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3782188848571799
+        }
+      ],
+      "wall_seconds": 95.51463362499999,
+      "worker_peak_rss_bytes": 116342784,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "fbd726fbf5d009c5c0a6d31999227e6489cddd0d06ad304211bd88b60b882426",
+      "delta_F": 0.00010188728838222971,
+      "strict_target_pass": true
+    },
+    "high_plus": {
+      "task": "DEC05-F",
+      "carrier_offsets_MHz": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "telemetry": {
+        "samples": 185,
+        "peak_rss_bytes": 116883456,
+        "min_available_GiB": 5.5748748779296875,
+        "max_swap_growth_bytes": 0,
+        "pressure_levels": [
+          1
+        ]
+      },
+      "label": "plus",
+      "offset_H_MHz": 0.1,
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.516499030309707
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9972377167468292,
+      "F_vz": 0.9972470311943451,
+      "worst_final_leakage": 0.0002602366813162276,
+      "average_final_leakage": 0.00019531108401810968,
+      "final_leakage_by_input": [
+        0.0001981225585002315,
+        0.00019249960953598785
+      ],
+      "transfer_probabilities": [
+        0.9959662851783435,
+        0.9959701194694802
+      ],
+      "relative_phase_rad": 0.007490873342324877,
+      "isometry_max_error": 2.1505908165408982e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00019531108401810968,
+        "incomplete_swap": 0.002557657742711451,
+        "phase": 9.31444751595123e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 6.172852096988265e-05
+            },
+            {
+              "state": 68,
+              "population": 4.8129332964445355e-05
+            },
+            {
+              "state": 10,
+              "population": 2.6877160580629896e-05
+            },
+            {
+              "state": 11,
+              "population": 2.6595090385811396e-05
+            },
+            {
+              "state": 2,
+              "population": 1.7557508459032404e-05
+            },
+            {
+              "state": 3,
+              "population": 1.1911444146630671e-05
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.1879690387294938,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.1740652291743115,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10819013865802322,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.07763925726110406,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.012615499328050275,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.010100177829379607,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.006165481747161503,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005282396647419159,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3846909682240929
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 6.153443754028151e-05
+            },
+            {
+              "state": 3,
+              "population": 5.87875951686023e-05
+            },
+            {
+              "state": 69,
+              "population": 3.616448747335663e-05
+            },
+            {
+              "state": 11,
+              "population": 1.1815142384978031e-05
+            },
+            {
+              "state": 38,
+              "population": 1.0114918560061618e-05
+            },
+            {
+              "state": 10,
+              "population": 9.58253072434006e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18767227980270437,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17628692674002375,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.106832430622365,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.07957359728232835,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012628658960918882,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.00995164455137168,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.006025210278918385,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005296793918585827,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.38311937844628624
+        }
+      ],
+      "wall_seconds": 95.18485950000013,
+      "worker_peak_rss_bytes": 118423552,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "c9cd2253cfee9730c89c804fba302b61abce51a533efbabd1839aab7d80a7d8e",
+      "delta_F": -0.0023111841006384637,
+      "strict_target_pass": false
+    },
+    "high_plus_50kHz": {
+      "task": "DEC05-G",
+      "carrier_offsets_MHz": [
+        0.0,
+        0.0,
+        0.05
+      ],
+      "telemetry": {
+        "samples": 187,
+        "peak_rss_bytes": 116621312,
+        "min_available_GiB": 5.850250244140625,
+        "max_swap_growth_bytes": 0,
+        "pressure_levels": [
+          1
+        ]
+      },
+      "label": "plus_0p05",
+      "offset_H_MHz": 0.05,
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9446258817342232,
+        5.516449030309707
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9987343488685817,
+      "F_vz": 0.9987419188359999,
+      "worst_final_leakage": 0.00025061049289309484,
+      "average_final_leakage": 0.00017488221904290264,
+      "final_leakage_by_input": [
+        0.00017808302552124624,
+        0.00017168141256455904
+      ],
+      "transfer_probabilities": [
+        0.9981978005976652,
+        0.9982028381114929
+      ],
+      "relative_phase_rad": 0.006745507064655341,
+      "isometry_max_error": 2.122990672148717e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00017488221904290264,
+        "incomplete_swap": 0.0010831989660191877,
+        "phase": 7.569967418241674e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 6.039305891415454e-05
+            },
+            {
+              "state": 68,
+              "population": 4.7808287071252444e-05
+            },
+            {
+              "state": 11,
+              "population": 2.2423205395954732e-05
+            },
+            {
+              "state": 10,
+              "population": 2.0747129134223778e-05
+            },
+            {
+              "state": 2,
+              "population": 1.4458942445905694e-05
+            },
+            {
+              "state": 3,
+              "population": 7.0974260047822204e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18797755450441914,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.17371507587715568,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.1066959241907819,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.07938075693714357,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.012623587264076447,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.010062628897058851,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.006148112332043062,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005431611673684884,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3832640143027482
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 6.0143368003529156e-05
+            },
+            {
+              "state": 3,
+              "population": 4.785427047479375e-05
+            },
+            {
+              "state": 69,
+              "population": 3.602124917207022e-05
+            },
+            {
+              "state": 38,
+              "population": 1.0025761689011656e-05
+            },
+            {
+              "state": 10,
+              "population": 8.686625761981135e-06
+            },
+            {
+              "state": 11,
+              "population": 6.65790390859049e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18764593725514173,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17596000070525966,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10537527407985085,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08135740524001546,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012634302986615085,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.009915414723863253,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.006011105716422911,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.0054447792418286685,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3818057578307637
+        }
+      ],
+      "wall_seconds": 95.35303500000009,
+      "worker_peak_rss_bytes": 117686272,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "46a1bc624240383214e319042597f0695b6cdb57c91ff94edcd4afec735c9e01",
+      "delta_F": -0.0008145519788859135,
+      "strict_target_pass": false
+    },
+    "low_minus": {
+      "task": "DEC05-H",
+      "carrier_offsets_MHz": [
+        -0.1,
+        0.0,
+        0.0
+      ],
+      "telemetry": {
+        "samples": 187,
+        "min_available_GiB": 5.7796173095703125,
+        "peak_RSS_MiB": 110.609375,
+        "pressure_levels": [
+          1
+        ],
+        "max_swap_growth_bytes": 0
+      },
+      "label": "low_minus",
+      "carrier": "L",
+      "offset_MHz": -0.1,
+      "carriers_GHz": [
+        2.5714180088607437,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9977340538848588,
+      "F_vz": 0.9977434057256946,
+      "worst_final_leakage": 0.000264178408692335,
+      "average_final_leakage": 0.00020955691392893208,
+      "final_leakage_by_input": [
+        0.0002132532671388701,
+        0.00020586056071899406
+      ],
+      "transfer_probabilities": [
+        0.9967172171760347,
+        0.9967225568975859
+      ],
+      "relative_phase_rad": 0.007503063732764089,
+      "isometry_max_error": 2.1002533046043936e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00020955691392893208,
+        "incomplete_swap": 0.002047037381344372,
+        "phase": 9.351840835836178e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 6.77878440573138e-05
+            },
+            {
+              "state": 68,
+              "population": 5.10583364852019e-05
+            },
+            {
+              "state": 11,
+              "population": 3.914139989285867e-05
+            },
+            {
+              "state": 10,
+              "population": 2.0536942126696266e-05
+            },
+            {
+              "state": 3,
+              "population": 1.7398162135108076e-05
+            },
+            {
+              "state": 2,
+              "population": 1.1380439073685799e-05
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18893763861222748,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.17455565323796818,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10874270380882449,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.07837920560839069,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.012610150194770341,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.010359700786381756,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.0062663630337209736,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005350523018431072,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3878517839705047
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 6.824650450535384e-05
+            },
+            {
+              "state": 3,
+              "population": 5.2015115752637485e-05
+            },
+            {
+              "state": 69,
+              "population": 3.80770534801036e-05
+            },
+            {
+              "state": 10,
+              "population": 1.743376997000891e-05
+            },
+            {
+              "state": 38,
+              "population": 1.0897242076797358e-05
+            },
+            {
+              "state": 2,
+              "population": 9.636646501031961e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18860841229391379,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.1768191197717144,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10742237044918801,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.0803063220050095,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012620588645196855,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.010202266364227722,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.00612970757769809,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005364657546566032,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3862759435920846
+        }
+      ],
+      "wall_seconds": 95.24174308300007,
+      "worker_peak_rss_bytes": 117538816,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "e7a5d5a9e4c978d21d2478eacd4fed77a0e978a616270f9c0ecb7a19c9cbb7be",
+      "delta_F": -0.001814846962608807,
+      "strict_target_pass": false
+    },
+    "low_plus": {
+      "task": "DEC05-H",
+      "carrier_offsets_MHz": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "telemetry": {
+        "samples": 187,
+        "min_available_GiB": 5.817901611328125,
+        "peak_RSS_MiB": 111.109375,
+        "pressure_levels": [
+          1
+        ],
+        "max_swap_growth_bytes": 0
+      },
+      "label": "low_plus",
+      "carrier": "L",
+      "offset_MHz": 0.1,
+      "carriers_GHz": [
+        2.571618008860744,
+        2.9446258817342232,
+        5.5163990303097075
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9997657244411476,
+      "F_vz": 0.9997693216384526,
+      "worst_final_leakage": 0.00022890823465751773,
+      "average_final_leakage": 0.00014676474533183064,
+      "final_leakage_by_input": [
+        0.00015091588363533315,
+        0.00014261360702832814
+      ],
+      "transfer_probabilities": [
+        0.9997238246952104,
+        0.9997309049508611
+      ],
+      "relative_phase_rad": 0.004646408140661191,
+      "isometry_max_error": 2.098232698699576e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00014676474533183064,
+        "incomplete_swap": 8.391363710142642e-05,
+        "phase": 3.5971973049164774e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 5.087126403578916e-05
+            },
+            {
+              "state": 68,
+              "population": 4.3441036056847855e-05
+            },
+            {
+              "state": 2,
+              "population": 2.4558637070709928e-05
+            },
+            {
+              "state": 10,
+              "population": 1.863300683814567e-05
+            },
+            {
+              "state": 11,
+              "population": 7.412963571796774e-06
+            },
+            {
+              "state": 38,
+              "population": 3.3980024422662005e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18553488451843486,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.1721394653441912,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10176555160764242,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.08253582008931638,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.012541913000865136,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.009703218552632318,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.005993902313421557,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005776936023293152,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.37602110250278525
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 4.9938202922637964e-05
+            },
+            {
+              "state": 3,
+              "population": 3.888864467876609e-05
+            },
+            {
+              "state": 69,
+              "population": 3.3388014900719486e-05
+            },
+            {
+              "state": 38,
+              "population": 8.92705549284682e-06
+            },
+            {
+              "state": 10,
+              "population": 4.30784159940533e-06
+            },
+            {
+              "state": 2,
+              "population": 3.243186277067438e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18515887891968574,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17441065514974508,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10051074026196308,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08465642275601003,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012550939164888482,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.009569866002041402,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.005862970667955422,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005786074209029863,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3760468359811528
+        }
+      ],
+      "wall_seconds": 95.33885595899937,
+      "worker_peak_rss_bytes": 118063104,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "c2838322684713ea320a3e686664ec0dc75a6fb7ea45a5e6c34e81ce1dd87eb9",
+      "delta_F": 0.00021682359368002668,
+      "strict_target_pass": true
+    },
+    "middle_minus": {
+      "task": "DEC05-H",
+      "carrier_offsets_MHz": [
+        0.0,
+        -0.1,
+        0.0
+      ],
+      "telemetry": {
+        "samples": 187,
+        "min_available_GiB": 5.799224853515625,
+        "peak_RSS_MiB": 110.421875,
+        "pressure_levels": [
+          1
+        ],
+        "max_swap_growth_bytes": 0
+      },
+      "label": "middle_minus",
+      "carrier": "M",
+      "offset_MHz": -0.1,
+      "carriers_GHz": [
+        2.571518008860744,
+        2.944525881734223,
+        5.5163990303097075
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9975310823963985,
+      "F_vz": 0.9975404422336626,
+      "worst_final_leakage": 0.00026223744287248154,
+      "average_final_leakage": 0.00019992461248695783,
+      "final_leakage_by_input": [
+        0.0002041904943730877,
+        0.00019565873060082797
+      ],
+      "transfer_probabilities": [
+        0.9964075358634523,
+        0.9964137154334916
+      ],
+      "relative_phase_rad": 0.007507435660641934,
+      "isometry_max_error": 2.1868729049856483e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00019992461248695783,
+        "incomplete_swap": 0.00225963317517189,
+        "phase": 9.359837264022453e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 6.298062643068518e-05
+            },
+            {
+              "state": 68,
+              "population": 4.848516723293412e-05
+            },
+            {
+              "state": 11,
+              "population": 3.5667636601791284e-05
+            },
+            {
+              "state": 10,
+              "population": 2.0448649619292507e-05
+            },
+            {
+              "state": 3,
+              "population": 1.5995021128417953e-05
+            },
+            {
+              "state": 2,
+              "population": 1.5254129305340976e-05
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18833457195577816,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.1739216157492673,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10871582747276781,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.07816519608654887,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.01257703585461302,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.00993554713538217,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.006179700048433015,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005388382037957495,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3848992551607518
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 6.272409924886612e-05
+            },
+            {
+              "state": 3,
+              "population": 5.6989842044720794e-05
+            },
+            {
+              "state": 69,
+              "population": 3.657673679678598e-05
+            },
+            {
+              "state": 10,
+              "population": 1.4625891543607416e-05
+            },
+            {
+              "state": 38,
+              "population": 9.997965388459424e-06
+            },
+            {
+              "state": 11,
+              "population": 7.945161766690168e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18796328184449915,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17616033452027585,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10737033694548638,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08010599473739118,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012583587583296665,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.009780932593731022,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.006041020392603977,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005402182482959649,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.38326023600137765
+        }
+      ],
+      "wall_seconds": 95.38104154200028,
+      "worker_peak_rss_bytes": 117342208,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "f236954472d688030538363a90548cf3f16e83dac1310adb568a0bbc1b6747f5",
+      "delta_F": -0.0020178184510690755,
+      "strict_target_pass": false
+    },
+    "middle_plus": {
+      "task": "DEC05-H",
+      "carrier_offsets_MHz": [
+        0.0,
+        0.1,
+        0.0
+      ],
+      "telemetry": {
+        "samples": 187,
+        "min_available_GiB": 5.7724151611328125,
+        "peak_RSS_MiB": 112.265625,
+        "pressure_levels": [
+          1
+        ],
+        "max_swap_growth_bytes": 0
+      },
+      "label": "middle_plus",
+      "carrier": "M",
+      "offset_MHz": 0.1,
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9447258817342234,
+        5.5163990303097075
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9997227228614519,
+      "F_vz": 0.9997263142005023,
+      "worst_final_leakage": 0.00022747334380211672,
+      "average_final_leakage": 0.00014815733621413325,
+      "final_leakage_by_input": [
+        0.00015222158775459374,
+        0.00014409308467367273
+      ],
+      "transfer_probabilities": [
+        0.999660122213801,
+        0.9996669777087835
+      ],
+      "relative_phase_rad": 0.004642771295027339,
+      "isometry_max_error": 2.132094500950643e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00014815733621413325,
+        "incomplete_swap": 0.00012552848429671611,
+        "phase": 3.5913390503683473e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 5.4883853605153944e-05
+            },
+            {
+              "state": 68,
+              "population": 4.623183857420553e-05
+            },
+            {
+              "state": 2,
+              "population": 2.0630825841506604e-05
+            },
+            {
+              "state": 10,
+              "population": 1.677474808510308e-05
+            },
+            {
+              "state": 11,
+              "population": 8.856389067573783e-06
+            },
+            {
+              "state": 38,
+              "population": 3.893167452014682e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18621067980192393,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.1727751208695683,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10175134951553032,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.08268385820463814,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.01257931024425853,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.010136658869784121,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.006081535740860576,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005741366292053814,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.37904995640115713
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 5.4475857798107715e-05
+            },
+            {
+              "state": 69,
+              "population": 3.513701331840756e-05
+            },
+            {
+              "state": 3,
+              "population": 3.2679614749705856e-05
+            },
+            {
+              "state": 38,
+              "population": 9.799923228962327e-06
+            },
+            {
+              "state": 10,
+              "population": 5.485556472578209e-06
+            },
+            {
+              "state": 2,
+              "population": 3.6643736851721033e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18587424944660288,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.1750708451002704,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10052228751280828,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08479456602929825,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.01259208708702649,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.010000676907916554,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.005952738754720752,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005751060815257976,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.37797514973138047
+        }
+      ],
+      "wall_seconds": 95.2772517909998,
+      "worker_peak_rss_bytes": 117686272,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "25b93d98c573c352ccaac4de0ba347033bfb32be6709a033e5a5ed09f6430517",
+      "delta_F": 0.00017382201398430386,
+      "strict_target_pass": true
+    },
+    "joint_MH": {
+      "task": "DEC05-I",
+      "carrier_offsets_MHz": [
+        0.0,
+        0.1,
+        0.1
+      ],
+      "telemetry": {
+        "samples": 189,
+        "min_available_GiB": 5.44549560546875,
+        "peak_RSS_MiB": 114.5625,
+        "max_swap_growth_bytes": 0,
+        "pressure_levels": [
+          1
+        ]
+      },
+      "label": "joint_MH",
+      "offsets_MHz": [
+        0.0,
+        0.1,
+        0.1
+      ],
+      "carriers_GHz": [
+        2.571518008860744,
+        2.9447258817342234,
+        5.516499030309707
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9994374919110278,
+      "F_vz": 0.9994435110348118,
+      "worst_final_leakage": 0.0002428970430098118,
+      "average_final_leakage": 0.0001610187092067258,
+      "final_leakage_by_input": [
+        0.0001636477263194537,
+        0.0001583896920939979
+      ],
+      "transfer_probabilities": [
+        0.9992436215961826,
+        0.9992479301994198
+      ],
+      "relative_phase_rad": 0.006011830896368155,
+      "isometry_max_error": 2.0422996627189605e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.0001610187092067258,
+        "incomplete_swap": 0.00039547027634341823,
+        "phase": 6.019123783951308e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 5.783829404764848e-05
+            },
+            {
+              "state": 68,
+              "population": 4.706682107543333e-05
+            },
+            {
+              "state": 10,
+              "population": 2.2407897381644146e-05
+            },
+            {
+              "state": 2,
+              "population": 1.652092910672483e-05
+            },
+            {
+              "state": 11,
+              "population": 1.2699108413638911e-05
+            },
+            {
+              "state": 38,
+              "population": 4.294121128518206e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18719744094267607,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.17344527595098727,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10470600880740329,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.08035056009868438,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.012615092252191828,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.010173229222508478,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.006113673064456606,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005460944483199246,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3815084975212531
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 5.7583258209888666e-05
+            },
+            {
+              "state": 3,
+              "population": 4.217409504102426e-05
+            },
+            {
+              "state": 69,
+              "population": 3.5439624652792515e-05
+            },
+            {
+              "state": 38,
+              "population": 1.003621917046407e-05
+            },
+            {
+              "state": 11,
+              "population": 6.665731301846794e-06
+            },
+            {
+              "state": 10,
+              "population": 4.963567571321125e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18691069150877215,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17569501282119127,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10340927691961413,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08236391694509229,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012630502128753641,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.010034183509546773,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.00597843092778424,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005473244883324343,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.38022640975383953
+        }
+      ],
+      "wall_seconds": 96.4289063339993,
+      "worker_peak_rss_bytes": 120193024,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "09e8ee30526357a76fb6157b96198907558f297010959c611dff3b83b8796201",
+      "delta_F": -0.0001114089364397941,
+      "strict_target_pass": true
+    },
+    "joint_LH": {
+      "task": "DEC05-J",
+      "carrier_offsets_MHz": [
+        0.1,
+        0.0,
+        0.1
+      ],
+      "telemetry": {
+        "samples": 188,
+        "min_available_GiB": 5.10784912109375,
+        "peak_RSS_MiB": 115.46875,
+        "max_swap_growth_bytes": 0,
+        "pressure_levels": [
+          1
+        ]
+      },
+      "label": "joint_LH",
+      "offsets_MHz": [
+        0.1,
+        0.0,
+        0.1
+      ],
+      "carriers_GHz": [
+        2.571618008860744,
+        2.9446258817342232,
+        5.516499030309707
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9993434625991463,
+      "F_vz": 0.9993494889317064,
+      "worst_final_leakage": 0.000246236367082504,
+      "average_final_leakage": 0.0001587216796418521,
+      "final_leakage_by_input": [
+        0.00016166112186153593,
+        0.00015578223742216828
+      ],
+      "transfer_probabilities": [
+        0.9991012107786231,
+        0.9991059776779115
+      ],
+      "relative_phase_rad": 0.006015857862650033,
+      "isometry_max_error": 2.1370460956404713e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.0001587216796418521,
+        "incomplete_swap": 0.0004917894097210373,
+        "phase": 6.026332560082892e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 5.3523663393463564e-05
+            },
+            {
+              "state": 68,
+              "population": 4.436657096611467e-05
+            },
+            {
+              "state": 10,
+              "population": 2.336948543029906e-05
+            },
+            {
+              "state": 2,
+              "population": 2.1191251261350973e-05
+            },
+            {
+              "state": 11,
+              "population": 1.100496590997564e-05
+            },
+            {
+              "state": 3,
+              "population": 3.757265542452073e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18656203226073131,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.1728112251765781,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.10469376678354042,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.08015509908949228,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.012580551043462812,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.00974759840503035,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.006027345617765188,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005497638606060203,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.37852428532083976
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 5.2693367705768515e-05
+            },
+            {
+              "state": 3,
+              "population": 4.842282168196655e-05
+            },
+            {
+              "state": 69,
+              "population": 3.379462598247936e-05
+            },
+            {
+              "state": 38,
+              "population": 9.161755675990954e-06
+            },
+            {
+              "state": 11,
+              "population": 6.995199523360247e-06
+            },
+            {
+              "state": 10,
+              "population": 3.7229805120180962e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.18623417883570134,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17503649510489128,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.10337160227077587,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08218102969514088,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.012592056384341103,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.009610964954912683,
+              "time_ns": 91.005
+            },
+            {
+              "state": 20,
+              "population": 0.005890062402430892,
+              "time_ns": 89.505
+            },
+            {
+              "state": 21,
+              "population": 0.005509694902945903,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3777477336251148
+        }
+      ],
+      "wall_seconds": 95.89794095900106,
+      "worker_peak_rss_bytes": 121143296,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "fd420a779d59898b53c328dafc53ada146a7cf08e4bcaaf88202407b65957f62",
+      "delta_F": -0.0002054382483213102,
+      "strict_target_pass": true
+    },
+    "joint_LM": {
+      "task": "DEC05-K",
+      "carrier_offsets_MHz": [
+        0.1,
+        0.1,
+        0.0
+      ],
+      "telemetry": {
+        "samples": 187,
+        "min_available_GiB": 5.0067138671875,
+        "peak_RSS_MiB": 110.734375,
+        "max_swap_growth_bytes": 0,
+        "pressure_levels": [
+          1
+        ]
+      },
+      "label": "joint_LM",
+      "offsets_MHz": [
+        0.1,
+        0.1,
+        0.0
+      ],
+      "carriers_GHz": [
+        2.571618008860744,
+        2.9447258817342234,
+        5.5163990303097075
+      ],
+      "dt_ns": 0.005,
+      "nt": 40000,
+      "F": 0.9990900789321753,
+      "F_vz": 0.9990919424856285,
+      "worst_final_leakage": 0.00021745222051524024,
+      "average_final_leakage": 0.00015094940082369964,
+      "final_leakage_by_input": [
+        0.00015522019037392414,
+        0.00014667861127347516
+      ],
+      "transfer_probabilities": [
+        0.9987099705041511,
+        0.9987168063384075
+      ],
+      "relative_phase_rad": 0.0033460029459809327,
+      "isometry_max_error": 2.102473750653644e-11,
+      "G01": [
+        0.15015020532059198,
+        -8.821230842046728e-19
+      ],
+      "nominal_errors": {},
+      "validation_pass": true,
+      "infidelity_components": {
+        "mean_loss": 0.00015094940082369964,
+        "incomplete_swap": 0.0007571081345468064,
+        "phase": 1.863553453218536e-06
+      },
+      "nonlogical": [
+        {
+          "input": 0,
+          "endpoint": [
+            {
+              "state": 69,
+              "population": 4.7193782896645754e-05
+            },
+            {
+              "state": 68,
+              "population": 4.2131309663610245e-05
+            },
+            {
+              "state": 2,
+              "population": 3.364791511025571e-05
+            },
+            {
+              "state": 10,
+              "population": 2.211571147198388e-05
+            },
+            {
+              "state": 3,
+              "population": 3.4607984439804694e-06
+            },
+            {
+              "state": 38,
+              "population": 3.0363359973890453e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 3,
+              "population": 0.18340168311607843,
+              "time_ns": 112.505
+            },
+            {
+              "state": 2,
+              "population": 0.17166302634588718,
+              "time_ns": 67.005
+            },
+            {
+              "state": 11,
+              "population": 0.09844558663967369,
+              "time_ns": 85.005
+            },
+            {
+              "state": 10,
+              "population": 0.08361649112451412,
+              "time_ns": 134.005
+            },
+            {
+              "state": 9,
+              "population": 0.01249684401279582,
+              "time_ns": 112.505
+            },
+            {
+              "state": 8,
+              "population": 0.009850809721341083,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.005954292519603537,
+              "time_ns": 89.505
+            },
+            {
+              "state": 20,
+              "population": 0.005933416700051536,
+              "time_ns": 114.005
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3737876103645911
+        },
+        {
+          "input": 1,
+          "endpoint": [
+            {
+              "state": 68,
+              "population": 4.620592476692684e-05
+            },
+            {
+              "state": 3,
+              "population": 3.812708105105378e-05
+            },
+            {
+              "state": 69,
+              "population": 3.265948071989455e-05
+            },
+            {
+              "state": 2,
+              "population": 9.981545781760357e-06
+            },
+            {
+              "state": 38,
+              "population": 8.765677057357155e-06
+            },
+            {
+              "state": 11,
+              "population": 5.573092109031414e-06
+            }
+          ],
+          "transient_peaks": [
+            {
+              "state": 2,
+              "population": 0.1830692751180384,
+              "time_ns": 112.505
+            },
+            {
+              "state": 3,
+              "population": 0.17396058944821235,
+              "time_ns": 67.005
+            },
+            {
+              "state": 10,
+              "population": 0.09724193986283783,
+              "time_ns": 85.005
+            },
+            {
+              "state": 11,
+              "population": 0.08583123004702015,
+              "time_ns": 134.005
+            },
+            {
+              "state": 8,
+              "population": 0.0125119762955756,
+              "time_ns": 112.505
+            },
+            {
+              "state": 9,
+              "population": 0.00972755561574659,
+              "time_ns": 91.005
+            },
+            {
+              "state": 21,
+              "population": 0.005939758410177285,
+              "time_ns": 114.005
+            },
+            {
+              "state": 20,
+              "population": 0.0058278998237580445,
+              "time_ns": 89.505
+            }
+          ],
+          "max_sampled_nonlogical_population": 0.3739727260530613
+        }
+      ],
+      "wall_seconds": 95.50820308400034,
+      "worker_peak_rss_bytes": 117653504,
+      "cfm4_original_function_sha256": "6dba5cf7dc63bde551c48a0d079c11070649185bd6381ff179396ab40a173bf9",
+      "endpoint_sha256": "c8d23d6c52310e6e7d5b9563ead6658077072193852163b884e2e7e6867d008b",
+      "delta_F": -0.00045882191529234007,
+      "strict_target_pass": true
+    }
+  },
+  "high_prediction_validation": {
+    "comparison": {
+      "errors": {
+        "F": {
+          "predicted": 0.9986694708986804,
+          "measured": 0.9987343488685817,
+          "signed_error": 6.487796990128913e-05,
+          "absolute_error": 6.487796990128913e-05,
+          "relative_error": 6.496440693526647e-05
+        },
+        "worst_final_leakage": {
+          "predicted": 0.00025054496639952,
+          "measured": 0.00025061049289309484,
+          "signed_error": 6.552649357485915e-08,
+          "absolute_error": 6.552649357485915e-08,
+          "relative_error": 0.00026153586127278385
+        },
+        "average_final_leakage": {
+          "predicted": 0.000175274809422287,
+          "measured": 0.00017488221904290264,
+          "signed_error": -3.9259037938436936e-07,
+          "absolute_error": 3.9259037938436936e-07,
+          "relative_error": 0.00223985626159494
+        },
+        "transfer_input_0": {
+          "predicted": 0.9981006540456298,
+          "measured": 0.9981978005976652,
+          "signed_error": 9.714655203540978e-05,
+          "absolute_error": 9.714655203540978e-05,
+          "relative_error": 9.73314180705552e-05
+        },
+        "transfer_input_1": {
+          "predicted": 0.9981057666875213,
+          "measured": 0.9982028381114929,
+          "signed_error": 9.70714239716397e-05,
+          "absolute_error": 9.70714239716397e-05,
+          "relative_error": 9.725564886153997e-05
+        }
+      },
+      "strict_target_pass": false,
+      "descriptive_agreement": false,
+      "F_error_over_predicted_infidelity": 0.0487610303577311,
+      "added_infidelity": 0.0008145519788859135,
+      "added_infidelity_components": {
+        "mean_loss": 1.424255479536601e-05,
+        "incomplete_swap": 0.0007987872172196652,
+        "phase": 1.5222068722176019e-06
+      },
+      "incomplete_transfer_fraction_of_added_infidelity": 0.9806460949394412
+    },
+    "predicted_positive_crossing_MHz": 0.03455916818714082,
+    "measured_sign_change_bracket": {
+      "offsets_MHz": [
+        0,
+        0.05
+      ],
+      "fidelities": [
+        0.9995489008474676,
+        0.9987343488685817
+      ],
+      "interpretation": "At least one crossing if continuous. No claim of uniqueness or guaranteed tolerance."
+    }
+  },
+  "coordinate_finite_differences": {
+    "low": {
+      "minus_loss": 0.001814846962608807,
+      "plus_loss": -0.00021682359368002668,
+      "worst_fidelity": 0.9977340538848588,
+      "worst_offset_MHz": -0.1,
+      "thresholds_pass": [
+        false,
+        true
+      ],
+      "quantities": {
+        "F": {
+          "centered_slope_per_MHz": 0.010158352781444169,
+          "centered_curvature_per_MHz2": -0.159802336892878,
+          "minus_change": -0.001814846962608807,
+          "plus_change": 0.00021682359368002668
+        },
+        "worst_final_leakage": {
+          "centered_slope_per_MHz": -0.0001763508701740865,
+          "centered_curvature_per_MHz2": 0.0008201079498584416,
+          "minus_change": 2.173562676670087e-05,
+          "plus_change": -1.3534547268116427e-05
+        },
+        "average_final_leakage": {
+          "centered_slope_per_MHz": -0.0003139608429855072,
+          "centered_curvature_per_MHz2": 0.0035042330765689455,
+          "minus_change": 4.891724968139545e-05,
+          "plus_change": -1.3874918915705988e-05
+        },
+        "transfer_input_0": {
+          "centered_slope_per_MHz": 0.015033037595878485,
+          "centered_curvature_per_MHz2": -0.23781034230929693,
+          "minus_change": -0.0026923554711343334,
+          "plus_change": 0.00031425204804136353
+        },
+        "transfer_input_1": {
+          "centered_slope_per_MHz": 0.015041740266376058,
+          "centered_curvature_per_MHz2": -0.2378363801724514,
+          "minus_change": -0.002693355927499863,
+          "plus_change": 0.0003149921257753485
+        }
+      }
+    },
+    "middle": {
+      "minus_loss": 0.0020178184510690755,
+      "plus_loss": -0.00017382201398430386,
+      "worst_fidelity": 0.9975310823963985,
+      "worst_offset_MHz": -0.1,
+      "thresholds_pass": [
+        false,
+        true
+      ],
+      "quantities": {
+        "F": {
+          "centered_slope_per_MHz": 0.010958202325266897,
+          "centered_curvature_per_MHz2": -0.18439964370847714,
+          "minus_change": -0.0020178184510690755,
+          "plus_change": 0.00017382201398430386
+        },
+        "worst_final_leakage": {
+          "centered_slope_per_MHz": -0.0001738204953518241,
+          "centered_curvature_per_MHz2": 0.00048252228233299584,
+          "minus_change": 1.979466094684739e-05,
+          "plus_change": -1.4969438123517431e-05
+        },
+        "average_final_leakage": {
+          "centered_slope_per_MHz": -0.0002588363813641229,
+          "centered_curvature_per_MHz2": 0.002680262020601781,
+          "minus_change": 3.92849482394212e-05,
+          "plus_change": -1.2482328033403385e-05
+        },
+        "transfer_input_0": {
+          "centered_slope_per_MHz": 0.016262931751743204,
+          "centered_curvature_per_MHz2": -0.27514872170847354,
+          "minus_change": -0.0030020367837166884,
+          "plus_change": 0.0002505495666319524
+        },
+        "transfer_input_1": {
+          "centered_slope_per_MHz": 0.016266311376459952,
+          "centered_curvature_per_MHz2": -0.27511325078964916,
+          "minus_change": -0.0030021973915942413,
+          "plus_change": 0.00025106488369774915
+        }
+      }
+    },
+    "high": {
+      "minus_loss": -0.00010188728838222971,
+      "plus_loss": 0.0023111841006384637,
+      "worst_fidelity": 0.9972377167468292,
+      "worst_offset_MHz": 0.1,
+      "thresholds_pass": [
+        true,
+        false
+      ],
+      "quantities": {
+        "F": {
+          "centered_slope_per_MHz": -0.012065356945103467,
+          "centered_curvature_per_MHz2": -0.22092968122562334,
+          "minus_change": 0.00010188728838222971,
+          "plus_change": -0.0023111841006384637
+        },
+        "worst_final_leakage": {
+          "centered_slope_per_MHz": 0.00014614838504949942,
+          "centered_curvature_per_MHz2": 0.0006358121771287045,
+          "minus_change": -1.1435777619306418e-05,
+          "plus_change": 1.7793899390593465e-05
+        },
+        "average_final_leakage": {
+          "centered_slope_per_MHz": 0.00023869160928428472,
+          "centered_curvature_per_MHz2": 0.002160451768428914,
+          "minus_change": -1.30669020862839e-05,
+          "plus_change": 3.4671419770573045e-05
+        },
+        "transfer_input_0": {
+          "centered_slope_per_MHz": -0.01792386937331636,
+          "centered_curvature_per_MHz2": -0.33018010629877187,
+          "minus_change": 0.00014148640583777627,
+          "plus_change": -0.0034432874688254955
+        },
+        "transfer_input_1": {
+          "centered_slope_per_MHz": -0.017947911946527006,
+          "centered_curvature_per_MHz2": -0.330200432190586,
+          "minus_change": 0.00014378903369982599,
+          "plus_change": -0.0034457933556055753
+        }
+      }
+    }
+  },
+  "additive_comparisons": {
+    "MH": {
+      "F": {
+        "joint": 0.9994374919110278,
+        "nominal": 0.9995489008474676,
+        "middle_plus": 0.9997227228614519,
+        "high_plus": 0.9972377167468292,
+        "additive": 0.9974115387608133,
+        "delta_from_nominal": -0.0001114089364397941,
+        "delta_from_high_plus": 0.0021997751641986696,
+        "interaction_residual": 0.0020259531502144768,
+        "forward_mixed_difference_per_MHz2": 0.20259531502144768
+      },
+      "worst_final_leakage": {
+        "joint": 0.0002428970430098118,
+        "nominal": 0.00024244278192563415,
+        "middle_plus": 0.00022747334380211672,
+        "high_plus": 0.0002602366813162276,
+        "additive": 0.0002452672431927102,
+        "delta_from_nominal": 4.542610841776532e-07,
+        "delta_from_high_plus": -1.733963830641581e-05,
+        "interaction_residual": -2.3702001828983807e-06,
+        "forward_mixed_difference_per_MHz2": -0.00023702001828983807
+      },
+      "average_final_leakage": {
+        "joint": 0.0001610187092067258,
+        "nominal": 0.00016063966424753663,
+        "middle_plus": 0.00014815733621413325,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.0001828287559847063,
+        "delta_from_nominal": 3.790449591891808e-07,
+        "delta_from_high_plus": -3.4292374811383864e-05,
+        "interaction_residual": -2.181004677798048e-05,
+        "forward_mixed_difference_per_MHz2": -0.002181004677798048
+      },
+      "mean_loss": {
+        "joint": 0.0001610187092067258,
+        "nominal": 0.00016063966424753663,
+        "middle_plus": 0.00014815733621413325,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.0001828287559847063,
+        "delta_from_nominal": 3.790449591891808e-07,
+        "delta_from_high_plus": -3.4292374811383864e-05,
+        "interaction_residual": -2.181004677798048e-05,
+        "forward_mixed_difference_per_MHz2": -0.002181004677798048
+      },
+      "incomplete_swap": {
+        "joint": 0.00039547027634341823,
+        "nominal": 0.0002844117487995224,
+        "middle_plus": 0.00012552848429671611,
+        "high_plus": 0.002557657742711451,
+        "additive": 0.0023987744782086448,
+        "delta_from_nominal": 0.00011105852754389581,
+        "delta_from_high_plus": -0.0021621874663680326,
+        "interaction_residual": -0.0020033042018652264,
+        "forward_mixed_difference_per_MHz2": -0.20033042018652264
+      },
+      "phase": {
+        "joint": 6.019123783951308e-06,
+        "nominal": 6.0477605460240724e-06,
+        "middle_plus": 3.5913390503683473e-06,
+        "high_plus": 9.31444751595123e-06,
+        "additive": 6.8580260202955046e-06,
+        "delta_from_nominal": -2.8636762072764554e-08,
+        "delta_from_high_plus": -3.295323731999922e-06,
+        "interaction_residual": -8.389022363441967e-07,
+        "forward_mixed_difference_per_MHz2": -8.389022363441967e-05
+      },
+      "transfer_input_0": {
+        "joint": 0.9992436215961826,
+        "nominal": 0.999409572647169,
+        "middle_plus": 0.999660122213801,
+        "high_plus": 0.9959662851783435,
+        "additive": 0.9962168347449756,
+        "delta_from_nominal": -0.0001659510509863793,
+        "delta_from_high_plus": 0.0032773364178391162,
+        "interaction_residual": 0.003026786851207053,
+        "forward_mixed_difference_per_MHz2": 0.3026786851207053
+      },
+      "transfer_input_1": {
+        "joint": 0.9992479301994198,
+        "nominal": 0.9994159128250858,
+        "middle_plus": 0.9996669777087835,
+        "high_plus": 0.9959701194694802,
+        "additive": 0.996221184353178,
+        "delta_from_nominal": -0.00016798262566597444,
+        "delta_from_high_plus": 0.003277810729939601,
+        "interaction_residual": 0.0030267458462418517,
+        "forward_mixed_difference_per_MHz2": 0.3026745846241852
+      }
+    },
+    "LH": {
+      "F": {
+        "joint": 0.9993434625991463,
+        "nominal": 0.9995489008474676,
+        "low_plus": 0.9997657244411476,
+        "high_plus": 0.9972377167468292,
+        "additive": 0.9974545403405091,
+        "delta_from_nominal": -0.0002054382483213102,
+        "delta_from_high_plus": 0.0021057458523171535,
+        "interaction_residual": 0.0018889222586372378,
+        "forward_mixed_difference_per_MHz2": 0.18889222586372378
+      },
+      "worst_final_leakage": {
+        "joint": 0.000246236367082504,
+        "nominal": 0.00024244278192563415,
+        "low_plus": 0.00022890823465751773,
+        "high_plus": 0.0002602366813162276,
+        "additive": 0.0002467021340481112,
+        "delta_from_nominal": 3.793585156869827e-06,
+        "delta_from_high_plus": -1.4000314233723638e-05,
+        "interaction_residual": -4.657669656072381e-07,
+        "forward_mixed_difference_per_MHz2": -4.657669656072381e-05
+      },
+      "average_final_leakage": {
+        "joint": 0.0001587216796418521,
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.00018143616510240372,
+        "delta_from_nominal": -1.9179846056845433e-06,
+        "delta_from_high_plus": -3.658940437625759e-05,
+        "interaction_residual": -2.2714485460551627e-05,
+        "forward_mixed_difference_per_MHz2": -0.0022714485460551626
+      },
+      "mean_loss": {
+        "joint": 0.0001587216796418521,
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "high_plus": 0.00019531108401810968,
+        "additive": 0.00018143616510240372,
+        "delta_from_nominal": -1.9179846056845433e-06,
+        "delta_from_high_plus": -3.658940437625759e-05,
+        "interaction_residual": -2.2714485460551627e-05,
+        "forward_mixed_difference_per_MHz2": -0.0022714485460551626
+      },
+      "incomplete_swap": {
+        "joint": 0.0004917894097210373,
+        "nominal": 0.0002844117487995224,
+        "low_plus": 8.391363710142642e-05,
+        "high_plus": 0.002557657742711451,
+        "additive": 0.002357159631013355,
+        "delta_from_nominal": 0.0002073776609215149,
+        "delta_from_high_plus": -0.0020658683329904137,
+        "interaction_residual": -0.0018653702212923177,
+        "forward_mixed_difference_per_MHz2": -0.18653702212923176
+      },
+      "phase": {
+        "joint": 6.026332560082892e-06,
+        "nominal": 6.0477605460240724e-06,
+        "low_plus": 3.5971973049164774e-06,
+        "high_plus": 9.31444751595123e-06,
+        "additive": 6.863884274843635e-06,
+        "delta_from_nominal": -2.142798594118034e-08,
+        "delta_from_high_plus": -3.2881149558683376e-06,
+        "interaction_residual": -8.375517147607425e-07,
+        "forward_mixed_difference_per_MHz2": -8.375517147607425e-05
+      },
+      "transfer_input_0": {
+        "joint": 0.9991012107786231,
+        "nominal": 0.999409572647169,
+        "low_plus": 0.9997238246952104,
+        "high_plus": 0.9959662851783435,
+        "additive": 0.996280537226385,
+        "delta_from_nominal": -0.0003083618685458811,
+        "delta_from_high_plus": 0.0031349256002796144,
+        "interaction_residual": 0.00282067355223814,
+        "forward_mixed_difference_per_MHz2": 0.282067355223814
+      },
+      "transfer_input_1": {
+        "joint": 0.9991059776779115,
+        "nominal": 0.9994159128250858,
+        "low_plus": 0.9997309049508611,
+        "high_plus": 0.9959701194694802,
+        "additive": 0.9962851115952555,
+        "delta_from_nominal": -0.0003099351471742562,
+        "delta_from_high_plus": 0.003135858208431319,
+        "interaction_residual": 0.0028208660826560816,
+        "forward_mixed_difference_per_MHz2": 0.28208660826560816
+      }
+    },
+    "LM": {
+      "F": {
+        "joint": 0.9990900789321753,
+        "nominal": 0.9995489008474676,
+        "low_plus": 0.9997657244411476,
+        "middle_plus": 0.9997227228614519,
+        "additive": 0.999939546455132,
+        "delta_from_nominal": -0.00045882191529234007,
+        "delta_from_middle_plus": -0.0006326439292766439,
+        "interaction_residual": -0.0008494675229566706,
+        "forward_mixed_difference_per_MHz2": -0.08494675229566706
+      },
+      "worst_final_leakage": {
+        "joint": 0.00021745222051524024,
+        "nominal": 0.00024244278192563415,
+        "low_plus": 0.00022890823465751773,
+        "middle_plus": 0.00022747334380211672,
+        "additive": 0.00021393879653400027,
+        "delta_from_nominal": -2.499056141039391e-05,
+        "delta_from_middle_plus": -1.002112328687648e-05,
+        "interaction_residual": 3.5134239812399735e-06,
+        "forward_mixed_difference_per_MHz2": 0.00035134239812399735
+      },
+      "average_final_leakage": {
+        "joint": 0.00015094940082369964,
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "middle_plus": 0.00014815733621413325,
+        "additive": 0.00013428241729842723,
+        "delta_from_nominal": -9.690263423836994e-06,
+        "delta_from_middle_plus": 2.792064609566391e-06,
+        "interaction_residual": 1.6666983525272407e-05,
+        "forward_mixed_difference_per_MHz2": 0.0016666983525272406
+      },
+      "mean_loss": {
+        "joint": 0.00015094940082369964,
+        "nominal": 0.00016063966424753663,
+        "low_plus": 0.00014676474533183064,
+        "middle_plus": 0.00014815733621413325,
+        "additive": 0.00013428241729842723,
+        "delta_from_nominal": -9.690263423836994e-06,
+        "delta_from_middle_plus": 2.792064609566391e-06,
+        "interaction_residual": 1.6666983525272407e-05,
+        "forward_mixed_difference_per_MHz2": 0.0016666983525272406
+      },
+      "incomplete_swap": {
+        "joint": 0.0007571081345468064,
+        "nominal": 0.0002844117487995224,
+        "low_plus": 8.391363710142642e-05,
+        "middle_plus": 0.00012552848429671611,
+        "additive": -7.49696274013799e-05,
+        "delta_from_nominal": 0.00047269638574728393,
+        "delta_from_middle_plus": 0.0006315796502500903,
+        "interaction_residual": 0.0008320777619481863,
+        "forward_mixed_difference_per_MHz2": 0.08320777619481863
+      },
+      "phase": {
+        "joint": 1.863553453218536e-06,
+        "nominal": 6.0477605460240724e-06,
+        "low_plus": 3.5971973049164774e-06,
+        "middle_plus": 3.5913390503683473e-06,
+        "additive": 1.1407758092607523e-06,
+        "delta_from_nominal": -4.184207092805536e-06,
+        "delta_from_middle_plus": -1.7277855971498113e-06,
+        "interaction_residual": 7.227776439577838e-07,
+        "forward_mixed_difference_per_MHz2": 7.227776439577838e-05
+      },
+      "transfer_input_0": {
+        "joint": 0.9987099705041511,
+        "nominal": 0.999409572647169,
+        "low_plus": 0.9997238246952104,
+        "middle_plus": 0.999660122213801,
+        "additive": 0.9999743742618423,
+        "delta_from_nominal": -0.0006996021430178967,
+        "delta_from_middle_plus": -0.0009501517096498491,
+        "interaction_residual": -0.0012644037576912126,
+        "forward_mixed_difference_per_MHz2": -0.12644037576912126
+      },
+      "transfer_input_1": {
+        "joint": 0.9987168063384075,
+        "nominal": 0.9994159128250858,
+        "low_plus": 0.9997309049508611,
+        "middle_plus": 0.9996669777087835,
+        "additive": 0.9999819698345588,
+        "delta_from_nominal": -0.0006991064866782581,
+        "delta_from_middle_plus": -0.0009501713703760073,
+        "interaction_residual": -0.0012651634961512448,
+        "forward_mixed_difference_per_MHz2": -0.12651634961512448
+      }
+    }
+  },
+  "ring_detunings": {
+    "MH": {
+      "primary": {
+        "states": [
+          0,
+          2,
+          10,
+          1
+        ],
+        "bare_GHz": [
+          2.54895993136594,
+          2.94399086552078,
+          5.492844379058687
+        ],
+        "bare_closure_MHz": 0.10641782803233468,
+        "carrier_minus_transition_MHz": {
+          "nominal": [
+            22.558077494803985,
+            0.6350162134434179,
+            23.554651251020076
+          ],
+          "middle_plus": [
+            22.558077494803985,
+            0.7350162134436289,
+            23.554651251020076
+          ],
+          "high_plus": [
+            22.558077494803985,
+            0.6350162134434179,
+            23.654651251019843
+          ],
+          "joint": [
+            22.558077494803985,
+            0.7350162134436289,
+            23.654651251019843
+          ]
+        },
+        "drive_minus_ring_closure_MHz": {
+          "nominal": -0.3615575427726725,
+          "middle_plus": -0.26155754277201737,
+          "high_plus": -0.46155754277243943,
+          "joint": -0.3615575427717843
+        }
+      },
+      "mirror": {
+        "states": [
+          1,
+          3,
+          11,
+          0
+        ],
+        "bare_GHz": [
+          2.548902790791817,
+          2.944445148013714,
+          5.493454356633563
+        ],
+        "bare_closure_MHz": -0.10641782803233468,
+        "carrier_minus_transition_MHz": {
+          "nominal": [
+            22.615218068926968,
+            0.18073372050908532,
+            22.944673676144056
+          ],
+          "middle_plus": [
+            22.615218068926968,
+            0.28073372050929635,
+            22.944673676144056
+          ],
+          "high_plus": [
+            22.615218068926968,
+            0.18073372050908532,
+            23.044673676143823
+          ],
+          "joint": [
+            22.615218068926968,
+            0.28073372050929635,
+            23.044673676143823
+          ]
+        },
+        "drive_minus_ring_closure_MHz": {
+          "nominal": -0.14872188670800313,
+          "middle_plus": -0.048721886707348006,
+          "high_plus": -0.24872188670777007,
+          "joint": -0.14872188670711495
+        }
+      }
+    },
+    "LH": {
+      "primary": {
+        "states": [
+          0,
+          2,
+          10,
+          1
+        ],
+        "bare_GHz": [
+          2.54895993136594,
+          2.94399086552078,
+          5.492844379058687
+        ],
+        "bare_closure_MHz": 0.10641782803233468,
+        "carrier_minus_transition_MHz": {
+          "nominal": [
+            22.558077494803985,
+            0.6350162134434179,
+            23.554651251020076
+          ],
+          "low_plus": [
+            22.658077494804196,
+            0.6350162134434179,
+            23.554651251020076
+          ],
+          "high_plus": [
+            22.558077494803985,
+            0.6350162134434179,
+            23.654651251019843
+          ],
+          "joint": [
+            22.658077494804196,
+            0.6350162134434179,
+            23.654651251019843
+          ]
+        },
+        "drive_minus_ring_closure_MHz": {
+          "nominal": -0.3615575427726725,
+          "low_plus": -0.26155754277201737,
+          "high_plus": -0.46155754277243943,
+          "joint": -0.3615575427717843
+        }
+      },
+      "mirror": {
+        "states": [
+          1,
+          3,
+          11,
+          0
+        ],
+        "bare_GHz": [
+          2.548902790791817,
+          2.944445148013714,
+          5.493454356633563
+        ],
+        "bare_closure_MHz": -0.10641782803233468,
+        "carrier_minus_transition_MHz": {
+          "nominal": [
+            22.615218068926968,
+            0.18073372050908532,
+            22.944673676144056
+          ],
+          "low_plus": [
+            22.71521806892718,
+            0.18073372050908532,
+            22.944673676144056
+          ],
+          "high_plus": [
+            22.615218068926968,
+            0.18073372050908532,
+            23.044673676143823
+          ],
+          "joint": [
+            22.71521806892718,
+            0.18073372050908532,
+            23.044673676143823
+          ]
+        },
+        "drive_minus_ring_closure_MHz": {
+          "nominal": -0.14872188670800313,
+          "low_plus": -0.048721886707348006,
+          "high_plus": -0.24872188670777007,
+          "joint": -0.14872188670711495
+        }
+      }
+    },
+    "LM": {
+      "primary": {
+        "states": [
+          0,
+          2,
+          10,
+          1
+        ],
+        "bare_GHz": [
+          2.54895993136594,
+          2.94399086552078,
+          5.492844379058687
+        ],
+        "bare_closure_MHz": 0.10641782803233468,
+        "carrier_minus_transition_MHz": {
+          "nominal": [
+            22.558077494803985,
+            0.6350162134434179,
+            23.554651251020076
+          ],
+          "low_plus": [
+            22.658077494804196,
+            0.6350162134434179,
+            23.554651251020076
+          ],
+          "middle_plus": [
+            22.558077494803985,
+            0.7350162134436289,
+            23.554651251020076
+          ],
+          "joint": [
+            22.658077494804196,
+            0.7350162134436289,
+            23.554651251020076
+          ]
+        },
+        "drive_minus_ring_closure_MHz": {
+          "nominal": -0.3615575427726725,
+          "low_plus": -0.26155754277201737,
+          "middle_plus": -0.26155754277201737,
+          "joint": -0.16155754277225043
+        }
+      },
+      "mirror": {
+        "states": [
+          1,
+          3,
+          11,
+          0
+        ],
+        "bare_GHz": [
+          2.548902790791817,
+          2.944445148013714,
+          5.493454356633563
+        ],
+        "bare_closure_MHz": -0.10641782803233468,
+        "carrier_minus_transition_MHz": {
+          "nominal": [
+            22.615218068926968,
+            0.18073372050908532,
+            22.944673676144056
+          ],
+          "low_plus": [
+            22.71521806892718,
+            0.18073372050908532,
+            22.944673676144056
+          ],
+          "middle_plus": [
+            22.615218068926968,
+            0.28073372050929635,
+            22.944673676144056
+          ],
+          "joint": [
+            22.71521806892718,
+            0.28073372050929635,
+            22.944673676144056
+          ]
+        },
+        "drive_minus_ring_closure_MHz": {
+          "nominal": -0.14872188670800313,
+          "low_plus": -0.048721886707348006,
+          "middle_plus": -0.048721886707348006,
+          "joint": 0.051278113292418936
+        }
+      }
+    }
+  },
+  "gradient_projection": {
+    "coordinate_order": [
+      "L",
+      "M",
+      "H"
+    ],
+    "interval_MHz": 0.1,
+    "gradient_F_per_MHz": [
+      0.010158352781444169,
+      0.010958202325266897,
+      -0.012065356945103467
+    ],
+    "orthonormal_directions": [
+      [
+        0.5773502691896258,
+        0.5773502691896258,
+        -0.5773502691896258
+      ],
+      [
+        0.7071067811865475,
+        -0.7071067811865475,
+        0.0
+      ],
+      [
+        0.4082482904638631,
+        0.4082482904638631,
+        0.8164965809277261
+      ]
+    ],
+    "projections_F_per_MHz": [
+      0.01915758585534161,
+      -0.0005655790363660179,
+      -0.0012305251705488247
+    ],
+    "fraction_squared_along_v1": 0.9950275561191554,
+    "note": "Coordinate gradient from DEC05-H. The separate DEC05-K curvature surrogate includes the new L/M mixed contrast."
+  },
+  "curvature_surrogate": {
+    "matrix_LMH_per_MHz2": [
+      [
+        -0.159802336892878,
+        -0.08494675229566706,
+        0.18889222586372378
+      ],
+      [
+        -0.08494675229566706,
+        -0.18439964370847714,
+        0.20259531502144768
+      ],
+      [
+        0.18889222586372378,
+        0.20259531502144768,
+        -0.22092968122562334
+      ]
+    ],
+    "centered_diagonal_per_MHz2": [
+      -0.159802336892878,
+      -0.18439964370847714,
+      -0.22092968122562334
+    ],
+    "forward_mixed_per_MHz2": {
+      "LM": -0.08494675229566706,
+      "LH": 0.18889222586372378,
+      "MH": 0.20259531502144768
+    },
+    "coordinate_eigensystem": [
+      {
+        "eigenvalue_per_MHz2": -0.5169668294963817,
+        "normalized_eigenvector_LMH": [
+          0.4900732681926312,
+          0.5413680784206086,
+          -0.6831901605484165
+        ],
+        "projection_onto_signed_v1": 0.9899429622207961,
+        "squared_projection": 0.9799870684504847
+      },
+      {
+        "eigenvalue_per_MHz2": -0.08660234082288963,
+        "normalized_eigenvector_LMH": [
+          0.7201484005310659,
+          -0.6930537845677065,
+          -0.03259958449008709
+        ],
+        "projection_onto_signed_v1": 0.034464462700856804,
+        "squared_projection": 0.00118779918925875
+      },
+      {
+        "eigenvalue_per_MHz2": 0.03843750849229269,
+        "normalized_eigenvector_LMH": [
+          0.4911359007602079,
+          0.4760221164647253,
+          0.7295124890095456
+        ],
+        "projection_onto_signed_v1": 0.13720470968686488,
+        "squared_projection": 0.018825132360256874
+      }
+    ],
+    "dominant_abs_eigen_index": 0,
+    "matrix_closure_basis_per_MHz2": [
+      [
+        -0.506000082729552,
+        0.015636071180198188,
+        0.07524828089095094
+      ],
+      [
+        0.01563607118019815,
+        -0.0871542380050105,
+        -0.0008108513582783567
+      ],
+      [
+        0.07524828089095091,
+        -0.0008108513582783319,
+        0.028022658907583875
+      ]
+    ],
+    "normal_to_plane_coupling_per_MHz2": [
+      0.015636071180198188,
+      0.07524828089095094
+    ],
+    "normal_to_plane_coupling_norm_per_MHz2": 0.07685564715097828,
+    "in_plane_block_per_MHz2": [
+      [
+        -0.0871542380050105,
+        -0.0008108513582783567
+      ],
+      [
+        -0.0008108513582783319,
+        0.028022658907583875
+      ]
+    ],
+    "in_plane_eigenvalues_per_MHz2": [
+      -0.08715994615794598,
+      0.028028367060519366
+    ],
+    "rank_one_fixed_normal": {
+      "coefficient_per_MHz2": -0.506000082729552,
+      "matrix_LMH_per_MHz2": [
+        [
+          -0.16866669424318403,
+          -0.16866669424318403,
+          0.16866669424318403
+        ],
+        [
+          -0.16866669424318403,
+          -0.16866669424318403,
+          0.16866669424318403
+        ],
+        [
+          0.16866669424318403,
+          0.16866669424318403,
+          -0.16866669424318403
+        ]
+      ],
+      "relative_frobenius_residual": 0.27039327506313027,
+      "explained_squared_frobenius_fraction": 0.9268874768006343
+    },
+    "rank_one_unconstrained_relative_frobenius_residual": 0.1802761973653354
+  }
+}
