@@ -292,6 +292,10 @@ Naive F (virtual-Z) of the symmetric pulse:
 
 **Caveats.**
 - The fidelity is measured in the biased device's own eigenbasis, with virtual-Z frames. An alternative target, X in the symmetric parity basis including the idle evolution from the bias-induced splitting, was not evaluated.
+- **Virtual Z with a near-degenerate doublet.**
+  - A virtual Z does not need a large f01. It is a software shift of the phase of later drives. Here the 0↔1 coupling is synthesised by the three-tone loop, so its phase is set by the loop phase φ_L + φ_M − φ_H, which can be shifted freely at any f01.
+  - What f01 sets is the idle frame. The logical frame must advance at f01: 116 kHz on the sweet spot, which is 8° over T = 200 ns, and up to 40 MHz off it. That is ordinary frame tracking and is already included in the lab-frame propagation.
+  - In practice the freedom is unused. In every asymmetry and bias run, naive or tuned, the strict F (no fitted phases) is within 4e-5 (naive) and 1.6e-4 (tuned) of the virtual-Z F. The conclusions are the same with either metric.
 - Flux noise is not modelled. A static offset of 1e-6 period on theta_ext is a calibration requirement, not a noise spectrum.
 - k320 only; same model and noise caveats as in the previous section.
 
