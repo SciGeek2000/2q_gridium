@@ -68,9 +68,9 @@ def load_pulse(path=PULSE):
     return param, np.asarray(d['x'], float), d
 
 
-def load_model(rung, idx, nlev):
-    d = asym_scan.load(rung, idx)
-    return Model.from_arrays(d['E'], d['G'], nlev=nlev, name='%s_p%02d' % (rung, idx))
+def load_model(rung, idx, nlev, scan='asym'):
+    d = asym_scan.load(rung, idx, scan)
+    return Model.from_arrays(d['E'], d['G'], nlev=nlev, name=asym_scan.stem(scan, rung, idx))
 
 
 class Device:
@@ -168,20 +168,20 @@ def run_grad(dev, x0, maxiter=200):
 
 
 def run_point(idx, rung='k320', nlev=56, dt=0.01, budget=400, noise=1e-4,
-              strategies=('grad9', 'nm5', 'nm9', 'spsa9'), pulse=PULSE):
+              strategies=('grad9', 'nm5', 'nm9', 'spsa9'), pulse=PULSE, scan='asym'):
     OUT.mkdir(parents=True, exist_ok=True)
     param, x0, meta = load_pulse(pulse)
-    model = load_model(rung, idx, nlev)
-    eps_J, eps_LK = asym_scan.POINTS[idx]
-    print('point', idx, 'eps_J', eps_J, 'eps_LK', eps_LK, 'nlev', model.n,
+    model = load_model(rung, idx, nlev, scan)
+    lab = asym_scan.point_label(scan, idx)
+    print('scan', scan, 'point', idx, lab, 'nlev', model.n,
           'pulse', Path(pulse).name, flush=True)
     dev = Device(model, param, dt=dt)
     r0 = dev.exact(x0)
     naive = dict(F=r0['F'], F_vz=r0['F_vz'], leak=r0['leak'], rel_phase=r0['rel_phase'])
     print('naive', json.dumps(naive), flush=True)
-    res = dict(idx=idx, eps_J=eps_J, eps_LK=eps_LK, rung=rung, nlev=model.n, dt=dt,
+    res = dict(idx=idx, scan=scan, rung=rung, nlev=model.n, dt=dt,
                pulse=Path(pulse).name, naive=naive, budget=budget, noise=noise,
-               path_MHz=(1e3 * model.path_freqs()).tolist(), strategies={})
+               path_MHz=(1e3 * model.path_freqs()).tolist(), strategies={}, **lab)
     for s in strategies:
         t = time.time()
         dev = Device(model, param, dt=dt, noise=noise if s.startswith('spsa') else 0.0,
@@ -206,16 +206,18 @@ def run_point(idx, rung='k320', nlev=56, dt=0.01, budget=400, noise=1e-4,
               % (s, rb['F_vz'], rb['F'], rb['leak'], dev.n, n999, time.time() - t),
               flush=True)
         tag = '_'.join(strategies)
-        (OUT / ('%s_p%02d_%s.json' % (rung, idx, tag))).write_text(json.dumps(res, indent=1))
+        (OUT / ('%s_%s.json' % (asym_scan.stem(scan, rung, idx), tag))).write_text(
+            json.dumps(res, indent=1))
     return res
 
 
-def collect(rung='k320'):
+def collect(rung='k320', scan='asym'):
     rows = []
-    print('%-8s %-8s %10s %10s | %s' % ('eps_J', 'eps_LK', 'naive_vz', 'naive_F',
-                                       'strategy: F_vz (evals to 0.999)'))
-    for i in range(len(asym_scan.POINTS)):
-        files = sorted(OUT.glob('%s_p%02d_*.json' % (rung, i)))
+    keys = asym_scan.LABELS[scan]
+    print(' '.join('%-8s' % k for k in keys), '%10s %10s | %s' % (
+        'naive_vz', 'naive_F', 'strategy: F_vz (evals to 0.999)'))
+    for i in range(len(asym_scan.SCANS[scan])):
+        files = sorted(OUT.glob('%s_*.json' % asym_scan.stem(scan, rung, i)))
         if not files:
             continue
         r = None
@@ -228,9 +230,10 @@ def collect(rung='k320'):
         rows.append(r)
         s = '  '.join('%s %.5f (%s)' % (k, v['F_vz'], v['evals_to_0999'])
                       for k, v in r['strategies'].items())
-        print('%-8g %-8g %10.6f %10.6f | %s' % (r['eps_J'], r['eps_LK'],
-                                                r['naive']['F_vz'], r['naive']['F'], s))
-    (OUT / ('summary_%s.json' % rung)).write_text(json.dumps(
+        print(' '.join('%-8g' % r[k] for k in keys), '%10.6f %10.6f | %s' % (
+            r['naive']['F_vz'], r['naive']['F'], s))
+    name = 'summary_%s.json' % rung if scan == 'asym' else 'summary_%s_%s.json' % (scan, rung)
+    (OUT / name).write_text(json.dumps(
         [{k: v for k, v in r.items() if k != 'strategies'}
          | {'strategies': {s: {k: v for k, v in d.items() if k not in ('trace',)}
                            for s, d in r['strategies'].items()}} for r in rows],
@@ -238,42 +241,51 @@ def collect(rung='k320'):
     return rows
 
 
-def plot(rung='k320', focus=11, out=None):
+def plot(rung='k320', focus=11, out=None, scan='asym'):
     """Three-panel summary: carrier shifts, naive vs tuned F, convergence at ``focus``."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    rows = {r['idx']: r for r in collect(rung)}
-    scan = {r['idx']: r for r in json.loads((asym_scan.OUT / ('scan_%s.json' % rung)).read_text())}
-    p0 = scan[0]['path']
+    rows = {r['idx']: r for r in collect(rung, scan)}
+    sname = 'scan_%s.json' % rung if scan == 'asym' else 'scan_%s_%s.json' % (scan, rung)
+    sc = {r['idx']: r for r in json.loads((asym_scan.OUT / sname).read_text())}
+    p0 = sc[0]['path']
+    pts = asym_scan.SCANS[scan]
+    keys = asym_scan.LABELS[scan]
+    #one series per single-parameter sweep (all other coordinates zero)
+    series = {}
+    for j, k in enumerate(keys):
+        others = [m for m in range(len(keys)) if m != j]
+        series['%s only' % k] = [i for i, p in enumerate(pts)
+                                 if p[j] != 0 and all(p[m] == 0 for m in others)]
+    styles = ('-', '--', ':')
+    xlabel = 'asymmetry' if scan == 'asym' else 'bias offset (fraction of period)'
     fig, axs = plt.subplots(1, 3, figsize=(16, 4.8))
-    series = {'eps_J (eps_LK = 0)': [i for i, (a, b) in enumerate(asym_scan.POINTS) if b == 0],
-              'eps_LK (eps_J = 0)': [i for i, (a, b) in enumerate(asym_scan.POINTS) if a == 0]}
     ax = axs[0]
-    for (lab, idx), ls in zip(series.items(), ('-', '--')):
-        idx = [i for i in idx if i != 0]
-        e = [max(asym_scan.POINTS[i]) for i in idx]
+    for (lab, idx), ls in zip(series.items(), styles):
+        e = [max(pts[i]) for i in idx]
         for k, c in zip('LMH', ('C0', 'C1', 'C2')):
-            ax.plot(e, [scan[i]['path'][k]['f_MHz'] - p0[k]['f_MHz'] for i in idx], c + ls,
+            ax.plot(e, [sc[i]['path'][k]['f_MHz'] - p0[k]['f_MHz'] for i in idx], c + ls,
                     marker='o', ms=3, label='%s, %s' % (k, lab))
-    ax.set_xscale('log'); ax.set_xlabel('asymmetry'); ax.set_ylabel('carrier shift (MHz)')
-    ax.set_title('Tone frequencies vs. asymmetry (recalibrated by spectroscopy)')
+    ax.set_xscale('log'); ax.set_xlabel(xlabel); ax.set_ylabel('carrier shift (MHz)')
+    ax.set_title('Tone frequencies (recalibrated by spectroscopy)')
     ax.legend(fontsize=7); ax.grid(alpha=0.3)
     ax = axs[1]
-    for (lab, idx), ls in zip(series.items(), ('-', '--')):
-        idx = [i for i in idx if i != 0 and i in rows]
-        e = [max(asym_scan.POINTS[i]) for i in idx]
+    for (lab, idx), ls in zip(series.items(), styles):
+        idx = [i for i in idx if i in rows]
+        e = [max(pts[i]) for i in idx]
         ax.semilogy(e, [1 - rows[i]['naive']['F_vz'] for i in idx], 'k' + ls, marker='o',
                     label='naive, %s' % lab)
         for s, c in (('nm5', 'C3'), ('grad9', 'C2')):
             ax.semilogy(e, [1 - rows[i]['strategies'][s]['F_vz'] for i in idx], c + ls,
                         marker='s', ms=3, label='%s, %s' % (s, lab))
-    fit = asym_scan.POINTS[focus]
-    ax.axvline(fit[1], color='0.5', ls=':', lw=1)
-    ax.text(fit[1], 2e-2, ' fit eps_LK', color='0.4', fontsize=8)
+    if scan == 'asym':
+        fit = pts[focus]
+        ax.axvline(fit[1], color='0.5', ls=':', lw=1)
+        ax.text(fit[1], 2e-2, ' fit eps_LK', color='0.4', fontsize=8)
     ax.axhline(1e-3, color='0.6', lw=0.8)
-    ax.set_xscale('log'); ax.set_xlabel('asymmetry'); ax.set_ylabel('1 - F (virtual Z)')
-    ax.set_title('Symmetric pulse on asymmetric device: naive vs. tuned')
+    ax.set_xscale('log'); ax.set_xlabel(xlabel); ax.set_ylabel('1 - F (virtual Z)')
+    ax.set_title('Symmetric pulse on perturbed device: naive vs. tuned')
     ax.legend(fontsize=7); ax.grid(alpha=0.3, which='both')
     ax = axs[2]
     r = rows[focus]
@@ -285,10 +297,11 @@ def plot(rung='k320', focus=11, out=None):
     ax.axhline(1e-3, color='0.6', lw=0.8)
     ax.set_xlabel('fidelity evaluations (experiments)'); ax.set_ylabel('best 1 - F so far')
     ax.set_xscale('symlog', linthresh=10)
-    ax.set_title('Convergence at eps_J=%g, eps_LK=%g' % fit)
+    ax.set_title('Convergence at ' + ', '.join('%s=%g' % kv for kv in zip(keys, pts[focus])))
     ax.legend(fontsize=8); ax.grid(alpha=0.3, which='both')
     fig.tight_layout()
-    out = out or OUT / ('tuneup_summary_%s.png' % rung)
+    out = out or OUT / ('tuneup_summary_%s.png' % rung if scan == 'asym'
+                        else 'tuneup_summary_%s_%s.png' % (scan, rung))
     fig.savefig(out, dpi=150)
     plt.close(fig)
     print('wrote', out)
@@ -307,19 +320,22 @@ def main(argv=None):
     p.add_argument('--noise', type=float, default=1e-4)
     p.add_argument('--strategies', default='grad9,nm5,nm9,spsa9')
     p.add_argument('--pulse', default=str(PULSE))
+    p.add_argument('--scan', default='asym', choices=sorted(asym_scan.SCANS))
     c = sub.add_parser('collect')
     c.add_argument('--rung', default='k320')
+    c.add_argument('--scan', default='asym', choices=sorted(asym_scan.SCANS))
     c = sub.add_parser('plot')
     c.add_argument('--rung', default='k320')
     c.add_argument('--focus', type=int, default=11)
+    c.add_argument('--scan', default='asym', choices=sorted(asym_scan.SCANS))
     a = ap.parse_args(argv)
     if a.cmd == 'point':
         run_point(a.idx, a.rung, a.nlev, a.dt, a.budget, a.noise,
-                  tuple(a.strategies.split(',')), a.pulse)
+                  tuple(a.strategies.split(',')), a.pulse, a.scan)
     elif a.cmd == 'plot':
-        plot(a.rung, a.focus)
+        plot(a.rung, a.focus, scan=a.scan)
     else:
-        collect(a.rung)
+        collect(a.rung, a.scan)
 
 
 if __name__ == '__main__':
