@@ -191,9 +191,109 @@ The L and H rows have Δ ≈ 23 MHz, the deliberate detuning of the outer tones;
 5. **SPSA (1e-4 noise, 400 evaluations) is the weakest.** It improves the infidelity but stalls at 0.997–0.9994, with leakage of 1–4e-3. At this budget, a simplex over a few physical knobs is the better choice.
 
 **Caveats.**
-- The asymmetry model only enters through `_coeffs` (junction and inductance imbalance at the protected bias), which keeps P. Bias offsets (ng, phi_ext, theta_ext ≠ protected) do break P and were not scanned here.
+- The asymmetry model only enters through `_coeffs` (junction and inductance imbalance at the protected bias), which keeps P. Bias offsets (ng, phi_ext, theta_ext ≠ protected) do break P; see the next section.
 - "Measured fidelity" is the exact simulated fidelity: no SPAM, and no decoherence apart from the SPSA read-out noise.
 - The asymmetric models use k320. The symmetric pulse was trained on k240/k320/best, so cutoff error is not separated from asymmetry here. The ladder shows k320 vs. best agree to 2–5 MHz on the carriers.
+
+## Tune-up with bias offsets on the symmetric device (`asym/bias_*`, `calib/bias_*`, jobs 28581360, 28581361, 28601877)
+**Question.** Same protocol as above, on the symmetric circuit (eps_J = eps_LK = 0), with the bias moved off the protected point (ng, phi_ext, theta_ext) = (0, 0, π) by up to 1 % of a period:
+- ng = f (period 1);
+- phi_ext = 2π f (flux in Φ0);
+- theta_ext = π + 2π f.
+
+**Scan** (`asym_scan --scan bias`, k320, 15 points):
+- Three single-bias sweeps (the other two biases exactly at the protected value), each at f = 1e-4, 1e-3, 3e-3, 1e-2.
+- Two combined points with all three biases moved together (3e-3 and 1e-2).
+- Carriers are recalibrated to the device and the same four strategies are run (budget 400).
+
+**Bias offsets break the inversion parity P, and the logical doublet is extremely sensitive to that.**
+- At the protected point, 0/1 are parity eigenstates split by only f01 = 0.116 MHz (2/3 by 0.056 MHz, 10/11 by 0.51 MHz).
+- A P-breaking perturbation couples the two members of each doublet with a matrix element V. The eigenstates then rotate by θ with tan 2θ = 2V/f01, towards the |L⟩/|R⟩-like (left/right-localised) states.
+- V can be read off from the f01 growth, since f01 = sqrt(f01_0² + 4V²):
+
+| bias | V per unit f | f01 at f = 1e-4 / 1e-3 / 1e-2 (MHz) | 0/1 rotation at 1e-4 / 1e-3 / 1e-2 |
+|---|---|---|---|
+| ng | ~0 (charge dispersion is exponentially suppressed) | 0.116 / 0.116 / 0.116 | 0.0° / 0.1° / 0.5° |
+| phi_ext | ≈ 0.125 MHz per 1e-3 Φ0 (1.25 MHz at 1e-2) | 0.119 / 0.276 / 2.50 | 6° / 33° / 44° |
+| theta_ext | ≈ 2.0 MHz per 1e-3 period (19.9 MHz at 1e-2) | 0.415 / 3.98 / 39.8 | 37° / 44° / 45° |
+
+- **The 2/3 doublet rotates first** (37° already at phi_ext = 1e-4 Φ0), because its splitting is even smaller.
+- **Once the rotation saturates at 45°, the ring is cut in two.**
+  - In the device eigenbasis the six-state hexagon splits into two disconnected halves, {0, 2, 10} and {1, 3, 11}. For example, at theta_ext = 1e-2, |G_0,2| = 2.96 but |G_0,3| = 0.002 and |G01| = 4e-4.
+  - grid_phi then has no path from eigenstate 0 to eigenstate 1. The X gate in the eigenbasis cannot be built from this ring at all.
+  - What the pulse still does, the old X in the parity basis, is a relative phase between the new eigenstates.
+
+**Results, coarse scan** (`calib/summary_bias_k320.json`; F is virtual-Z in the device eigenbasis):
+
+| offset | naive F | nm5 | nm9 | spsa9 | grad9 |
+|---|---|---|---|---|---|
+| ng ≤ 1e-2 | 0.99982 | 0.99997 (1 eval) | 0.99996 | 0.99988–0.99990 | 0.99998 |
+| phi_ext 1e-4 | 0.9727 | 0.9751 | 0.9750 | 0.9722 | 0.9760 |
+| phi_ext 1e-3 | 0.455 | 0.462 | 0.466 | 0.459 | 0.466 |
+| phi_ext ≥ 3e-3 | 0.29–0.35 | 0.34–0.35 | 0.33–0.35 | 0.33–0.35 | 0.34–0.36 |
+| theta_ext 1e-4 | 0.381 | 0.390 | 0.395 | 0.386 | 0.399 |
+| theta_ext ≥ 1e-3 | 0.18–0.33 | 0.333 | 0.333 | 0.31–0.33 | 0.333 |
+| all three, 3e-3 / 1e-2 | 0.20 / 0.29 | 0.333 | 0.333 | 0.32–0.33 | 0.333 |
+
+- F = 1/3 is the value of an identity on the logical block, (Tr M†M + 0)/6 with M = 1. Once the ring is cut, the best any knob setting can do is not drive at all.
+- Even the exact-gradient optimum (grad9) gains less than 1 % at every phi_ext or theta_ext point. This is not a pulse-parameter problem that a tune-up can absorb; it is a change of basis.
+
+![bias tune-up summary](calib/tuneup_summary_bias_k320.png)
+
+**Fine scan below 1e-4** (`Simulations/ThreeToneGate/bias_fine.py`, `asym/bias_fine_*.json`).
+- For these offsets the Hamiltonian is linear in the bias. So H(f) = H0 + (f/1e-4)(H_1e-4 − H0) and G(f) likewise are rebuilt in the symmetric k320 eigenbasis, from the saved overlaps S = ⟨sym|biased⟩, then diagonalised.
+- Check against the exact k320 solves: f01 and |G01| agree to 4 digits at 1e-4, 1e-3 and 3e-3, and to 0.02 % at theta_ext = 3e-3.
+
+Naive F (virtual-Z) of the symmetric pulse:
+
+| f (period) | 0 | 1e-6 | 2e-6 | 5e-6 | 1e-5 | 2e-5 | 3e-5 | 5e-5 | 1e-4 |
+|---|---|---|---|---|---|---|---|---|---|
+| phi_ext | 0.99982 | 0.99984 | 0.99986 | 0.99986 | 0.99975 | 0.99907 | 0.99777 | 0.99339 | 0.97268 |
+| theta_ext | 0.99982 | 0.99869 | 0.99601 | 0.97916 | 0.92680 | 0.78226 | 0.65220 | 0.49741 | 0.38133 |
+
+**Tolerances for the naive pulse, F ≥ 0.999:**
+- **phi_ext:** |δphi_ext| ≲ 2e-5 Φ0.
+- **theta_ext:** |δtheta_ext| ≲ 1e-6 of a period, i.e. ≲ 6 µrad.
+- In both cases the scale is the same: the bias-induced V must stay below ≈ 2 kHz, about 2 % of f01. That is a doublet rotation of ≈ 1°.
+  - V = 0.0025 MHz at phi_ext = 2e-5 and 0.002 MHz at theta_ext = 1e-6, from the linear V above.
+  - theta_ext is about 16× more sensitive than phi_ext.
+
+**Tune-up on the fine devices** (job 28601877, `asym/bias_fine_tune.json`; nm5 with 400 evaluations, grad9 with L-BFGS for 100 iterations):
+
+| bias, f | naive F | nm5 F (evals to 0.999) | grad9 F |
+|---|---|---|---|
+| theta_ext 1e-6 | 0.99869 | 0.99928 (120) | 0.99976 |
+| theta_ext 2e-6 | 0.99601 | 0.99761 (–) | 0.99856 |
+| theta_ext 5e-6 | 0.97916 | 0.98348 (–) | 0.98647 |
+| theta_ext 1e-5 | 0.92680 | 0.93511 (–) | 0.94106 |
+| theta_ext 2e-5 | 0.78226 | 0.79548 (–) | 0.80506 |
+| theta_ext 5e-5 | 0.49741 | 0.51070 (–) | 0.52125 |
+| phi_ext 2e-5 | 0.99907 | 0.99945 (1) | 0.99954 |
+| phi_ext 3e-5 | 0.99777 | 0.99838 (–) | 0.99855 |
+| phi_ext 5e-5 | 0.99339 | 0.99452 (–) | 0.99479 |
+| phi_ext 1e-4 | 0.97268 | 0.97507 (–) | 0.97601 |
+
+- Unlike the asymmetry case, **even the exact-gradient optimum removes only a small part of the bias error.**
+  - It removes 82 % of the infidelity at theta_ext = 1e-6, but 35 % at 5e-6 and 5 % at 5e-5.
+  - For phi_ext it removes 51 % at 2e-5 and 12 % at 1e-4.
+  - The F ≥ 0.999 window widens only marginally: theta_ext from ~1e-6 to ~1.5e-6, phi_ext from ~2e-5 to ~2.5e-5.
+- **The error is a basis rotation, not a pulse-parameter mismatch.** The doublet rotation (tan 2θ = 2V/f01) enters the gate as a logical error that no amplitude, detuning or phase of the three tones can undo.
+
+**Conclusions for the experiment.**
+1. **Offset charge is harmless.** ng up to 0.01 leaves f01, the couplings and the gate unchanged (naive F 0.99982, unchanged to 6 digits). No retuning is needed.
+2. **The flux biases must be set to the protected point far more precisely than the KITE asymmetry needs.**
+   - theta_ext needs ~1e-6 of a period and phi_ext ~2e-5 Φ0 to keep the naive pulse at 0.999.
+   - At these levels the bias-induced doublet mixing V reaches ~2 kHz, against f01 = 116 kHz.
+3. **Pulse tune-up cannot compensate a bias offset.**
+   - Beyond the windows above (theta_ext ~1e-6, phi_ext ~2e-5), even the exact optimum near the symmetric pulse stays below 0.999.
+   - Beyond ~1e-4 of a period the eigenbasis has rotated fully to |L⟩/|R⟩, the ring is cut, and F saturates at 1/3.
+   - The bias itself has to be recalibrated, for example by minimising f01 or maximising |G01| in spectroscopy, which is the same condition as restoring parity. Closed-loop pulse calibration is the wrong tool here.
+4. **This is the flip side of the protection.** The tiny f01 that protects the logical states also makes their parity basis fragile against any P-breaking bias. KITE asymmetry keeps P, which is why it was benign in the previous section.
+
+**Caveats.**
+- The fidelity is measured in the biased device's own eigenbasis, with virtual-Z frames. An alternative target, X in the symmetric parity basis including the idle evolution from the bias-induced splitting, was not evaluated.
+- Flux noise is not modelled. A static offset of 1e-6 period on theta_ext is a calibration requirement, not a noise spectrum.
+- k320 only; same model and noise caveats as in the previous section.
 
 ## Conclusions
 1. **Recommended pulse:** robust sin² at T = 200 ns (`pulses/robust_sin2_T200.json`).
@@ -216,4 +316,14 @@ python -m Simulations.ThreeToneGate.report tscan --prefix robust_sin2_T,robust_r
 python -m Simulations.ThreeToneGate.report transfer --pulses robust_sin2_T200,... --nlev 56
 python -m Simulations.ThreeToneGate.optimize validate --rungs best,k320 --nlev 80 --offsets 0,0.5,-0.5 \
     --pulse Figures/ThreeToneGate/pulses/robust_sin2_T200.json
+# tune-up studies (SCAN=asym or bias)
+sbatch --account=pc_cos2phi --array=0-14 --export=ALL,SCAN=bias Simulations/ThreeToneGate/hpc/asym_array.sbatch
+sbatch --account=pc_cos2phi --array=0-59 --export=ALL,SCAN=bias Simulations/ThreeToneGate/hpc/calib_array.sbatch
+python -m Simulations.ThreeToneGate.asym_scan collect --scan bias
+python -m Simulations.ThreeToneGate.calibrate collect --scan bias
+python -m Simulations.ThreeToneGate.calibrate plot --scan bias --focus 5
+python -m Simulations.ThreeToneGate.bias_fine check
+python -m Simulations.ThreeToneGate.bias_fine scan --bias dtheta     # and dphi
+sbatch --account=pc_cos2phi --array=0-9 Simulations/ThreeToneGate/hpc/bias_fine_array.sbatch
+python -m Simulations.ThreeToneGate.bias_fine collect
 ```
