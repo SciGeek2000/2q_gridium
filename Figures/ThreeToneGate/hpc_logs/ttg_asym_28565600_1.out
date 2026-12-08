@@ -1,0 +1,28 @@
+host n0062.lr7 job 28565602 task 1 rung k320 nlev 80
+point 1 eps_J 0.0001 eps_LK 0.0 rung k320 {'n1max': 5, 'N2': 81, 'L2': 22.0, 'N3': 81, 'L3': 26.0, 'N4': 8, 'nkeep': 320}
+symmetric reference 783 s
+asymmetric point 1186 s
+{"f01_MHz": 0.11643252356208222, "absG01": 0.14978773136734455, "path": {"L": {"f_MHz": 2550.364083235779, "absG": 2.9612099706408848}, "M": {"f_MHz": 2945.9288978537634, "absG": 1.0183507452726077}, "H": {"f_MHz": 5496.176548565981, "absG": 1.225238575612408}, "Lm": {"f_MHz": 2550.3029732332916, "absG": 2.961134115194546}, "Mm": {"f_MHz": 2946.3832685901607, "absG": 1.017379952450101}, "Hm": {"f_MHz": 5496.8026743470145, "absG": 1.2251670881993324}, "f01_MHz": 0.11643252356208222, "mismatch_MHz": 0.11643252356134326}, "rotation": {"01": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 1.7224764626945588e-05, "out_of_doublet": 6.890743531329235e-10}, "23": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 0.00010155887231370602, "out_of_doublet": 8.242664328861338e-10}, "1011": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 2.744745077162158e-06, "out_of_doublet": 9.147470536596813e-08}}}
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.asym_scan point --idx 1 --rung k320 --nlev 80"
+	User time (seconds): 24491.06
+	System time (seconds): 13.87
+	Percent of CPU this job got: 1200%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 34:01.84
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6683308
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3897
+	Minor (reclaiming a frame) page faults: 2037609
+	Voluntary context switches: 72601
+	Involuntary context switches: 379836
+	Swaps: 0
+	File system inputs: 342120
+	File system outputs: 432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

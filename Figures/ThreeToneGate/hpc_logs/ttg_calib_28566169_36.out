@@ -1,0 +1,4 @@
+host n0067.lr7 job 28567873 task 36 point 9 strategy grad9
+point 9 eps_J 0.0 eps_LK 0.01 nlev 56 pulse robust_sin2_T200.json
+naive {"F": 0.9989799373112452, "F_vz": 0.998985739891752, "leak": 0.00018260728341772158, "rel_phase": 0.005904804734624975}
+grad9  F_vz 0.999984  F 0.999984  leak 1.59e-05  evals 160  to0.999 3  2458 s

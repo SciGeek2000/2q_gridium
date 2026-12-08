@@ -1,0 +1,28 @@
+host n0083.lr7 job 28565605 task 4 rung k320 nlev 80
+point 4 eps_J 0.01 eps_LK 0.0 rung k320 {'n1max': 5, 'N2': 81, 'L2': 22.0, 'N3': 81, 'L3': 26.0, 'N4': 8, 'nkeep': 320}
+symmetric reference 636 s
+asymmetric point 759 s
+{"f01_MHz": 0.11507343301175865, "absG01": 0.14977363943827623, "path": {"L": {"f_MHz": 2550.3265023980484, "absG": 2.961240005264327}, "M": {"f_MHz": 2947.946170922805, "absG": 1.0135977836419916}, "H": {"f_MHz": 5498.157599887842, "absG": 1.2226456914801214}, "Lm": {"f_MHz": 2550.2659603569564, "absG": 2.9611628056586867}, "Mm": {"f_MHz": 2948.400481629786, "absG": 1.012636302601479}, "Hm": {"f_MHz": 5498.781515419754, "absG": 1.2225610056054044}, "f01_MHz": 0.11507343301175865, "mismatch_MHz": 0.11507343301127548}, "rotation": {"01": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 1.857741556912527e-05, "out_of_doublet": 6.880812291498728e-06}, "23": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 0.00020295182929962744, "out_of_doublet": 8.243178029498921e-06}, "1011": {"overlap_block": [[0.99956, 0.0], [0.0, 0.99956]], "angle_deg": 3.7170918757980243e-06, "out_of_doublet": 0.0008883938948798242}}}
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.asym_scan point --idx 4 --rung k320 --nlev 80"
+	User time (seconds): 17303.00
+	System time (seconds): 11.72
+	Percent of CPU this job got: 1171%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:38.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6685516
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1733
+	Minor (reclaiming a frame) page faults: 1843559
+	Voluntary context switches: 42150
+	Involuntary context switches: 27893
+	Swaps: 0
+	File system inputs: 175264
+	File system outputs: 432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

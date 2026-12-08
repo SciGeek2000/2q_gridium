@@ -1,0 +1,28 @@
+host n0112.lr7 job 28565610 task 9 rung k320 nlev 80
+point 9 eps_J 0.0 eps_LK 0.01 rung k320 {'n1max': 5, 'N2': 81, 'L2': 22.0, 'N3': 81, 'L3': 26.0, 'N4': 8, 'nkeep': 320}
+symmetric reference 650 s
+asymmetric point 765 s
+{"f01_MHz": 0.11615524230990104, "absG01": 0.13453030227525448, "path": {"L": {"f_MHz": 2547.6595550306715, "absG": 2.9634460067036326}, "M": {"f_MHz": 2949.0119228618114, "absG": 1.0366245831079257}, "H": {"f_MHz": 5496.555322650173, "absG": 1.2245361560380228}, "Lm": {"f_MHz": 2547.598617375543, "absG": 2.963370004428491}, "Mm": {"f_MHz": 2949.462262287806, "absG": 1.035620785347555}, "Hm": {"f_MHz": 5497.17703490566, "absG": 1.2244720664144586}, "f01_MHz": 0.11615524230990104, "mismatch_MHz": 0.11615524231001473}, "rotation": {"01": {"overlap_block": [[0.99999, 0.0], [0.0, 0.99999]], "angle_deg": 2.1065746447998094e-06, "out_of_doublet": 1.3985290490459157e-05}, "23": {"overlap_block": [[0.99998, 0.0], [0.0, 0.99998]], "angle_deg": 6.0182235798136795e-05, "out_of_doublet": 3.316491993787807e-05}, "1011": {"overlap_block": [[0.99997, 0.0], [0.0, 0.99997]], "angle_deg": 8.783010352869775e-07, "out_of_doublet": 6.8867114920379e-05}}}
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.asym_scan point --idx 9 --rung k320 --nlev 80"
+	User time (seconds): 17646.32
+	System time (seconds): 10.86
+	Percent of CPU this job got: 1191%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:41.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6713488
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3729
+	Minor (reclaiming a frame) page faults: 1678857
+	Voluntary context switches: 45846
+	Involuntary context switches: 596191
+	Swaps: 0
+	File system inputs: 239096
+	File system outputs: 456
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

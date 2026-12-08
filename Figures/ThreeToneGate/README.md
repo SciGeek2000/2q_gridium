@@ -131,6 +131,70 @@ The L and H rows have Δ ≈ 23 MHz, the deliberate detuning of the outer tones;
 
 **Consequence.** The spacing between the M tone and the 0↔2 transition, about 400 MHz, together with the large |G₀₂|, limits how hard the middle tone can be driven. Shortening the gate scales g_M/Δ up as 1/T. This is the likely reason the T ≤ 120 ns pulses leak more (Stage 4), but it has not been checked directly.
 
+## Tune-up on an asymmetric device (`asym/`, `calib/`, jobs 28565600 and 28566169)
+**Question.** Experimentally, the device has an unknown KITE asymmetry (eps_J, eps_LK). Does the symmetric-design pulse work as is, and if not, does a closed-loop optimiser started from it converge to the true optimum?
+
+**Protocol.**
+1. Carriers are set to the device's own L/M/H path transitions, as found by spectroscopy.
+2. The symmetric robust sin² T200 pulse is sent unchanged ("naive").
+3. A gradient-free optimiser climbs the measured virtual-Z fidelity from that starting point, with a budget of 400 evaluations. Model: k320, 56 levels, lab frame, dt = 0.01 ns.
+
+**Strategies compared.**
+
+| name | method | knobs |
+|---|---|---|
+| `nm5` | Nelder-Mead | 5 physical knobs: 3 amplitudes, common outer detuning δ_L = δ_H, middle detuning δ_M |
+| `nm9` | Nelder-Mead | all 9 sin² parameters |
+| `spsa9` | SPSA, with 1e-4 Gaussian read-out noise per evaluation | all 9 |
+| `grad9` | L-BFGS with exact gradients | all 9 (model-based reference for the true local optimum) |
+
+**Asymmetry keeps the inversion parity of this circuit.**
+- `_coeffs` puts eps_J into the two KITE junction energies and eps_LK into the two KITE inductances.
+- At the protected bias the Stage-1 Hamiltonian still commutes with the full inversion P: max|PHP − H| = 1e-13 for eps = (0, 0), (0.03, 0) and (0.1, 0.05).
+- So the low states stay exact parity eigenstates, with ⟨P⟩ = ±1 for states 0–3 and 10/11 at every point.
+  - The doublets are not rotated: the off-diagonal overlap is exactly 0 by parity.
+    - Diagonal overlap with the symmetric states at the fit: 0.9999 (0/1), 0.9998 (2/3), 0.9997 (10/11).
+    - At (0.1, 0.05): 0.9995, 0.9992 and 0.976. The remaining weight goes to other states of the same parity, not to the doublet partner.
+  - |G01| decreases (0.150 → 0.099 at the fit) instead of growing.
+  - f01 and the ring closure mismatch stay at 0.114–0.120 MHz.
+- **What asymmetry does change:**
+  - **Carriers.** At the fit, L −8.9, M +10.5, H +1.6 MHz. eps_LK pushes L and M apart; eps_J moves M and H together (figure, left).
+  - **Ring couplings.** At the fit, |G_M| rises by 6 %; |G_L| and |G_H| change by less than 1 %.
+- Spectroscopy removes the carrier shifts, so the residual error is mostly the M-link amplitude mismatch. This is a perturbative, few-knob calibration problem.
+
+**Results** (`calib/summary_k320.json`; F is virtual-Z, the strict F is within 1e-5):
+
+| eps_J, eps_LK | naive F | nm5 F (evals to 0.999) | nm9 F (evals) | spsa9 F | grad9 F |
+|---|---|---|---|---|---|
+| ≤ 3e-3 (either) | 0.99980–0.99989 | 0.99997 (1) | 0.99996 (1) | 0.99988–0.99992 | 0.99998 |
+| 0.01, 0 | 0.99972 | 0.99998 (1) | 0.99997 (1) | 0.99991 | 0.99998 |
+| 0, 0.01 | 0.99899 | 0.99997 (5) | 0.99993 (9) | 0.99965 | 0.99998 |
+| 0.01, 0.01 | 0.99921 | 0.99998 (1) | 0.99994 (1) | 0.99973 | 0.99999 |
+| 0.03, 0 | 0.99896 | 0.99998 (2) | 0.99997 (2) | 0.99934 | 0.99998 |
+| 0, 0.03 | 0.98631 | 0.99998 (14) | 0.99993 (109) | 0.99875 | 0.99999 |
+| **0.0017, 0.033 (device fit)** | **0.98268** | **0.99996 (50)** | 0.99991 (111) | 0.99935 | 0.99999 |
+| 0.03, 0.03 | 0.98977 | 0.99998 (35) | 0.99988 (109) | 0.99872 | 0.99999 |
+| 0.1, 0.05 | 0.97046 | 0.99961 (70) | 0.99954 (290) | 0.99710 | 0.99978 |
+
+![tune-up summary](calib/tuneup_summary_k320.png)
+
+**What the optimisers change** (grad9 at the device fit): a1_L −2.0, a1_M −2.4, a1_H +5.9 MHz; δ ≈ −0.2 to −0.3 MHz; phases ±0.1 rad.
+- The amplitude changes dominate.
+- nm5 finds a nearby point with the same pattern: a1_M down by about the 6 % |G_M| increase, and a1_H up.
+
+**Conclusions for the experiment.**
+1. **With carriers recalibrated, the naive symmetric pulse stays above 0.999 up to eps ≈ 0.01** on either asymmetry. eps_LK is the more harmful one, through |G_M|.
+2. **At the fitted asymmetry the naive pulse gives 0.983.** It needs a tune-up.
+3. **A 5-knob Nelder-Mead from the symmetric pulse is the recommended procedure.** It passes 0.999 within 14–70 evaluations and reaches 0.9996–0.99998, within 2e-5 of the exact-gradient optimum (2e-4 at the extreme (0.1, 0.05) point).
+   - The landscape around the symmetric pulse is benign: every strategy improves monotonically, and grad9 reaches 0.99978–0.99999 at all 15 points.
+4. **The phases do not need tuning.** nm9, which also tunes all three detunings and phases, converges 2–4× slower to a slightly lower F.
+5. **SPSA (1e-4 noise, 400 evaluations) is the weakest.** It improves the infidelity but stalls at 0.997–0.9994, with leakage of 1–4e-3. At this budget, a simplex over a few physical knobs is the better choice.
+
+**Caveats.**
+- The asymmetry model only enters through `_coeffs` (junction and inductance imbalance at the protected bias), which keeps P. Bias offsets (ng, phi_ext, theta_ext ≠ protected) do break P and were not scanned here.
+- "Measured fidelity" is the exact simulated fidelity: no SPAM, and no decoherence apart from the SPSA read-out noise.
+- The asymmetric models use k320. The symmetric pulse was trained on k240/k320/best, so cutoff error is not separated from asymmetry here. The ladder shows k320 vs. best agree to 2–5 MHz on the carriers.
+
 ## Conclusions
 1. **Recommended pulse:** robust sin² at T = 200 ns (`pulses/robust_sin2_T200.json`).
    - It reaches F = 0.9995 on the converged spectrum at 80 levels, with leakage 2e-4.

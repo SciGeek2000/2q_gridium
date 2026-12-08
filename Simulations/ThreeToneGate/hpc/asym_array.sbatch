@@ -1,7 +1,7 @@
 #!/bin/bash
-# SLURM array: one asymmetry point per task (order = asym_scan.POINTS, 0-18).
+# SLURM array: one asymmetry point per task (order = asym_scan.POINTS, 0-14).
 # Submit from the repo root in $SCRATCH on Lawrencium:
-#   sbatch --account=pc_cos2phi --array=0-18 Simulations/ThreeToneGate/hpc/asym_array.sbatch
+#   sbatch --account=pc_cos2phi --array=0-14 Simulations/ThreeToneGate/hpc/asym_array.sbatch
 #SBATCH --job-name=ttg_asym
 #SBATCH --partition=lr7
 #SBATCH --qos=lr_normal

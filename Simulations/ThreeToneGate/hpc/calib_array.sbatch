@@ -1,8 +1,8 @@
 #!/bin/bash
 # SLURM array: one (asymmetry point, tune-up strategy) per task.
-#   task = 4 * point + s,  s: 0 grad9  1 nm5  2 nm9  3 spsa9   (points 0-18 -> 0-75)
+#   task = 4 * point + s,  s: 0 grad9  1 nm5  2 nm9  3 spsa9   (points 0-14 -> 0-59)
 # Needs Figures/ThreeToneGate/asym/<rung>_pXX.npz from asym_array.sbatch.
-#   sbatch --account=pc_cos2phi --array=0-75 Simulations/ThreeToneGate/hpc/calib_array.sbatch
+#   sbatch --account=pc_cos2phi --array=0-59 Simulations/ThreeToneGate/hpc/calib_array.sbatch
 #SBATCH --job-name=ttg_calib
 #SBATCH --partition=lr7
 #SBATCH --qos=lr_normal

@@ -238,6 +238,62 @@ def collect(rung='k320'):
     return rows
 
 
+def plot(rung='k320', focus=11, out=None):
+    """Three-panel summary: carrier shifts, naive vs tuned F, convergence at ``focus``."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    rows = {r['idx']: r for r in collect(rung)}
+    scan = {r['idx']: r for r in json.loads((asym_scan.OUT / ('scan_%s.json' % rung)).read_text())}
+    p0 = scan[0]['path']
+    fig, axs = plt.subplots(1, 3, figsize=(16, 4.8))
+    series = {'eps_J (eps_LK = 0)': [i for i, (a, b) in enumerate(asym_scan.POINTS) if b == 0],
+              'eps_LK (eps_J = 0)': [i for i, (a, b) in enumerate(asym_scan.POINTS) if a == 0]}
+    ax = axs[0]
+    for (lab, idx), ls in zip(series.items(), ('-', '--')):
+        idx = [i for i in idx if i != 0]
+        e = [max(asym_scan.POINTS[i]) for i in idx]
+        for k, c in zip('LMH', ('C0', 'C1', 'C2')):
+            ax.plot(e, [scan[i]['path'][k]['f_MHz'] - p0[k]['f_MHz'] for i in idx], c + ls,
+                    marker='o', ms=3, label='%s, %s' % (k, lab))
+    ax.set_xscale('log'); ax.set_xlabel('asymmetry'); ax.set_ylabel('carrier shift (MHz)')
+    ax.set_title('Tone frequencies vs. asymmetry (recalibrated by spectroscopy)')
+    ax.legend(fontsize=7); ax.grid(alpha=0.3)
+    ax = axs[1]
+    for (lab, idx), ls in zip(series.items(), ('-', '--')):
+        idx = [i for i in idx if i != 0 and i in rows]
+        e = [max(asym_scan.POINTS[i]) for i in idx]
+        ax.semilogy(e, [1 - rows[i]['naive']['F_vz'] for i in idx], 'k' + ls, marker='o',
+                    label='naive, %s' % lab)
+        for s, c in (('nm5', 'C3'), ('grad9', 'C2')):
+            ax.semilogy(e, [1 - rows[i]['strategies'][s]['F_vz'] for i in idx], c + ls,
+                        marker='s', ms=3, label='%s, %s' % (s, lab))
+    fit = asym_scan.POINTS[focus]
+    ax.axvline(fit[1], color='0.5', ls=':', lw=1)
+    ax.text(fit[1], 2e-2, ' fit eps_LK', color='0.4', fontsize=8)
+    ax.axhline(1e-3, color='0.6', lw=0.8)
+    ax.set_xscale('log'); ax.set_xlabel('asymmetry'); ax.set_ylabel('1 - F (virtual Z)')
+    ax.set_title('Symmetric pulse on asymmetric device: naive vs. tuned')
+    ax.legend(fontsize=7); ax.grid(alpha=0.3, which='both')
+    ax = axs[2]
+    r = rows[focus]
+    for s, c in (('grad9', 'C2'), ('nm5', 'C3'), ('nm9', 'C1'), ('spsa9', 'C0')):
+        tr = np.array(r['strategies'][s]['trace'])
+        ax.semilogy(tr[:, 0], 1 - tr[:, 1], c, lw=2,
+                    label='%s (final %.5f)' % (s, r['strategies'][s]['F_vz']))
+    ax.axhline(1 - r['naive']['F_vz'], color='k', ls='--', lw=1, label='naive %.4f' % r['naive']['F_vz'])
+    ax.axhline(1e-3, color='0.6', lw=0.8)
+    ax.set_xlabel('fidelity evaluations (experiments)'); ax.set_ylabel('best 1 - F so far')
+    ax.set_xscale('symlog', linthresh=10)
+    ax.set_title('Convergence at eps_J=%g, eps_LK=%g' % fit)
+    ax.legend(fontsize=8); ax.grid(alpha=0.3, which='both')
+    fig.tight_layout()
+    out = out or OUT / ('tuneup_summary_%s.png' % rung)
+    fig.savefig(out, dpi=150)
+    plt.close(fig)
+    print('wrote', out)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -253,10 +309,15 @@ def main(argv=None):
     p.add_argument('--pulse', default=str(PULSE))
     c = sub.add_parser('collect')
     c.add_argument('--rung', default='k320')
+    c = sub.add_parser('plot')
+    c.add_argument('--rung', default='k320')
+    c.add_argument('--focus', type=int, default=11)
     a = ap.parse_args(argv)
     if a.cmd == 'point':
         run_point(a.idx, a.rung, a.nlev, a.dt, a.budget, a.noise,
                   tuple(a.strategies.split(',')), a.pulse)
+    elif a.cmd == 'plot':
+        plot(a.rung, a.focus)
     else:
         collect(a.rung)
 

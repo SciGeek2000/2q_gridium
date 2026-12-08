@@ -1,0 +1,28 @@
+host n0008.lr7 job 28565615 task 14 rung k320 nlev 80
+point 14 eps_J 0.1 eps_LK 0.05 rung k320 {'n1max': 5, 'N2': 81, 'L2': 22.0, 'N3': 81, 'L3': 26.0, 'N4': 8, 'nkeep': 320}
+symmetric reference 638 s
+asymmetric point 749 s
+{"f01_MHz": 0.11972851804920026, "absG01": 0.07297136963668266, "path": {"L": {"f_MHz": 2536.45847649015, "absG": 2.9722439455202636}, "M": {"f_MHz": 2999.7388600732347, "absG": 1.0185350026545377}, "H": {"f_MHz": 5536.077608045335, "absG": 1.1825446898768697}, "Lm": {"f_MHz": 2536.392724049316, "absG": 2.9721336356753882}, "Mm": {"f_MHz": 2999.9767771313836, "absG": 1.0180212087910352}, "Hm": {"f_MHz": 5536.489229698748, "absG": 1.182494747039532}, "f01_MHz": 0.11972851804920026, "mismatch_MHz": 0.11972851804966922}, "rotation": {"01": {"overlap_block": [[0.99946, 0.0], [0.0, 0.99947]], "angle_deg": 9.084619425389947e-07, "out_of_doublet": 0.0010708470421033622}, "23": {"overlap_block": [[0.99918, 0.0], [0.0, 0.99918]], "angle_deg": 4.1840943074795725e-05, "out_of_doublet": 0.0016307060721523214}, "1011": {"overlap_block": [[0.97636, 0.0], [0.0, 0.97656]], "angle_deg": 1.0335879314025074e-06, "out_of_doublet": 0.04671188758309508}}}
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.asym_scan point --idx 14 --rung k320 --nlev 80"
+	User time (seconds): 17134.06
+	System time (seconds): 22.64
+	Percent of CPU this job got: 1166%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 24:31.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6680420
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4274
+	Minor (reclaiming a frame) page faults: 2789372
+	Voluntary context switches: 69610
+	Involuntary context switches: 158075
+	Swaps: 0
+	File system inputs: 328392
+	File system outputs: 432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

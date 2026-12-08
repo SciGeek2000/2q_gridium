@@ -1,0 +1,28 @@
+host n0106.lr7 job 28565607 task 6 rung k320 nlev 80
+point 6 eps_J 0.0 eps_LK 0.0001 rung k320 {'n1max': 5, 'N2': 81, 'L2': 22.0, 'N3': 81, 'L3': 26.0, 'N4': 8, 'nkeep': 320}
+symmetric reference 616 s
+asymmetric point 727 s
+{"f01_MHz": 0.11644767610263784, "absG01": 0.149635470439949, "path": {"L": {"f_MHz": 2550.337364527275, "absG": 2.96123192269815}, "M": {"f_MHz": 2945.9434366566875, "absG": 1.0185690392191946}, "H": {"f_MHz": 5496.16435350786, "absG": 1.2252532831973728}, "Lm": {"f_MHz": 2550.2762451717213, "absG": 2.961156079458106}, "Mm": {"f_MHz": 2946.39773785692, "absG": 1.0175979739611496}, "Hm": {"f_MHz": 5496.790430704744, "absG": 1.225182022127752}, "f01_MHz": 0.11644767610263784, "mismatch_MHz": 0.1164476761023252}, "rotation": {"01": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 3.5086589437631252e-06, "out_of_doublet": 1.3966616752014716e-09}, "23": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 5.036082303920243e-05, "out_of_doublet": 3.3218506834131745e-09}, "1011": {"overlap_block": [[1.0, 0.0], [0.0, 1.0]], "angle_deg": 1.137041266667108e-06, "out_of_doublet": 6.840879196445826e-09}}}
+	Command being timed: "/global/scratch/users/taersevim/envs/gkp_qchard/bin/python -u -m Simulations.ThreeToneGate.asym_scan point --idx 6 --rung k320 --nlev 80"
+	User time (seconds): 16859.82
+	System time (seconds): 11.38
+	Percent of CPU this job got: 1197%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 23:29.24
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6687788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4596
+	Minor (reclaiming a frame) page faults: 2010067
+	Voluntary context switches: 45715
+	Involuntary context switches: 393626
+	Swaps: 0
+	File system inputs: 334608
+	File system outputs: 432
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
