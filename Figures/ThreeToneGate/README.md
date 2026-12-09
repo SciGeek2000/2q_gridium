@@ -431,6 +431,29 @@ Tune-up in the parity frame (local runs; nm5 with 200 evaluations, grad9 with L-
   - This is the next study.
 - Gaussian 1/f noise is used, with no telegraph or TLS noise. The loops are uncorrelated. Only k320 at 56 levels is modelled. Charge noise is negligible (|V01| ≈ 1 kHz at ng = 0.01).
 
+**Other mitigation ideas: quick 2×2 estimates** (`Simulations/ThreeToneGate/dephasing_ideas.py`, `flux/dephasing_ideas.json`)
+- Setup: same noise realisations; idle F at 6 / 21 / 99 µs.
+- **The theta loop dominates.** The phi contribution is (19.9/316.9)² ≈ 0.4 % of the dephasing.
+- **Free evolution** at A = 1 µΦ0/√Hz: 0.9887 / 0.9695 / 0.846.
+
+| idea | A = 1 µΦ0/√Hz | A = 2.5 µΦ0/√Hz |
+|---|---|---|
+| free evolution | 0.9887 / 0.9695 / 0.846 | 0.930 / 0.798 / 0.580 |
+| larger f01, ×3 (design) | 0.9986 / 0.9943 / 0.963 | 0.987 / 0.936 / 0.722 |
+| larger f01, ×10 | 0.9997 / 0.9988 / 0.9934 | 0.9976 / 0.988 / 0.906 |
+| larger f01, ×30 | 0.99992 / 0.99968 / 0.9982 | 0.9994 / 0.9975 / 0.979 |
+| continuous resonant Y drive, 2.5 MHz | 0.9929 / 0.9837 / 0.964 | 0.958 / 0.909 / 0.827 |
+| remove quasi-static noise (< 1/T) by tracking or feed-forward | 0.9963 / 0.9892 / 0.952 | 0.977 / 0.933 / 0.722 |
+| tracking + Y drive | 0.9982 / 0.9940 / 0.975 | 0.989 / 0.964 / 0.871 |
+
+- **Increasing f01 is the strongest lever.**
+  - σx noise shifts the splitting only to second order, δf ≈ 2(g δ)²/f01, so the idle error falls roughly as 1/f01².
+  - The flux-flip T1 also improves, because S(f01) ∝ 1/f01.
+  - f01 ×10 (1.2 MHz) gives the same result as ideal XY-4 at 250 ns.
+  - Cost: a weaker protection ratio. That trade-off still needs to be checked against the other decay channels.
+- **A continuous Y drive** (spin locking) helps 1.5–2× and saturates with drive strength. It is limited by noise near f01. It needs no pulse timing, but the drive itself has noise and leaks.
+- **Tracking slow drift** (Ramsey-type estimation between shots, then feed-forward on the fast flux line) helps about 3× at short times. Noise above 1/T remains.
+
 ## Conclusions
 1. **Recommended pulse:** robust sin² at T = 200 ns (`pulses/robust_sin2_T200.json`).
    - It reaches F = 0.9995 on the converged spectrum at 80 levels, with leakage 2e-4.
