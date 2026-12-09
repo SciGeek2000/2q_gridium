@@ -354,8 +354,82 @@ Tune-up in the parity frame (local runs; nm5 with 200 evaluations, grad9 with L-
   - A virtual Z does not need a large f01. It is a software shift of the phase of later drives. Here the 0↔1 coupling is synthesised by the three-tone loop, so its phase is set by the loop phase φ_L + φ_M − φ_H, which can be shifted freely at any f01.
   - What f01 sets is the idle frame. The logical frame must advance at f01: 116 kHz on the sweet spot, which is 8° over T = 200 ns, and up to 40 MHz off it. That is ordinary frame tracking and is already included in the lab-frame propagation.
   - In practice the freedom is unused. In every asymmetry and bias run, naive or tuned, the strict F (no fitted phases) is within 4e-5 (naive) and 1.6e-4 (tuned) of the virtual-Z F. The conclusions are the same with either metric.
-- Flux noise is not modelled. A static offset of 1e-6 period on theta_ext is a calibration requirement, not a noise spectrum.
+- Flux noise is not modelled here. A static offset of 1e-6 period on theta_ext is a calibration requirement, not a noise spectrum. For 1/f flux noise during idling, see the fast-flux section below.
 - k320 only; same model and noise caveats as in the previous section.
+
+## Fast-flux control: flux-pulse X gate and idle dynamical decoupling (`flux/`, `Simulations/ThreeToneGate/flux_control.py`)
+
+![flux control](flux/flux_control.png)
+
+**Model.**
+- theta_ext only enters the EJ2 KITE term and phi_ext only the EJS term. So, in any fixed basis, H(d) = H0 + Σ_b [(cos d_b − 1) Bc_b + sin d_b Bs_b] holds exactly, with d_b = 2π × (offset in periods).
+- Bc and Bs were fitted per loop from the four single-bias k320 points, in the gauged symmetric parity basis at 56 levels (`flux/fit_check.json`).
+  - Fit residual: ≤ 7.5e-6 GHz, on a 12×12 block whose entries are up to 0.18 GHz.
+  - Additivity check on the combined points p13 and p14 (both loops plus ng):
+    - Levels are predicted to within 0.016 MHz.
+    - f01 is 11.19705 MHz predicted vs 11.19705 MHz exact.
+    - V01 is 5597.87 kHz predicted vs 5597.86 kHz exact.
+- **Effective doublet** (polar projection, polynomial fit error 2e-14 GHz): h = (f01/2) σz + hx σx, with hy = 0.
+  - theta_ext: dhx/dd = 316.9 MHz/rad, i.e. 1.99 MHz per 1e-3 period.
+  - phi_ext: dhx/dd = −19.9 MHz/rad.
+  - **Both loops couple purely along σx.** That is the three-tone gate's own X axis.
+
+**Flux-pulse X gate** (theta_ext flat-top erf pulse, full 56-level propagation, frame of H0, width calibrated to π; `flux/flux_pulse_scan.json`, σ = 0.5 ns rise):
+
+| amplitude (period) | T (ns) | F strict | F_vz | leakage | F_vz at +1 % amplitude |
+|---|---|---|---|---|---|
+| 1e-3 | 128.5 | 0.99796 | 0.99943 | 8e-11 | 0.99928 |
+| 2e-3 | 65.8 | 0.99947 | 0.99986 | 2e-10 | 0.99970 |
+| 3e-3 | 44.9 | 0.99976 | 0.99994 | 2e-9 | 0.99977 |
+| 5e-3 | 28.1 | 0.99991 | 0.99998 | 3e-9 | 0.99981 |
+| 1e-2 | 15.6 | 0.99997 | 0.999994 | 1e-8 | 0.99983 |
+
+- Compared with the three-tone gate, the flux-pulse X is 3–13× faster.
+- Its leakage is about 1e-8 rather than 2e-4. The pulse only mixes the doublet, and the next level is GHz away.
+- The rise time (0.25–2 ns) barely matters.
+- The remaining infidelity (about 1/T) is precession at f01 during the pulse, which is a Z-type phase.
+- Amplitude calibration is the main knob. A 1 % amplitude error costs about 1.6e-4, because the error is in the rotation angle.
+
+**Idle dephasing from 1/f flux noise.**
+- Noise model:
+  - S(f) = A²/f, single-sided, independent per loop.
+  - The quasi-static part is down to 0.01 Hz.
+  - Gaussian traces, 200 realisations, dt = 10 ns.
+- Pulses are instantaneous and ideal.
+- Metric: average idle gate fidelity against the noise-free sequence with the same static offset (`flux/dd_scan.json`).
+- **Golden-rule parity-flip T1** from theta noise at f01 = 116 kHz: 744 / 119 / 30 µs for A = 1 / 2.5 / 5 µΦ0/√Hz.
+
+| scheme, A = 1 µΦ0/√Hz | 6 µs | 21 µs | 80 µs | 300 µs |
+|---|---|---|---|---|
+| free | 0.990 | 0.974 | 0.891 | 0.684 |
+| Hahn (one X) | 0.965 | 0.965 | 0.946 | 0.819 |
+| X-CPMG, τ = 1/f01 (sync1) | – | 0.987 (17 µs) | 0.946 | 0.816 |
+| X-CPMG, τ = 250 ns | 0.946 | 0.698 | 0.512 | 0.456 |
+| XY-4, τ = 1000 ns | 0.998 | 0.996 | 0.983 | 0.945 |
+| XY-4, τ = 500 ns | 0.9994 | 0.998 | 0.992 | 0.973 |
+| XY-4, τ = 250 ns | 0.9998 | 0.9990 | 0.9967 | 0.987 |
+
+- With XY-4 at τ = 250 ns:
+  - A = 2.5 µΦ0/√Hz gives 0.9986 / 0.994 / 0.980 at 6 / 21 / 80 µs.
+  - A = 5 µΦ0/√Hz gives 0.995 / 0.977 / 0.925.
+- **Static offsets** on theta_ext of 1e-5 and 3e-5, frame-tracked, leave XY-4 unchanged. They make free evolution and Hahn markedly worse. A static hx makes the precession rate first-order sensitive to δhx; without it, the sensitivity is second order, suppressed by f01.
+
+**Why X-only decoupling fails.**
+- The noise is V(t) σx, and a π pulse about X commutes with it. So X-CPMG trains cannot refocus it, whether synchronous (τ = n/f01) or fast.
+- For τ ≪ 1/f01 they are worse than free evolution. They average away the (f01/2) σz term, which otherwise suppresses slow σx noise to second order.
+- Decoupling σx noise needs pulses about an orthogonal axis. XY-4 uses Y from the three-tone gate with its loop phase shifted by 90°. A Z rotation from free precession at f01 would take ~4 µs per π, which is too slow.
+- The fast flux line only gives X. It cannot give Y, because both loops couple along σx.
+
+**Caveats (important for the DD numbers).**
+- **Pulses in the DD simulation are instantaneous and perfect.**
+  - XY-4 at τ = 250 ns needs a Y pulse every 500 ns. The three-tone gate takes 200 ns, with error about 5e-4 and leakage about 2e-4.
+  - At that pulse rate the accumulated Y error (~40 Y pulses in 21 µs, i.e. ~2e-2) exceeds the decoupling gain.
+  - So **useful DD here requires a fast, low-error Y.** Options:
+    - (i) a faster or shorter three-tone Y;
+    - (ii) composite or robust sequences (XY-8, KDD), which tolerate pulse errors;
+    - (iii) staying idle for short times only, which needs flux noise ≲ 1 µΦ0/√Hz.
+  - This is the next study.
+- Gaussian 1/f noise is used, with no telegraph or TLS noise. The loops are uncorrelated. Only k320 at 56 levels is modelled. Charge noise is negligible (|V01| ≈ 1 kHz at ng = 0.01).
 
 ## Conclusions
 1. **Recommended pulse:** robust sin² at T = 200 ns (`pulses/robust_sin2_T200.json`).
@@ -392,4 +466,9 @@ python -m Simulations.ThreeToneGate.bias_parity check     # parity-basis target
 python -m Simulations.ThreeToneGate.bias_parity naive
 python -m Simulations.ThreeToneGate.bias_parity tune --idx 0   # 0-7
 python -m Simulations.ThreeToneGate.bias_parity collect
+# fast-flux control
+python -m Simulations.ThreeToneGate.flux_control fit
+python -m Simulations.ThreeToneGate.flux_control pulse
+python -m Simulations.ThreeToneGate.flux_control dd
+python -m Simulations.ThreeToneGate.flux_control plot
 ```
