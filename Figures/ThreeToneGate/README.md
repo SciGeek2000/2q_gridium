@@ -196,6 +196,13 @@ The L and H rows have Δ ≈ 23 MHz, the deliberate detuning of the outer tones;
 - The asymmetric models use k320. The symmetric pulse was trained on k240/k320/best, so cutoff error is not separated from asymmetry here. The ladder shows k320 vs. best agree to 2–5 MHz on the carriers.
 
 ## Tune-up with bias offsets on the symmetric device (`asym/bias_*`, `calib/bias_*`, jobs 28581360, 28581361, 28601877)
+**Summary.**
+- **Offset charge (ng ≤ 0.01) is harmless.**
+- **Flux offsets break the inversion parity,** rotating the device eigenbasis towards |L⟩/|R⟩ already at ~1e-6 (theta_ext) and ~1e-4 (phi_ext) of a period.
+  - Scored against X in that rotated eigenbasis, the gate fails and cannot be tuned back (first part below).
+  - Scored against X in the symmetric parity basis, the designed logical states (last subsection), the naive pulse tolerates theta_ext ≲ 1.5e-5 and phi_ext ≲ 2e-3. A few-knob tune-up recovers F ≥ 0.9995 over most of the 1 % range.
+- **The tight flux requirement then moves to idling** (precession at the bias-induced splitting).
+
 **Question.** Same protocol as above, on the symmetric circuit (eps_J = eps_LK = 0), with the bias moved off the protected point (ng, phi_ext, theta_ext) = (0, 0, π) by up to 1 % of a period:
 - ng = f (period 1);
 - phi_ext = 2π f (flux in Φ0);
@@ -279,19 +286,70 @@ Naive F (virtual-Z) of the symmetric pulse:
   - The F ≥ 0.999 window widens only marginally: theta_ext from ~1e-6 to ~1.5e-6, phi_ext from ~2e-5 to ~2.5e-5.
 - **The error is a basis rotation, not a pulse-parameter mismatch.** The doublet rotation (tan 2θ = 2V/f01) enters the gate as a logical error that no amplitude, detuning or phase of the three tones can undo.
 
+### Same offsets, target = X in the symmetric parity basis (`Simulations/ThreeToneGate/bias_parity.py`, `asym/bias_parity_*.json`)
+Everything above scores the gate against X in the **biased device's eigenbasis**. Off the protected point that basis is |L⟩/|R⟩-like, so the "X" being asked for is a different logical operator from the symmetric design's.
+
+**Target used here:** X on the symmetric design's own logical states, the protected-point parity eigenstates |0⟩, |1⟩, for every bias.
+- The biased Hamiltonian is written in that basis (S diag(E) S†, either exact k320 or linearly interpolated). It is propagated exactly in the lab frame, in its own eigenbasis, with the same engine and gradients as before.
+- The final state is mapped back to the parity basis. Carriers are still the device's own path transitions.
+- The bias-induced coupling V = ⟨0|H|1⟩ and all other mixing count as error. Virtual-Z frames are allowed in the parity basis; the strict F, with no fitted phases, agrees to 3e-5.
+- Check at the protected point: parity-frame F = eigen-frame F = 0.99982.
+
+Naive F (symmetric pulse unchanged) in the parity frame, with the eigen-frame value from the sections above for comparison:
+
+| bias, f | V01 (kHz) | parity-frame F | eigen-frame F |
+|---|---|---|---|
+| ng 1e-2 | 1.1 | 0.99975 | 0.99982 |
+| phi_ext 2e-5 / 1e-4 | 2.5 / 12.5 | 0.99981 / 0.99975 | 0.99907 / 0.97268 |
+| phi_ext 1e-3 | 125 | 0.99979 | 0.455 |
+| phi_ext 3e-3 / 1e-2 | 375 / 1251 | 0.99476 / 0.66986 | 0.348 / 0.295 |
+| theta_ext 1e-6 / 5e-6 | 2.0 / 10 | 0.99986 / 0.99990 | 0.99869 / 0.97916 |
+| theta_ext 1e-5 / 2e-5 | 20 / 40 | 0.99972 / 0.99841 | 0.92680 / 0.78226 |
+| theta_ext 5e-5 / 1e-4 | 100 / 199 | 0.98510 / 0.93654 | 0.497 / 0.381 |
+| theta_ext 1e-3 / 3e-3 / 1e-2 | 1991 / 5973 / 19890 | 0.98144 / 0.68513 / 0.53345 | 0.333 / 0.246 / 0.192 |
+| all three, 3e-3 / 1e-2 | 5598 / 18639 | 0.49933 / 0.42609 | 0.20 / 0.29 |
+
+Tune-up in the parity frame (local runs; nm5 with 200 evaluations, grad9 with L-BFGS for 60 iterations):
+
+| bias, f | naive F | nm5 F (evals to 0.999) | grad9 F |
+|---|---|---|---|
+| theta_ext 2e-5 | 0.99841 | 0.99995 (7) | 0.99994 |
+| theta_ext 5e-5 | 0.98510 | 0.99991 (16) | 0.99994 |
+| theta_ext 1e-4 | 0.93654 | 0.99995 (23) | 0.99996 |
+| theta_ext 1e-3 | 0.98144 | 0.99780 (–) | 0.99960 |
+| theta_ext 3e-3 | 0.68513 | 0.94687 (–) | 0.99968 |
+| theta_ext 1e-2 | 0.53345 | 0.98513 (–) | 0.99491 |
+| phi_ext 3e-3 | 0.99476 | 0.99968 (14) | 0.99998 |
+| phi_ext 1e-2 | 0.66986 | 0.99378 (–) | 0.99978 |
+
+**This reverses the eigen-frame conclusion for the gate itself.**
+- **Naive pulse at F ≥ 0.999:**
+  - theta_ext up to ~1.5e-5 of a period (~15 µΦ0), 15× wider than in the eigen frame;
+  - phi_ext up to ~2e-3 Φ0, 100× wider.
+- **With the 5-knob Nelder–Mead tune-up:** above 0.9999 in 7–23 evaluations up to theta_ext = 1e-4 and phi_ext = 3e-3.
+- **With the exact-gradient tune-up:** at least 0.9995 everywhere except theta_ext = 1e-2 (0.9949). So a few-knob closed loop does recover the gate across most of the 1 % range, as in the asymmetry study.
+- **Why the frames differ.** In the parity basis the bias adds V σx, which lies along the target's own axis, plus small shifts of the carriers and couplings. The ring 0 → 2 → 10 → 1 is still intact in the parity basis, because the parity selection rules of grid_phi are only weakly broken. The eigen-frame failure came from asking for X between |L⟩ and |R⟩, a target the parity-odd drive cannot reach.
+  - The naive F is not monotonic: theta_ext = 1e-3 scores better than 1e-4. This is consistent with the extra rotation about the target axis, of order 2πV·T, partly wrapping. I have not decomposed it further.
+- **At the largest offsets the residual error is leakage** (leakage 3e-3 to 0.6 for the naive pulse), as the carrier and level shifts grow to MHz scale.
+
+**What the parity-frame target does not remove: idling.**
+- Between gates, the bias term V σx keeps rotating the parity-basis qubit about X at the frequency of the eigen-frame f01, sqrt(f01_0² + 4V²) (≈ 2V once V ≫ f01_0). At theta_ext = 1e-5 that is 0.123 MHz (vs. 0.116 on the protected point); at theta_ext = 1e-4 it is 0.41 MHz.
+- With a static, calibrated offset this is a known frame (the eigen-frame splitting), so it can be tracked.
+- With quasi-static flux noise it cannot. It is a dephasing in the |L⟩/|R⟩ direction, with T2* ~ 1/(2π · 2 dV), where dV is the noise-induced spread of V. That is where the flux-noise requirement re-enters. It is a memory/idle error, not a gate-calibration error, and is not quantified here.
+
 **Conclusions for the experiment.**
-1. **Offset charge is harmless.** ng up to 0.01 leaves f01, the couplings and the gate unchanged (naive F 0.99982, unchanged to 6 digits). No retuning is needed.
-2. **The flux biases must be set to the protected point far more precisely than the KITE asymmetry needs.**
-   - theta_ext needs ~1e-6 of a period and phi_ext ~2e-5 Φ0 to keep the naive pulse at 0.999.
-   - At these levels the bias-induced doublet mixing V reaches ~2 kHz, against f01 = 116 kHz.
-3. **Pulse tune-up cannot compensate a bias offset.**
-   - Beyond the windows above (theta_ext ~1e-6, phi_ext ~2e-5), even the exact optimum near the symmetric pulse stays below 0.999.
-   - Beyond ~1e-4 of a period the eigenbasis has rotated fully to |L⟩/|R⟩, the ring is cut, and F saturates at 1/3.
-   - The bias itself has to be recalibrated, for example by minimising f01 or maximising |G01| in spectroscopy, which is the same condition as restoring parity. Closed-loop pulse calibration is the wrong tool here.
-4. **This is the flip side of the protection.** The tiny f01 that protects the logical states also makes their parity basis fragile against any P-breaking bias. KITE asymmetry keeps P, which is why it was benign in the previous section.
+1. **Offset charge is harmless.** ng up to 0.01 leaves f01, the couplings and the gate unchanged (naive F 0.99982 in the eigen frame, 0.99975 in the parity frame). No retuning is needed.
+2. **The required flux accuracy depends on which logical X is wanted.**
+   - **X in the biased eigenbasis (|L⟩/|R⟩-like):** theta_ext ≲ 1e-6 and phi_ext ≲ 2e-5 Φ0. A pulse tune-up cannot recover it, because the ring is cut in that basis.
+   - **X in the symmetric parity basis (the designed logical states):** theta_ext ≲ 1.5e-5 and phi_ext ≲ 2e-3 Φ0 for the naive pulse.
+     - A 5-knob closed-loop tune-up extends this to theta_ext ≈ 1e-4 and phi_ext ≈ 3e-3, at F ≥ 0.9999.
+     - The exact-gradient optimum extends it to theta_ext ≈ 3e-3 and phi_ext ≈ 1e-2.
+   - For the gate, the parity basis is the natural choice: it is where the drive acts and where the design trained.
+3. **The tight flux requirement moves to idling.** In the parity basis, a bias offset makes the qubit precess about X at the eigen-frame f01. Static offsets can be frame-tracked, but low-frequency flux noise on theta_ext dephases the qubit at a rate set by the spread of V, about 2 kHz per µΦ0. This needs an idle/T2* study with a flux-noise model.
+4. **This is the flip side of the protection.** The tiny f01 that protects the logical states also means that any P-breaking bias quickly dominates the idle Hamiltonian. KITE asymmetry keeps P, which is why it was benign in the previous section.
 
 **Caveats.**
-- The fidelity is measured in the biased device's own eigenbasis, with virtual-Z frames. An alternative target, X in the symmetric parity basis including the idle evolution from the bias-induced splitting, was not evaluated.
+- The parity-frame tune-ups were run locally with smaller budgets (nm5 200, grad9 60 iterations) than the eigen-frame runs (400 / 100). Points below 1e-4 use the linear interpolation; points from 1e-3 up use exact k320 solves.
 - **Virtual Z with a near-degenerate doublet.**
   - A virtual Z does not need a large f01. It is a software shift of the phase of later drives. Here the 0↔1 coupling is synthesised by the three-tone loop, so its phase is set by the loop phase φ_L + φ_M − φ_H, which can be shifted freely at any f01.
   - What f01 sets is the idle frame. The logical frame must advance at f01: 116 kHz on the sweet spot, which is 8° over T = 200 ns, and up to 40 MHz off it. That is ordinary frame tracking and is already included in the lab-frame propagation.
@@ -330,4 +388,8 @@ python -m Simulations.ThreeToneGate.bias_fine check
 python -m Simulations.ThreeToneGate.bias_fine scan --bias dtheta     # and dphi
 sbatch --account=pc_cos2phi --array=0-9 Simulations/ThreeToneGate/hpc/bias_fine_array.sbatch
 python -m Simulations.ThreeToneGate.bias_fine collect
+python -m Simulations.ThreeToneGate.bias_parity check     # parity-basis target
+python -m Simulations.ThreeToneGate.bias_parity naive
+python -m Simulations.ThreeToneGate.bias_parity tune --idx 0   # 0-7
+python -m Simulations.ThreeToneGate.bias_parity collect
 ```
