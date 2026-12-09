@@ -1,0 +1,1132 @@
+{
+  "outcome": "B_REQUIRED_DIRECT_OPERATORS_UNAVAILABLE_IN_CHECKED_SCOPE",
+  "pin": "34dd44935b3b60cfd6e6725f49f3e3eb4a20eb2a",
+  "advertised_upstream": [
+    "ref: refs/heads/main\tHEAD",
+    "ff515770bb5f2edb29072bd571aafd046363bb6b\tHEAD",
+    "ff515770bb5f2edb29072bd571aafd046363bb6b\trefs/heads/agentically_sullied_branch",
+    "34dd44935b3b60cfd6e6725f49f3e3eb4a20eb2a\trefs/heads/four-mode-asym-gridium-tests",
+    "ff515770bb5f2edb29072bd571aafd046363bb6b\trefs/heads/main"
+  ],
+  "DEC08I_manifest_sha256": "ad1b252bf4085e5485ef645d9e29eda29bece54f1e6ce9f4bfc5a677c4f0c90c",
+  "DEC08I_verified_members": {
+    "CANDIDATE_PREREGISTRATION.md": "b65d2531038edf8e4167da6efa290b53db95fd4ebe7e08011e972333165e5a97",
+    "REPORT.md": "2c09b47716df708898c29ebcbbd1e4080d44d6957b3c82d167d1ef56381bbe43",
+    "candidate_preregistration.sha256": "6c8a0caf7145a4b6f38d5227f64e379adf09cf9df0ff8bed88cb9e0cdcaa7c06",
+    "fitted_matrices.npz": "7e5019e7944affe21d8a598ab2ee6bf38acf9f42dc9bcbbe7dda1f3db9d6fb16",
+    "noise_and_endpoints.py": "28e9ce78b4c6941006f83d07fd26b7733463031c81fd195bc8ccc4adad06fa55",
+    "noise_and_idle_audit.json": "0c240b5bb4f5e40d74ad49e55d131262f89400971c20df3ea72bbb61a71b5b70",
+    "preservation.py": "1d0f74fde11ba3fefff779f2b35569459f37e06d7e8af696c7e4287787022fb4",
+    "preservation_before.json": "3dba516bdb77667cf21e4f7ac882e0acf3c581abd1b0a8055b0cc42a0aa476fa",
+    "preservation_after.json": "3dba516bdb77667cf21e4f7ac882e0acf3c581abd1b0a8055b0cc42a0aa476fa",
+    "pulse_endpoints_audit.json": "bd5affa8bca8f62fe6fb6aa9a52f6b9b5c0a86c7e6f4c7fea2ab995b18e6affe",
+    "source_inventory.json": "851921a10fdc551ae81957566fdc92adc2fb0005cc397701bc78eb23d3de0b1f",
+    "static_audit.json": "a26efec0e53e0beb03f2e895feb65e42858d95719dcf0543b9cd9347261c2206",
+    "static_audit.py": "a2d870eeac0edf09d83a695232ae21c18d9688b3fad5a6460a14fa5dc61af4d0",
+    "upstream_heads.txt": "789001e38fbe31f40cd223a80c7457b295c51a08949f993d73b6efff65887f42"
+  },
+  "source_hash_matches": {
+    "Circuit_Objs/qchard_gridium_netlist.py": {
+      "sha256": "c5cba6064e5f4a8adea8ae5b5070a96a169044f48192c3f27b6d90e180de1f68",
+      "bytes": 27302,
+      "git_blob": "eac675d6242c4b97d9be8439a5913d5255d0493d"
+    },
+    "Simulations/ThreeToneGate/flux_control.py": {
+      "sha256": "bf3ad0490a362aae36c3cd0ef5869ca70f8dd5f9c30209b30e084020189cfea6",
+      "bytes": 18964,
+      "git_blob": "c381a043aeb9419730920987c0fbb5131459c093"
+    },
+    "Simulations/ThreeToneGate/asym_scan.py": {
+      "sha256": "34705408f50f778261206521aac0e932880cc0498a0f1c8afde63d69c23aea42",
+      "bytes": 8246,
+      "git_blob": "63052023599c31fcb096e680cc9f45cf57152964"
+    },
+    "Simulations/ThreeToneGate/ladder.py": {
+      "sha256": "9d7ab4a6c0a67e29d3cd5c5822dc069e3473d35a77c941589a9cd3af667c9734",
+      "bytes": 4907,
+      "git_blob": "d7b32c2d9f358a4ce232726df5d25c746c5fb51f"
+    },
+    "Simulations/ThreeToneGate/bias_parity.py": {
+      "sha256": "b0c978df4a6464375d731a16cb60961699f23f8df1d78de95bb9a0480231c15e",
+      "bytes": 10264,
+      "git_blob": "1a9d6f93080b44aaf7b076cc98e03f1d064f496c"
+    },
+    "Simulations/StateTracking/four_mode_states.py": {
+      "sha256": "446e7b2c26270198b5d198d575b356dd1826ca6374cde49a4c5dac61a6efd06b",
+      "bytes": 7527,
+      "git_blob": "aee9772ffec3aa310985991eed0f787e7cf268c1"
+    },
+    "Simulations/Rabi_3Photon/gridium_params.py": {
+      "sha256": "796c6dfcad56154bc25be2dfd1f884fe0077bd84cdbc59dd3371864c385f2c00",
+      "bytes": 6112,
+      "git_blob": "990b1ae5906ce236301fa6518420877b7f5cc5af"
+    },
+    "Figures/ThreeToneGate/ladder/k320.json": {
+      "sha256": "9b8a006762d265b61a245ec4051df1d8e61d8c13aacde94387f12701ab25bb20",
+      "bytes": 2847,
+      "git_blob": "34e9cc97f6d0bf1d1c731d4e34619becaa725605"
+    },
+    "Figures/ThreeToneGate/flux/flux_pulse_scan.json": {
+      "sha256": "2b190be1e832eb2463370a266b7c81b09d0bb0d1d6923c9376370a046f95f07f",
+      "bytes": 6278,
+      "git_blob": "bd52e40f6ce48eff7b57df3b34fcc9b45a2230d1"
+    }
+  },
+  "three_tone_NPZ_inventory": {
+    "Figures/ThreeToneGate/asym/bias_k320_p00.npz": {
+      "sha256": "ec5137b6402e944db1e090b1c2716e40d6bc77dbb17fafeefa5091d149de0f72",
+      "bytes": 182796,
+      "git_blob": "47489185c59b56dbb3115ae43f213c0bc43a0d16",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ],
+      "array_shapes": {
+        "E": {
+          "shape": [
+            80
+          ],
+          "dtype": "float64"
+        },
+        "G": {
+          "shape": [
+            80,
+            80
+          ],
+          "dtype": "complex128"
+        },
+        "parity": {
+          "shape": [
+            80
+          ],
+          "dtype": "float64"
+        },
+        "w1": {
+          "shape": [
+            320
+          ],
+          "dtype": "float64"
+        },
+        "S": {
+          "shape": [
+            80,
+            80
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p01.npz": {
+      "sha256": "9bbc8a6270030bc51233280cff9eb84500a26181759e9448ff6177f5f922bb21",
+      "bytes": 190907,
+      "git_blob": "40492816b33d1e89959ff5729c3794cd2cd2d058",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p02.npz": {
+      "sha256": "ae82c2af91ff05a2d3d8d9dfd5312f28d6de324183c0cadc58164c8073ed256f",
+      "bytes": 193005,
+      "git_blob": "ca001898bbdc4798f4dfcef0c6aa948b16025b87",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p03.npz": {
+      "sha256": "c8fcd5d28a119cfe26a0202ab70af67f0b55a100d17cf4d4182e596304b02e69",
+      "bytes": 193883,
+      "git_blob": "1566a203c4e31cb5baea2b6d79cf7e0f65468718",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p04.npz": {
+      "sha256": "cdc4d1779d2b21eebdcb7a2c664e84502230d9ae2c0458bfc2c51354cefe4766",
+      "bytes": 194684,
+      "git_blob": "425ddfda31f0cc466b536f2e9e500664dc140134",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p05.npz": {
+      "sha256": "ce677414ee577011cf58c5dda741282fc902b7620ddfc9cea458cc5da4472cb5",
+      "bytes": 192100,
+      "git_blob": "c8c7c65d147162cff8d009b957d66a8b0c499291",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p06.npz": {
+      "sha256": "cff147e4a5069a77d2739cc08569a9c4f2f8c9a02d16f645929bb73ee1cc531d",
+      "bytes": 190853,
+      "git_blob": "3beaa12885d3e4aa8cfc897db783820a0de29b9c",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p07.npz": {
+      "sha256": "08dceeed9b2ac15794775bc9162fca9893978fc6ed148702c5236478a9756b8c",
+      "bytes": 189488,
+      "git_blob": "ee812fc01584b7ad8a769188f194f943d8ccee13",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p08.npz": {
+      "sha256": "e58acc4be8f313db6e8923fff04476f352ba5166e7be633d3e0a1e6a8c502649",
+      "bytes": 188664,
+      "git_blob": "9a2453795ac40b16dc85e096a7b8d975282208d6",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p09.npz": {
+      "sha256": "f90ab327c8fbd65d8a4e293ea187c420e780ef817a1ebec9498114f8318f2b8c",
+      "bytes": 190352,
+      "git_blob": "6f76ee5503e2c93b99af0aa8eba0bb154bc1968d",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p10.npz": {
+      "sha256": "43300b6b718dcfb085aecc5fe20b201d09d1d31288e2e08dc039fec0df79481c",
+      "bytes": 188898,
+      "git_blob": "f803f51acc6494484b1aa6f69f0fc4c008029d6a",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p11.npz": {
+      "sha256": "55084f4b527e5c23baa9e9578da119f160e86c83dee857b447f577edf666e4e2",
+      "bytes": 188133,
+      "git_blob": "651837b37cfc7e80be7d7aae1ecf8d84a1ed5e70",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p12.npz": {
+      "sha256": "c9833b2e99ba2eb700d087ef070c02e285298e874768afcae5c5380d25a6eeda",
+      "bytes": 188125,
+      "git_blob": "0ae49cd8e929b8a79e848797bdfe8b9de815b9f9",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ],
+      "array_shapes": {
+        "E": {
+          "shape": [
+            80
+          ],
+          "dtype": "float64"
+        },
+        "G": {
+          "shape": [
+            80,
+            80
+          ],
+          "dtype": "complex128"
+        },
+        "parity": {
+          "shape": [
+            80
+          ],
+          "dtype": "float64"
+        },
+        "w1": {
+          "shape": [
+            320
+          ],
+          "dtype": "float64"
+        },
+        "S": {
+          "shape": [
+            80,
+            80
+          ],
+          "dtype": "complex128"
+        }
+      }
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p13.npz": {
+      "sha256": "f7786c9fa2d868ac97158406ecfc043292054ceb7296154804b5f9c09f3c4d85",
+      "bytes": 193532,
+      "git_blob": "0e600438b251ff721cfcd39c2701077dd7ec882d",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/bias_k320_p14.npz": {
+      "sha256": "80e5e31a870ea2b42598096f79cba6f80f3c032092683dd70228c1df6be24212",
+      "bytes": 192754,
+      "git_blob": "1d26526a9a3fc82ae5769e2409f43dcda3e5920e",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p00.npz": {
+      "sha256": "ec5137b6402e944db1e090b1c2716e40d6bc77dbb17fafeefa5091d149de0f72",
+      "bytes": 182796,
+      "git_blob": "47489185c59b56dbb3115ae43f213c0bc43a0d16",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p01.npz": {
+      "sha256": "4f07cc946b29bdbdd4f0a42d4994018e7d480e0682afe05fc21653aaf1f3b6ce",
+      "bytes": 195195,
+      "git_blob": "96678f77309f14b0502e9f9b5d3c47411236942e",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p02.npz": {
+      "sha256": "f9a33ede74821cc5a618d6560ecfd301a5d01e9c516505398dc74c4fb4531334",
+      "bytes": 195222,
+      "git_blob": "22e5d164f8442a1beb4f44dbd5ec7aec779bf136",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p03.npz": {
+      "sha256": "acc7f532867f5389efc0cc573f7319e861352da5762e53fa46ee03effb908ca8",
+      "bytes": 195425,
+      "git_blob": "4181773bcde0709bf6d3ba4fb3a20e9778b967f1",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p04.npz": {
+      "sha256": "32b41b3845eeb2b7a0b56a1dfdf6c4dc877ac1bebbfce0d087fc8a328561e899",
+      "bytes": 195476,
+      "git_blob": "30465e885f8d95c0ca4acdb05869253e14ab8c2a",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p05.npz": {
+      "sha256": "1da5b163c0a0328dcdb1776e803ed9fd23bba6438e40af0c4926f79736a6d607",
+      "bytes": 195992,
+      "git_blob": "e0f46f474a8adec17bd67c0e7f9be55ee370b861",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p06.npz": {
+      "sha256": "81c47b335bdb335a063254c0c0625fe52b0faa25542fab01c9b2dc1d6a8caf32",
+      "bytes": 194908,
+      "git_blob": "3ac3056627aab2bafc606e92fb3c2db23b3d4ab8",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p07.npz": {
+      "sha256": "ca8322dbc816563c8cd7c5005a52f714824ad2126ce34a1712f68eb2a55e5ecc",
+      "bytes": 195622,
+      "git_blob": "0e5f167ce5e8e0e4c021d5881303a4f8e10434be",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p08.npz": {
+      "sha256": "820616967c087e500094f6185636ce9b7d0707a9adaba9abd95a526d6b5ab8fc",
+      "bytes": 195669,
+      "git_blob": "add4174eae8e994c4d2e36b6cdcc5d8cec56bd0a",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p09.npz": {
+      "sha256": "6677acc3ad2b9905bea1ca72ae029691ef5828c7a1b4d2fc319b65d327521dd3",
+      "bytes": 195836,
+      "git_blob": "82b151c7eb0e5e4c5790c76d5ea1a71a66002594",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p10.npz": {
+      "sha256": "64c156d3374f3bf55dfdc5ed98465c2de829106e4bfe2dd962cc60ae5e96b008",
+      "bytes": 195750,
+      "git_blob": "e90545ce0deb6a6f72d848ff479e7d343253a08e",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p11.npz": {
+      "sha256": "363200dd62032a8d341dae3fdd9cc15201ce6c2d9d0bf3aefa6bf850e8646d46",
+      "bytes": 196043,
+      "git_blob": "be1568cf1f7a4bafd9cb61a83ca77dc51c2ef630",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p12.npz": {
+      "sha256": "44a51802a826b4efddc44bb37832537c10114ee720acbda055e2241c7f69a48d",
+      "bytes": 195775,
+      "git_blob": "e35c0f5a7b1d6154a4ac4666524f485cfb3c85c5",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p13.npz": {
+      "sha256": "44774d78e60460b08c5025e14a8b7fdff5d2fe5e8341b7888de1b728b4780ec3",
+      "bytes": 196234,
+      "git_blob": "376f4989cb3fff98fe37a38cc1e00120e5f8901a",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/asym/k320_p14.npz": {
+      "sha256": "04af69d91c5421d6bd6d1886023c8d0295d63e8cfff804cdb433cd46643d1339",
+      "bytes": 196480,
+      "git_blob": "1456e8f2093c0d38cdc4a3fcefd1d07b61cac634",
+      "arrays": [
+        "E",
+        "G",
+        "S",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/N101.npz": {
+      "sha256": "8b8e70b74589aaddba1c55d5d86c3be8bb0b3268309b75a3464beb9f1b2a0fca",
+      "bytes": 97350,
+      "git_blob": "82278abb031ae5a09b0e64debd551e153c700abf",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/N4_12.npz": {
+      "sha256": "11e5bcddd80cff4e53c5703897b5d6fb7e14cc925ab34bda2db15b43d6f56718",
+      "bytes": 97337,
+      "git_blob": "078b86d1d9aaf0aee238522942df263318b2c742",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/N61.npz": {
+      "sha256": "0220df6a12e2e5b4a190020e46ceaabf3f1e24eff9cd436a01628fe6acba2c12",
+      "bytes": 97308,
+      "git_blob": "f12ded68fb60126c2cf1e6800db5c9ef8f380c22",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/base.npz": {
+      "sha256": "2192a5caa13085aa310fa5c168da660df301244c696cb36990199b74b6f81dcb",
+      "bytes": 97366,
+      "git_blob": "042cd885af6700819c096baa0107c8258eb296f7",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/best.npz": {
+      "sha256": "7e8b9d32f3d52eb97c9c453741e3c706d994178e1f8a44e48abd8e438026e7ae",
+      "bytes": 98570,
+      "git_blob": "84354f151e76fd2a5c878f65f06ee8af990f3404",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/fast.npz": {
+      "sha256": "7d5870731547d37ce52ed373b2102b164dd0d8320261edadc5eba6f964acdfb1",
+      "bytes": 96874,
+      "git_blob": "94d129b2b25ae8dd3d77c09e6cda7d32171cddac",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/k120.npz": {
+      "sha256": "1c874112159b9bbbc9b4b39ca9d2395b4a520fe2ea9329091dfe74d292098658",
+      "bytes": 97081,
+      "git_blob": "639176560aae166f31e0efab6bce4dfd75d3adb2",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/k240.npz": {
+      "sha256": "e1294132c2a9a8701eb4c58e308f4ecfce03eda2dcf541a9a2f7aea8087078e1",
+      "bytes": 98004,
+      "git_blob": "a54323d831ae9e381e824e4140f05dfa66fdf233",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/k320.npz": {
+      "sha256": "5553747da63740c1c42676df5503049b045dfe67df377f5105f33874c91595ef",
+      "bytes": 98666,
+      "git_blob": "94ab21a084d8f5813acdeae950dac74a21552d6b",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ],
+      "array_shapes": {
+        "E": {
+          "shape": [
+            80
+          ],
+          "dtype": "float64"
+        },
+        "parity": {
+          "shape": [
+            80
+          ],
+          "dtype": "float64"
+        },
+        "G": {
+          "shape": [
+            80,
+            80
+          ],
+          "dtype": "complex128"
+        },
+        "w1": {
+          "shape": [
+            320
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    "Figures/ThreeToneGate/ladder/n1m4.npz": {
+      "sha256": "2642f25ec1fa66bb2ca64a6b9baaf0c6588d9c87bf696a70c9cd5c13409b3c30",
+      "bytes": 97364,
+      "git_blob": "e8e3ec83405da16d1b1fcd40f8776fb6f23431c3",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    },
+    "Figures/ThreeToneGate/ladder/n1m6.npz": {
+      "sha256": "12e4fff3d68590aa999321e68a7097f127804fe953d611e3847418d67c89ba14",
+      "bytes": 97371,
+      "git_blob": "d069d8eb257e955b50eb37961bff77e790004166",
+      "arrays": [
+        "E",
+        "G",
+        "parity",
+        "w1"
+      ]
+    }
+  },
+  "flux_folder_inventory": {
+    "Figures/ThreeToneGate/flux/dd_scan.json": {
+      "sha256": "0341aaf713c2bde5a41c1b06362aecab85201a9f1093b377fe482d4c18fb2945",
+      "bytes": 188241,
+      "git_blob": "713b794d3f131e0c3a8f8094cf96e3326c37dc8b",
+      "type": "list",
+      "entries": 1098,
+      "fields": [
+        "A",
+        "F",
+        "F_std",
+        "T",
+        "npulses",
+        "scheme",
+        "static"
+      ]
+    },
+    "Figures/ThreeToneGate/flux/dephasing_ideas.json": {
+      "sha256": "a9475c9cb9b0fe3820cb4719d61cde4b22189109e472769a957e393beb255ed2",
+      "bytes": 9692,
+      "git_blob": "4b651c83ee971973783694468562042db4d23535",
+      "type": "list",
+      "entries": 28,
+      "fields": [
+        "A",
+        "case",
+        "res"
+      ]
+    },
+    "Figures/ThreeToneGate/flux/fit_check.json": {
+      "sha256": "79454481388d222841646197b2829df60fc1cce04db20055367c2d8a71775306",
+      "bytes": 1039,
+      "git_blob": "f97c6ed8a396c3933162df1ab590e9fcbe678a8e",
+      "type": "dict",
+      "entries": 4,
+      "fields": [
+        "p13",
+        "p14",
+        "phi",
+        "theta"
+      ]
+    },
+    "Figures/ThreeToneGate/flux/flux_control.png": {
+      "sha256": "833720c433804315fb236159355eccc71068375851d3997e9bb71f8913863e24",
+      "bytes": 201909,
+      "git_blob": "70976e05878ed6fcc3ac1a4ebf50aadd79b624c7"
+    },
+    "Figures/ThreeToneGate/flux/flux_pulse_scan.json": {
+      "sha256": "2b190be1e832eb2463370a266b7c81b09d0bb0d1d6923c9376370a046f95f07f",
+      "bytes": 6278,
+      "git_blob": "bd52e40f6ce48eff7b57df3b34fcc9b45a2230d1",
+      "type": "list",
+      "entries": 20,
+      "fields": [
+        "F",
+        "F_vz",
+        "F_vz_amp1pct",
+        "T",
+        "V_lead_MHz",
+        "amp",
+        "bias",
+        "leak",
+        "rel_phase",
+        "sigma",
+        "width"
+      ]
+    }
+  },
+  "scoped_other_potential_operator_artifacts": [],
+  "historical_public_export_document": {
+    "research/publication/LOW_ENERGY_EXPORTS.md": {
+      "sha256": "443efce911a8370e053cb270f3f01df0d5165438094c031a8f855906f8b1ec53",
+      "bytes": 1679,
+      "git_blob": "e44dcd2ddfad19358e4b4fbd335edbef1ce568ca"
+    }
+  },
+  "reachable_protected_metadata": {
+    "rung": "k320",
+    "cutoffs": {
+      "n1max": 5,
+      "N2": 81,
+      "L2": 22.0,
+      "N3": 81,
+      "L3": 26.0,
+      "N4": 8,
+      "nkeep": 320
+    },
+    "physics": {
+      "EJ": 10.0,
+      "EC": 0.5,
+      "EL": 0.2,
+      "ELK": 0.2,
+      "EJS": 4.0,
+      "ECS": 8.0,
+      "eC": 2.5,
+      "eP": 5.5,
+      "eps_J": 0.0,
+      "eps_LK": 0.0,
+      "ng": 0.0,
+      "phi_ext": 0.0,
+      "theta_ext": 3.141592653589793
+    },
+    "nlev": 80,
+    "solve_seconds": 752.7983560562134,
+    "max_PHP_minus_H": 2.2737367544323206e-13,
+    "n_even": 160,
+    "n_odd": 160,
+    "stage1_span_GHz": 30.928446448148605,
+    "top_level_GHz": 13.890060849395367,
+    "levels_MHz": [
+      0.0,
+      0.1164,
+      2550.3644,
+      2550.4198,
+      3865.6897,
+      3865.69,
+      5001.9874,
+      5003.8918,
+      5062.0355,
+      5062.1667,
+      5496.277,
+      5496.7866,
+      6187.4892,
+      6188.8955,
+      6454.8288,
+      6454.8288,
+      7510.7579,
+      7511.0062,
+      7564.4338,
+      7564.9512,
+      8387.4712,
+      8387.7188,
+      8803.1712,
+      8803.4083,
+      8875.8829,
+      8875.8838,
+      9246.7139,
+      9246.7183,
+      9519.4094,
+      9519.4098,
+      9706.8626,
+      9726.7832,
+      9987.7946,
+      9987.8389,
+      10056.7134,
+      10059.856,
+      10078.4815,
+      10078.4835,
+      10302.0001,
+      10321.4039,
+      10875.8388,
+      10877.0811,
+      10940.0218,
+      10952.2983,
+      11107.7461,
+      11108.0023,
+      11504.0101,
+      11508.5577,
+      11536.4528,
+      11536.4549,
+      11598.6026,
+      11601.5501,
+      11651.6838,
+      11651.6876,
+      12257.3916,
+      12262.1833,
+      12298.938,
+      12307.2469,
+      12441.3809,
+      12441.3936,
+      12503.4163,
+      12504.259,
+      12882.1206,
+      12882.1269,
+      13009.1307,
+      13009.1485,
+      13131.4993,
+      13131.8652,
+      13257.617,
+      13257.902,
+      13411.0803,
+      13411.7338,
+      13660.0796,
+      13661.6435,
+      13698.7996,
+      13699.6026,
+      13730.879,
+      13731.3652,
+      13888.8346,
+      13890.0608
+    ],
+    "parity": [
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0,
+      1.0,
+      -1.0
+    ],
+    "max_parity_defect": 1.5787371410169726e-13,
+    "path": {
+      "L": {
+        "f_MHz": 2550.3644253181806,
+        "absG": 2.9612095675483743
+      },
+      "M": {
+        "f_MHz": 2945.912534358966,
+        "absG": 1.0183877009814257
+      },
+      "H": {
+        "f_MHz": 5496.160512240669,
+        "absG": 1.2252600783472236
+      },
+      "Lm": {
+        "f_MHz": 2550.3033098909473,
+        "absG": 2.9611337213524935
+      },
+      "Mm": {
+        "f_MHz": 2946.366870743984,
+        "absG": 1.0174169435650429
+      },
+      "Hm": {
+        "f_MHz": 5496.786628071409,
+        "absG": 1.2251887390427316
+      },
+      "f01_MHz": 0.11644743647742928,
+      "mismatch_MHz": 0.11644743647775613
+    }
+  },
+  "DEC08I_fitted_archive_members": {
+    "p00_gauge_phases": {
+      "shape": [
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "classified_parity_rows": {
+      "shape": [
+        40
+      ],
+      "dtype": "int64"
+    },
+    "classified_parity_signs": {
+      "shape": [
+        40
+      ],
+      "dtype": "float64"
+    },
+    "absolute_theta_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "absolute_theta_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "absolute_phi_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "absolute_phi_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "absolute_H0": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "ground_restored_theta_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "ground_restored_theta_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "ground_restored_phi_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "ground_restored_phi_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "ground_restored_H0": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "polar80_restored_theta_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "polar80_restored_theta_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "polar80_restored_phi_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "polar80_restored_phi_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "polar80_restored_H0": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "gram_theta_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "gram_theta_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "gram_phi_Bc": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "gram_phi_Bs": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    },
+    "gram_H0": {
+      "shape": [
+        56,
+        56
+      ],
+      "dtype": "complex128"
+    }
+  },
+  "candidate_saved_fields": {
+    "width": 12.557132530082319,
+    "T": 15.557132530082319,
+    "amp": 0.01,
+    "sigma": 0.5,
+    "bias": "theta"
+  },
+  "prior_DEC08I_comparison_only": {
+    "A_minus_B_theta_peak_traceless_spectral_GHz": 0.041969077196979454,
+    "A_minus_B_theta_peak_logical_to_nonlogical_max_GHz": 0.0014779530718957365
+  },
+  "checks_not_admitted_without_direct_operators": [
+    "Direct-operator authentication, numerical parity and origin-invariance checks",
+    "Gauge-bound static comparison at candidate amplitude",
+    "Amended validation preregistration and driven propagation"
+  ]
+}

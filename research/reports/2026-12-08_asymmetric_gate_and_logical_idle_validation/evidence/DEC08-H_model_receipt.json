@@ -1,0 +1,93 @@
+{
+  "pin": "7ef468165417dcb344df60da7fe719d37dc4d124",
+  "DEC08G_manifest_sha256": "faf418d5daa6e4c3a5df34008dba37622461cd9d2aa7cff63ef9a2722f54c246",
+  "DEC08G_verified_files": {
+    "PREREGISTRATION.md": "3931fd5b2217e1110c1252f315774d94617ec5b553e249d34f508a69f335e3d9",
+    "REPORT.md": "bb460e1eb4374fc4743bdadc82e089d80bad795a3335387ce343670da92678e1",
+    "analyze.py": "a76a2055f21963a8bafe526ff9d9ecb6db4c619db78215429e82bc7b3dbc4010",
+    "idle_and_noise.json": "5a46588faa0a456a5e6b65acbf82c85fa8073813f85354d38a85033bcd44e39c",
+    "idle_sensitivity.png": "88d03bfb9197dca18cedccd0d8da5d8470f996495ece69f0db7b3cd3bbd9cbac",
+    "plot.py": "ae37027d4513f38b9b07a25e0cc3e2f641562e93e2f173249673a6ae211f5af0",
+    "preregistration.sha256": "edc8eb27e280c1dcba1a5a1fc18943093a7be8b0f7a92f51e9bc0e7d177da2ba",
+    "preservation.py": "7a5823de66a648b81889a3391c79fbcb3d523503806b7b3570cce92cf32799f0",
+    "preservation_after.json": "6cb25033927a47b2b80e1ad8534afd1ef8ed1c0b699d44366ea20d2406bd7909",
+    "preservation_before.json": "6cb25033927a47b2b80e1ad8534afd1ef8ed1c0b699d44366ea20d2406bd7909",
+    "source_receipt.json": "1d42e99588fdbda035c687fcd191d6a8385e8d95f05ae79ed5cb7c321be8882f",
+    "spectral_audit.json": "722722827dba24269af0084bf8d9ba41d6b0a2d827462fd5d9e81aa58a266fb2"
+  },
+  "F0_GHz": 0.00011644743646144207,
+  "axes": {
+    "dphi": {
+      "alpha_GHz_per_fraction": 0.12508936200551915,
+      "independently_extracted_alpha_GHz_per_fraction": 0.12508936200551915,
+      "anchor_point": 5,
+      "DEC08G_adequacy": {
+        "alpha_GHz_per_fraction": 0.12508936200551915,
+        "F0_GHz": 0.00011644743646144207,
+        "contiguous_passing_points": [
+          0,
+          5,
+          6,
+          7
+        ],
+        "maximum_contiguous_passing_fraction": 0.003,
+        "eligible_for_illustrative_idle_and_noise": true,
+        "held_out_passes": [
+          6,
+          7
+        ]
+      }
+    },
+    "dtheta": {
+      "alpha_GHz_per_fraction": 1.9911866610807825,
+      "independently_extracted_alpha_GHz_per_fraction": 1.9911866610807825,
+      "anchor_point": 9,
+      "DEC08G_adequacy": {
+        "alpha_GHz_per_fraction": 1.9911866610807825,
+        "F0_GHz": 0.00011644743646144207,
+        "contiguous_passing_points": [
+          0,
+          9,
+          10
+        ],
+        "maximum_contiguous_passing_fraction": 0.001,
+        "eligible_for_illustrative_idle_and_noise": true,
+        "held_out_passes": [
+          10
+        ]
+      }
+    }
+  },
+  "leading_model_assumed_signed_bound_fraction": 0.0001,
+  "adequacy_criteria": {
+    "leading_and_projected_spectral_abs_error_max_kHz": 1,
+    "leading_and_projected_spectral_relative_error_max": 0.01,
+    "diagonal_drift_max_kHz": 1,
+    "diagonal_relative_drift_max": 0.01,
+    "logical_pair_retention_min": 0.99
+  },
+  "nominal_period_ns": 8587.56560374018,
+  "working_point_cases": [
+    {
+      "axis": "dphi",
+      "mean_fraction": 0.0,
+      "exact_splitting_kHz": 116.44743646144207,
+      "splitting_derivative_GHz_per_fraction": 0.0,
+      "axis_tilt_deg": 0.0
+    },
+    {
+      "axis": "dtheta",
+      "mean_fraction": 0.0,
+      "exact_splitting_kHz": 116.44743646144207,
+      "splitting_derivative_GHz_per_fraction": 0.0,
+      "axis_tilt_deg": 0.0
+    },
+    {
+      "axis": "dtheta",
+      "mean_fraction": 1e-05,
+      "exact_splitting_kHz": 123.06882296563985,
+      "splitting_derivative_GHz_per_fraction": 1.2886527143833957,
+      "axis_tilt_deg": 18.880119687233144
+    }
+  ]
+}

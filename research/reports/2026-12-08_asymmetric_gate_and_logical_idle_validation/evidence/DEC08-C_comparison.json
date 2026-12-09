@@ -1,0 +1,372 @@
+{
+  "commit": "81dc1b3dd49d6e160dff54be83a239324c45f5d9",
+  "preregistration_sha256": "5feabf3d0765ccdb275d376cb80fd4b503ea30005db48a590dd2e430e1bd5e27",
+  "batch": {
+    "status": "COMPLETED",
+    "validated": [
+      "C"
+    ],
+    "preregistration_sha256": "5feabf3d0765ccdb275d376cb80fd4b503ea30005db48a590dd2e430e1bd5e27"
+  },
+  "propagation_starts": 1,
+  "admission": {
+    "status": "PASS",
+    "samples": 13,
+    "elapsed_s": 60.453587166000034,
+    "min_available_bytes": 6966296576
+  },
+  "scalar_metrics": {
+    "F": {
+      "reference": 0.9998746442970406,
+      "fine": 0.9998746415237346,
+      "delta": -2.7733060292689515e-09
+    },
+    "F_vz": {
+      "reference": 0.9998771095406968,
+      "fine": 0.9998771067667307,
+      "delta": -2.773966056857091e-09
+    },
+    "worst_final_leakage": {
+      "reference": 3.439872093617602e-05,
+      "fine": 3.4398576940339184e-05,
+      "delta": -1.4399583683365105e-10
+    },
+    "mean_final_leakage": {
+      "reference": 2.592868375273666e-05,
+      "fine": 2.5928716273933476e-05,
+      "delta": 3.252119681543134e-11
+    },
+    "relative_logical_phase_rad": {
+      "reference": 0.0038462989278897964,
+      "fine": 0.003846298420974624,
+      "delta": -5.069151725982379e-10
+    },
+    "isometry_max_element": {
+      "reference": 4.410560805467867e-11,
+      "fine": 8.894751601928874e-11,
+      "delta": 4.484190796461007e-11
+    },
+    "transfer_0": {
+      "reference": 0.9998293157899351,
+      "fine": 0.9998293116330245,
+      "delta": -4.1569105935224115e-09
+    },
+    "transfer_1": {
+      "reference": 0.9998279414722611,
+      "fine": 0.9998279372954874,
+      "delta": -4.176773704678283e-09
+    }
+  },
+  "operational_criteria": {
+    "isometry_max_element": {
+      "value": 8.894751601928874e-11,
+      "limit": 1e-09,
+      "passed": true
+    },
+    "strict_abs_change": {
+      "value": 2.7733060292689515e-09,
+      "limit": 1e-06,
+      "passed": true
+    },
+    "virtual_z_abs_change": {
+      "value": 2.773966056857091e-09,
+      "limit": 1e-06,
+      "passed": true
+    },
+    "worst_leakage_abs_change": {
+      "value": 1.4399583683365105e-10,
+      "limit": 1e-06,
+      "passed": true
+    }
+  },
+  "decision": {
+    "operational_numerical_pass": true,
+    "scientific_pass": true,
+    "scientific_threshold": 0.999,
+    "reference_strict_margin": 0.0008746442970406498,
+    "fine_strict_margin": 0.0008746415237346206,
+    "signed_infidelity_change": 2.7733060292689515e-09,
+    "signed_infidelity_change_over_reference_margin": 3.1707815836133666e-06
+  },
+  "infidelity_components": {
+    "mean_final_leakage": {
+      "reference": 2.592868375273666e-05,
+      "fine": 2.5928716273933476e-05,
+      "delta": 3.252119681543134e-11
+    },
+    "incomplete_logical_transfer": {
+      "reference": 9.696181943338926e-05,
+      "fine": 9.696460518549486e-05,
+      "delta": 2.7857521055972513e-09
+    },
+    "relative_phase_error": {
+      "reference": 2.465243656102345e-06,
+      "fine": 2.465242996074757e-06,
+      "delta": -6.600275881396556e-13
+    }
+  },
+  "column_difference_norms": {
+    "raw": {
+      "full": {
+        "max_entry": 1.5502255835690737e-06,
+        "frobenius": 2.211663665419895e-06,
+        "column_l2": [
+          1.5625104928389508e-06,
+          1.5652530558049535e-06
+        ]
+      },
+      "logical": {
+        "max_entry": 1.5502255835690737e-06,
+        "frobenius": 2.209522326771678e-06,
+        "column_l2": [
+          1.5610198432748843e-06,
+          1.5637154349192137e-06
+        ]
+      },
+      "nonlogical": {
+        "max_entry": 3.7818396512265676e-08,
+        "frobenius": 9.729982752316221e-08,
+        "column_l2": [
+          6.823554157385231e-08,
+          6.936257854318991e-08
+        ]
+      }
+    },
+    "global_phase_aligned": {
+      "full": {
+        "max_entry": 1.9561122954218452e-07,
+        "frobenius": 2.933284671791327e-07,
+        "column_l2": [
+          2.0802326952860735e-07,
+          2.0680403524179093e-07
+        ]
+      },
+      "logical": {
+        "max_entry": 1.9561122954218452e-07,
+        "frobenius": 2.765088268173795e-07,
+        "column_l2": [
+          1.9541988533945205e-07,
+          1.9562259512090876e-07
+        ]
+      },
+      "nonlogical": {
+        "max_entry": 3.8605327659206676e-08,
+        "frobenius": 9.790024693398878e-08,
+        "column_l2": [
+          7.130742653670138e-08,
+          6.707987231986145e-08
+        ]
+      }
+    },
+    "fine_global_phase_relative_to_reference_rad": -1.5500668660943689e-06
+  },
+  "logical_matrices_real_imag": {
+    "reference": [
+      [
+        [
+          6.929660419438053e-05,
+          0.012059814698747952
+        ],
+        [
+          -0.9169896414282359,
+          -0.39869529591603714
+        ]
+      ],
+      [
+        [
+          -0.918516987240303,
+          -0.3951656107772189
+        ],
+        [
+          -0.008841067069282593,
+          0.008202259356603559
+        ]
+      ]
+    ],
+    "fine": [
+      [
+        [
+          6.922582567902423e-05,
+          0.0120599883132785
+        ],
+        [
+          -0.9169902576320401,
+          -0.3986938734209645
+        ]
+      ],
+      [
+        [
+          -0.9185175977774527,
+          -0.3951641863911278
+        ],
+        [
+          -0.008841119655105487,
+          0.008202457450855578
+        ]
+      ]
+    ],
+    "delta": [
+      [
+        [
+          -7.077851535629797e-08,
+          1.7361453054712261e-07
+        ],
+        [
+          -6.162038042045737e-07,
+          1.4224950726227092e-06
+        ]
+      ],
+      [
+        [
+          -6.105371497255874e-07,
+          1.4243860910756467e-06
+        ],
+        [
+          -5.2585822894052336e-08,
+          1.9809425201924857e-07
+        ]
+      ]
+    ]
+  },
+  "leakage_destinations": [
+    {
+      "input": 0,
+      "dominant_reference_states": [
+        11,
+        2,
+        3,
+        10,
+        8
+      ],
+      "dominant_fine_states": [
+        {
+          "state": 11,
+          "reference_probability": 1.6314708031778277e-05,
+          "fine_probability": 1.631451672072978e-05,
+          "delta": -1.913110484985073e-10
+        },
+        {
+          "state": 2,
+          "reference_probability": 4.016288681491379e-06,
+          "fine_probability": 4.016414840863334e-06,
+          "delta": 1.2615937195496258e-10
+        },
+        {
+          "state": 3,
+          "reference_probability": 3.5839930449812145e-06,
+          "fine_probability": 3.5840071713910643e-06,
+          "delta": 1.4126409849805264e-11
+        },
+        {
+          "state": 10,
+          "reference_probability": 1.2793655317464253e-06,
+          "fine_probability": 1.2794405851303555e-06,
+          "delta": 7.505338393021615e-11
+        },
+        {
+          "state": 8,
+          "reference_probability": 2.106157116908589e-08,
+          "fine_probability": 2.1061513814757512e-08,
+          "delta": -5.735432837897588e-14
+        }
+      ],
+      "largest_probability_change": {
+        "state": 11,
+        "abs": 1.913110484985073e-10
+      }
+    },
+    {
+      "input": 1,
+      "dominant_reference_states": [
+        3,
+        10,
+        11,
+        2,
+        9
+      ],
+      "dominant_fine_states": [
+        {
+          "state": 3,
+          "reference_probability": 1.756108865557577e-05,
+          "fine_probability": 1.7561213540835364e-05,
+          "delta": 1.2488525959417356e-10
+        },
+        {
+          "state": 10,
+          "reference_probability": 6.712885890959446e-06,
+          "fine_probability": 6.7128363941674965e-06,
+          "delta": -4.9496791949523106e-11
+        },
+        {
+          "state": 11,
+          "reference_probability": 2.0062547946421216e-06,
+          "fine_probability": 2.006217147206784e-06,
+          "delta": -3.7647435337539753e-11
+        },
+        {
+          "state": 2,
+          "reference_probability": 2.780140706465212e-07,
+          "fine_probability": 2.78017383710639e-07,
+          "delta": 3.3130641178006755e-12
+        },
+        {
+          "state": 9,
+          "reference_probability": 3.1428087713766454e-08,
+          "fine_probability": 3.142801725927238e-08,
+          "delta": -7.045449407239156e-14
+        }
+      ],
+      "largest_probability_change": {
+        "state": 3,
+        "abs": 1.2488525959417356e-10
+      }
+    }
+  ],
+  "resource_usage": {
+    "coarse_worker_wall_s": 96.47460808300002,
+    "fine_worker_wall_s": 195.75499812499993,
+    "coarse_supervised_wall_s": 97.11583591600004,
+    "fine_supervised_wall_s": 196.17143995900005,
+    "fine_worker_highwater_rss_bytes": 80543744,
+    "fine_sampled_peak_RSS_bytes": 79052800,
+    "fine_min_live_available_bytes": 6830571520,
+    "fine_peak_swap_bytes": 0,
+    "fine_swap_baseline_bytes": 0,
+    "fine_pressure_levels": [
+      1
+    ],
+    "receipt": {
+      "status": "COMPLETED",
+      "reason": null,
+      "initiating_exception": null,
+      "exit_status": 0,
+      "cleanup": [],
+      "marker_exists": true,
+      "runtime": 196.17143995900005
+    },
+    "samples": 370
+  },
+  "reference_endpoint_sha256": "633c1ba358183cb2b9a289f5270d5af614070b34e2122da11355187570d51c8b",
+  "fine_endpoint_sha256": "b0b791250fdddd7fd297fae908eb3880b11f46277fdf0c1dd4178ff29c1500a4",
+  "column_difference_sha256": "1e23ae454f193acc70ac2391133b91e83d1d7ea96def59016ee199e972838103",
+  "independent_endpoint_verification": {
+    "status": "PASS",
+    "endpoint_sha256": "b0b791250fdddd7fd297fae908eb3880b11f46277fdf0c1dd4178ff29c1500a4",
+    "raw_gauge_recomputed": {
+      "F": 0.9998746415237346,
+      "F_vz": 0.9998771067667306,
+      "worst_final_leakage": 3.43985769403392e-05,
+      "mean_final_leakage": 2.5928716273933482e-05,
+      "relative_logical_phase_rad": 0.0038462984209745913,
+      "isometry_max_element": 8.894729397468382e-11
+    },
+    "absolute_differences": {
+      "F": 0.0,
+      "F_vz": 1.1102230246251565e-16,
+      "worst_final_leakage": 1.3552527156068805e-20,
+      "mean_final_leakage": 6.776263578034403e-21,
+      "relative_logical_phase_rad": 3.252606517456513e-17,
+      "isometry_max_element": 2.220446049250313e-16
+    }
+  }
+}

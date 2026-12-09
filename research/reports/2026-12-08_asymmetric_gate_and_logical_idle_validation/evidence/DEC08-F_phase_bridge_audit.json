@@ -1,0 +1,449 @@
+{
+  "outcome": "B",
+  "status": "HOLD_REFERENCE_PHASE_BRIDGE",
+  "head": "7ef468165417dcb344df60da7fe719d37dc4d124",
+  "upstream_advertised": "7ef468165417dcb344df60da7fe719d37dc4d124",
+  "recovery_scope": {
+    "targeted_inventory": [
+      "Figures/ThreeToneGate/asym/bias_k320_p00.json",
+      "Figures/ThreeToneGate/asym/bias_k320_p00.npz",
+      "Figures/ThreeToneGate/asym/bias_k320_p09.json",
+      "Figures/ThreeToneGate/asym/bias_k320_p09.npz",
+      "Figures/ThreeToneGate/asym/bias_parity_tune_dtheta_0.0001.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p00_grad9.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p00_nm5.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p00_nm9.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p00_spsa9.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p09_grad9.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p09_nm5.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p09_nm9.json",
+      "Figures/ThreeToneGate/calib/bias_k320_p09_spsa9.json",
+      "Figures/ThreeToneGate/ladder/k320.json",
+      "Figures/ThreeToneGate/ladder/k320.npz"
+    ],
+    "original_paths": {
+      "Figures/ThreeToneGate/asym/bias_k320_p00.npz": {
+        "git_blob": "47489185c59b56dbb3115ae43f213c0bc43a0d16",
+        "sha256": "ec5137b6402e944db1e090b1c2716e40d6bc77dbb17fafeefa5091d149de0f72",
+        "bytes": 182796
+      },
+      "Figures/ThreeToneGate/asym/bias_k320_p09.npz": {
+        "git_blob": "6f76ee5503e2c93b99af0aa8eba0bb154bc1968d",
+        "sha256": "f90ab327c8fbd65d8a4e293ea187c420e780ef817a1ebec9498114f8318f2b8c",
+        "bytes": 190352
+      },
+      "Figures/ThreeToneGate/asym/bias_k320_p00.json": {
+        "git_blob": "990b3a75c809fbc5533f971c0bb8ef3474658d8f",
+        "sha256": "c448bb93716e112cdb2a338e57d978b9c2c1857501cb1d48227f207e1e47c7a5",
+        "bytes": 2438
+      },
+      "Figures/ThreeToneGate/asym/bias_k320_p09.json": {
+        "git_blob": "dca4e86bb7a90d6a79986c2acf0988cbbca0ddab",
+        "sha256": "0b0cc473dcb61a4ef378cbac205c53f5d2776f55de70ed12bea234db51f9565c",
+        "bytes": 2551
+      },
+      "Figures/ThreeToneGate/asym/scan_bias_k320.json": {
+        "git_blob": "c889ceefdb431723401e540b02263aefca0f8e9b",
+        "sha256": "83229bffa51eadfe3eacdb57d72475ae3ef8ab0cd8da3cceaedc150c690453f8",
+        "bytes": 41073
+      },
+      "Figures/ThreeToneGate/asym/bias_parity_tune_dtheta_0.0001.json": {
+        "git_blob": "1a7f801d2a1ea3a511d819d3498ecba095e9645e",
+        "sha256": "c85e5848b85a6dcfb5133472bf63c4b0635fd04e1efda7407e47b10e860eebcf",
+        "bytes": 1029
+      },
+      "Figures/ThreeToneGate/asym/bias_parity_tune.json": {
+        "git_blob": "3c9f6f4e0e1297a3b0dfb011be454d7f2d9f5ad3",
+        "sha256": "f0372d28dbea9f898b9e0553371c9032f2fd01ffab76cc4fe340fa4bc52c854b",
+        "bytes": 8624
+      },
+      "Simulations/ThreeToneGate/asym_scan.py": {
+        "git_blob": "63052023599c31fcb096e680cc9f45cf57152964",
+        "sha256": "34705408f50f778261206521aac0e932880cc0498a0f1c8afde63d69c23aea42",
+        "bytes": 8246
+      },
+      "Simulations/ThreeToneGate/bias_fine.py": {
+        "git_blob": "149eb4b3d1c0ea33c3bd8f2f1c088728b5e85fbf",
+        "sha256": "27d354ffa93feded2c3450508c48e758574661429880a5ee2143aca368a8e35b",
+        "bytes": 5716
+      },
+      "Simulations/ThreeToneGate/bias_parity.py": {
+        "git_blob": "1a9d6f93080b44aaf7b076cc98e03f1d064f496c",
+        "sha256": "b0c978df4a6464375d731a16cb60961699f23f8df1d78de95bb9a0480231c15e",
+        "bytes": 10264
+      },
+      "Simulations/ThreeToneGate/ladder.py": {
+        "git_blob": "d7b32c2d9f358a4ce232726df5d25c746c5fb51f",
+        "sha256": "9d7ab4a6c0a67e29d3cd5c5822dc069e3473d35a77c941589a9cd3af667c9734",
+        "bytes": 4907
+      },
+      "Figures/ThreeToneGate/README.md": {
+        "git_blob": "9752a0b317109a4823a5832983900939ae8dea2d",
+        "sha256": "5cce83ca6769e46cf2ea65c9af3e1dfe130d5fd6c6a683d30c2eb9297c96665d",
+        "bytes": 32559
+      },
+      "Figures/ThreeToneGate/ladder/k320.npz": {
+        "git_blob": "94ab21a084d8f5813acdeae950dac74a21552d6b",
+        "sha256": "5553747da63740c1c42676df5503049b045dfe67df377f5105f33874c91595ef",
+        "bytes": 98666
+      },
+      "Figures/ThreeToneGate/ladder/k320.json": {
+        "git_blob": "34e9cc97f6d0bf1d1c731d4e34619becaa725605",
+        "sha256": "9b8a006762d265b61a245ec4051df1d8e61d8c13aacde94387f12701ab25bb20",
+        "bytes": 2847
+      },
+      "Figures/ThreeToneGate/pulses/robust_sin2_T200.json": {
+        "git_blob": "964653104f4cf295b51735bfc6b83611afad0729",
+        "sha256": "322dad516ecc33cc0f08a6a851cd2601c9793821343576d0e4c8b1a38068b323",
+        "bytes": 4460
+      },
+      "Simulations/StateTracking/four_mode_states.py": {
+        "git_blob": "aee9772ffec3aa310985991eed0f787e7cf268c1",
+        "sha256": "446e7b2c26270198b5d198d575b356dd1826ca6374cde49a4c5dac61a6efd06b",
+        "bytes": 7527
+      },
+      "Simulations/Rabi_3Photon/gridium_params.py": {
+        "git_blob": "990b1ae5906ce236301fa6518420877b7f5cc5af",
+        "sha256": "796c6dfcad56154bc25be2dfd1f884fe0077bd84cdbc59dd3371864c385f2c00",
+        "bytes": 6112
+      },
+      "Circuit_Objs/qchard_gridium_netlist.py": {
+        "git_blob": "eac675d6242c4b97d9be8439a5913d5255d0493d",
+        "sha256": "c5cba6064e5f4a8adea8ae5b5070a96a169044f48192c3f27b6d90e180de1f68",
+        "bytes": 27302
+      }
+    },
+    "dec08e_checksums_sha256": "073d04eeb4c85ba37840939338e075dc910fca89891ead6d9af78db976e495b2",
+    "p00_p09_raw_protected_G01_found": false,
+    "cross_reference_overlap_found": false,
+    "inspected_prior_evidence": {
+      "REPORT.md": "cd25f0e2801f8ad2575381f3e6e41f1c57e2078b561e3772b3ca103d743405b4",
+      "gauge_audit.json": "28749893009e515f5ee36254c0986c832e6e5137e2984a18a68fd6a83b5d764c",
+      "overlap_inventory.json": "cd823a170f2e9ac92e343dc440604ac012a48b33db082a65e4806fde7487f9e2",
+      "candidate_inputs.json": "8da1c50634380418d2ff6128d4a7026718ceb8927de993a45217d6367ebdcb82",
+      "VALIDATION_PREREGISTRATION.md": "27a14b74b1be84582e0d39c525de37b71d67b2db9bd5751ff0cc2569a5139c63",
+      "preservation_after.json": "39d82c5bd4f28de7dd36dddde76e5c856f45900a4d6caf299ad0978fa297fa45"
+    }
+  },
+  "projection": {
+    "points": {
+      "0": {
+        "package_keys": [
+          "E",
+          "G",
+          "parity",
+          "w1",
+          "S"
+        ],
+        "json_keys": [
+          "levels_MHz",
+          "f01_MHz",
+          "path",
+          "absG01",
+          "absG_ring",
+          "parity",
+          "rotation",
+          "idx",
+          "scan",
+          "rung",
+          "nlev",
+          "overrides",
+          "seconds_sym",
+          "seconds_pert",
+          "sym_levels_MHz",
+          "dng",
+          "dphi",
+          "dtheta"
+        ],
+        "advertised_bias": {
+          "ng": 0.0,
+          "phi_ext": 0.0,
+          "theta_ext": 3.141592653589793
+        },
+        "biased_parity": [
+          0.9999999999999232,
+          -0.9999999999999273
+        ],
+        "biased_E_GHz": [
+          -9.938760971535029,
+          -9.938644524098567,
+          -7.388396546217019
+        ],
+        "reference_levels_rounded_MHz": [
+          0.0,
+          0.1164,
+          2550.3644,
+          2550.4198,
+          3865.6897,
+          3865.69,
+          5001.9874,
+          5003.8918,
+          5062.0355,
+          5062.1667,
+          5496.277,
+          5496.7866,
+          6187.4892,
+          6188.8955,
+          6454.8288,
+          6454.8288
+        ],
+        "projected_logical_gram": [
+          [
+            [
+              0.9999999999999881,
+              0.0
+            ],
+            [
+              -9.221458404666562e-12,
+              -2.152318622389234e-12
+            ]
+          ],
+          [
+            [
+              -9.221458404666562e-12,
+              2.152318622389234e-12
+            ],
+            [
+              0.9999999999999863,
+              0.0
+            ]
+          ]
+        ],
+        "gram_eigenvalues": [
+          0.9999999999905183,
+          1.0000000000094567
+        ],
+        "gram_defect_spectral": 9.482074368881363e-12,
+        "projected_control_G01": [
+          -0.14978748760077285,
+          0.0003390739222013106
+        ],
+        "stored_biased_control_G01": [
+          -0.13675796827370273,
+          -0.06110371941648344
+        ],
+        "approximate_missing_row_norms": [
+          1.0899259774631108e-07,
+          1.1685779051004442e-07
+        ],
+        "conditional_missing_G01_bound": 8.356464836740616e-06,
+        "conditional_phase_uncertainty_bound_rad": 5.578866141848795e-05,
+        "lowdin_change_spectral_from_gram": 4.7408743597543435e-12
+      },
+      "9": {
+        "package_keys": [
+          "E",
+          "G",
+          "parity",
+          "w1",
+          "S"
+        ],
+        "json_keys": [
+          "levels_MHz",
+          "f01_MHz",
+          "path",
+          "absG01",
+          "absG_ring",
+          "parity",
+          "rotation",
+          "idx",
+          "scan",
+          "rung",
+          "nlev",
+          "overrides",
+          "seconds_sym",
+          "seconds_pert",
+          "sym_levels_MHz",
+          "dng",
+          "dphi",
+          "dtheta"
+        ],
+        "advertised_bias": {
+          "ng": 0.0,
+          "phi_ext": 0.0,
+          "theta_ext": 3.142220972120511
+        },
+        "biased_parity": [
+          0.2806547722171932,
+          -0.28065477204173683
+        ],
+        "biased_E_GHz": [
+          -9.938910185100621,
+          -9.938495271835551,
+          -7.38851477332695
+        ],
+        "reference_levels_rounded_MHz": [
+          0.0,
+          0.1164,
+          2550.3644,
+          2550.4198,
+          3865.6897,
+          3865.69,
+          5001.9874,
+          5003.8918,
+          5062.0355,
+          5062.1667,
+          5496.277,
+          5496.7866,
+          6187.4892,
+          6188.8955,
+          6454.8288,
+          6454.8288
+        ],
+        "projected_logical_gram": [
+          [
+            [
+              0.9999999987646151,
+              0.0
+            ],
+            [
+              5.333504283641967e-13,
+              -4.1069914320985507e-13
+            ]
+          ],
+          [
+            [
+              5.333504283641967e-13,
+              4.1069914320985507e-13
+            ],
+            [
+              0.9999999987477339,
+              0.0
+            ]
+          ]
+        ],
+        "gram_eigenvalues": [
+          0.9999999987477072,
+          0.9999999987646419
+        ],
+        "gram_defect_spectral": 1.252292868799044e-09,
+        "projected_control_G01": [
+          -0.14978748797462016,
+          0.0003390739230423809
+        ],
+        "stored_biased_control_G01": [
+          -0.04203869199185188,
+          1.5474159713974584e-09
+        ],
+        "approximate_missing_row_norms": [
+          3.514804269777612e-05,
+          3.53873715980535e-05
+        ],
+        "conditional_missing_G01_bound": 0.002609856349429068,
+        "conditional_phase_uncertainty_bound_rad": 0.01742456441217661,
+        "lowdin_change_spectral_from_gram": 6.261464680079598e-10
+      }
+    },
+    "protected_level_order_consistency": "rounded energies agree with each other and k320 ladder",
+    "projected_phase_p09_minus_p00_rad": 3.476801850683462e-14,
+    "projected_phase_p09_minus_standalone_ladder_rad": 4.9278038667405355e-14,
+    "conditional_relative_phase_bound_rad": 0.017480353073595096,
+    "threshold_from_DEC08_E_rad": 1e-05,
+    "standalone_ladder_members": [
+      "E",
+      "parity",
+      "G",
+      "w1"
+    ],
+    "standalone_ladder_raw_G01": [
+      -0.1497874876007859,
+      0.00033907392220351354
+    ],
+    "standalone_ladder_has_overlap_row_provenance": false
+  },
+  "synthetic": {
+    "seed": 20261208,
+    "method": "Algebraic QR unitaries and an analytic encoded X. No Hamiltonian evolution.",
+    "test_cases": [
+      {
+        "Worst": 0.47117260754994905,
+        "mean": 0.28930692122619894,
+        "energy_index_worst": 0.9261488148141852,
+        "projection_difference": 1.359859622877395e-16,
+        "complement_gram_difference": 7.936929128845804e-16,
+        "singular_value_worst_error": 5.551115123125783e-16,
+        "worst_input_norm_error": 5.551115123125783e-17,
+        "prep_readout_gram_defect": 6.796030786526289e-16,
+        "unitary_error": 6.433176789255199e-16,
+        "n": 4,
+        "phase_ratio_error": 2.2729511820139823e-16,
+        "inverse_bridge_prep_error": 2.0608969626501113e-16,
+        "wrong_conjugation_prep_error": 1.9991472060830102,
+        "strict_covariance_error": 1.6653345369377348e-16,
+        "worst_leakage_covariance_error": 5.551115123125783e-17,
+        "logical_block_covariance_error": 2.817190463381917e-16,
+        "leaked_column_covariance_error": 2.861207982585531e-16
+      },
+      {
+        "Worst": 0.8545825655479543,
+        "mean": 0.673824703047571,
+        "energy_index_worst": 0.7710152489592543,
+        "projection_difference": 2.083036904606321e-16,
+        "complement_gram_difference": 7.262013284964758e-16,
+        "singular_value_worst_error": 3.3306690738754696e-16,
+        "worst_input_norm_error": 0.0,
+        "prep_readout_gram_defect": 5.360678881671576e-16,
+        "unitary_error": 6.243678455369975e-16,
+        "n": 8,
+        "phase_ratio_error": 3.469446951953614e-18,
+        "inverse_bridge_prep_error": 2.6715199784650054e-16,
+        "wrong_conjugation_prep_error": 1.9991472060830104,
+        "strict_covariance_error": 1.3877787807814457e-17,
+        "worst_leakage_covariance_error": 3.3306690738754696e-16,
+        "logical_block_covariance_error": 1.7896879468849653e-16,
+        "leaked_column_covariance_error": 2.0277223593909844e-16
+      },
+      {
+        "Worst": 0.9985421734345408,
+        "mean": 0.9769680393562038,
+        "energy_index_worst": 0.9955681130195688,
+        "projection_difference": 3.0727658620743046e-16,
+        "complement_gram_difference": 4.598338426236917e-16,
+        "singular_value_worst_error": 2.220446049250313e-16,
+        "worst_input_norm_error": 1.1102230246251565e-16,
+        "prep_readout_gram_defect": 4.68048716035309e-16,
+        "unitary_error": 2.421953089772594e-15,
+        "n": 80,
+        "phase_ratio_error": 2.2301825219878386e-16,
+        "inverse_bridge_prep_error": 5.000637141493791e-16,
+        "wrong_conjugation_prep_error": 1.9991472060830102,
+        "strict_covariance_error": 8.673617379884035e-18,
+        "worst_leakage_covariance_error": 0.0,
+        "logical_block_covariance_error": 9.413378175993297e-17,
+        "leaked_column_covariance_error": 4.448148088357144e-16
+      }
+    ],
+    "max_errors": {
+      "projection_difference": 3.0727658620743046e-16,
+      "complement_gram_difference": 7.936929128845804e-16,
+      "singular_value_worst_error": 5.551115123125783e-16,
+      "worst_input_norm_error": 1.1102230246251565e-16,
+      "phase_ratio_error": 2.2729511820139823e-16,
+      "inverse_bridge_prep_error": 5.000637141493791e-16,
+      "strict_covariance_error": 1.6653345369377348e-16,
+      "worst_leakage_covariance_error": 3.3306690738754696e-16,
+      "logical_block_covariance_error": 2.817190463381917e-16,
+      "leaked_column_covariance_error": 4.448148088357144e-16
+    },
+    "analytic_encoded_X_example": {
+      "Worst": 2.465190328815662e-32,
+      "mean": 2.465190328815662e-32,
+      "energy_index_worst": 0.4999999999999998,
+      "projection_difference": 3.25176795283269e-17,
+      "complement_gram_difference": 6.661338147750939e-16,
+      "singular_value_worst_error": 6.661338147750939e-16,
+      "worst_input_norm_error": 0.0,
+      "prep_readout_gram_defect": 2.220446049250313e-16,
+      "unitary_error": 4.440892098500626e-16,
+      "strict_fidelity": 0.9999999999999994
+    }
+  },
+  "execution_counts": {
+    "gate_propagations": 0,
+    "circuit_eigensolves": 0,
+    "optimizations": 0,
+    "hpc_submissions": 0
+  },
+  "execution_maps_frozen": false,
+  "outreach_sent": false
+}

@@ -843,3 +843,15 @@ The tracking-capable symmetric physical reference remains blocked pending the re
 1. Can we obtain the tracking-capable symmetric eigenvector export, including the physical basis and residual metadata?
 2. Does the observed frequency-closure compensation align with the expected three-tone control mechanism?
 3. Would a closure-based frequency parameterization be useful for the restricted asymmetric pulse optimization?
+
+## December 8–9, 2026 · Asymmetric gate and logical idle research closeout
+
+The December 8 work block checked the fitted asymmetric gate, its numerical sensitivity and the logical idle model. On the saved k320/80 fitted configuration, independent 200 ns lab-frame CFM4 runs gave strict fidelity **0.979300135186** for the spectroscopy-calibrated baseline and **0.999874644297** for the frozen nm5 pulse, removing **99.39%** of baseline infidelity. Halving the timestep changed strict fidelity by **−2.77 × 10⁻⁹**. Including levels 56–79 at matched CFM4 settings changed it by **−6.996 × 10⁻⁵**, predominantly through incomplete logical transfer.
+
+The parity audit distinguishes the internally consistent common-reference transformations from the sensitivity to independently phased interpolation endpoints. The protected p00-to-p09 phase bridge and the separate December 5 best/80 target transport remain unresolved. Point-9 propagation is on hold.
+
+The protected logical split is **116.4474 kHz**, with phi and theta couplings of **0.125089** and **1.991187 kHz per millionth of a period**. For the conditional single-axis quasi-static model at 10 µs and 0.9999 average fidelity, the protected theta RMS crossing is **0.71469 millionths**, falling to **0.27043 millionths** at an illustrative same-mean reference offset of 10 millionths. The **8.587566 µs** revival suppresses the leading transverse error and retains splitting-induced error. Experimental noise calibration and T₂* remain open.
+
+The fast-flux audit verified the fixed-basis sinusoidal identity and found a **41.97 MHz** traceless operator difference between energy-origin conventions at the frozen candidate amplitude. The noise audit identified the quarter-weight Nyquist bin and the identical DC removal for all three tracking cutoffs in the mitigation grid. The **15.557 ns** theta pulse remains frozen and unexecuted pending directly projected common-reference k320/80 theta operators. The proposed 68-level replay remains deferred.
+
+The [consolidated scientific report](research/reports/2026-12-08_asymmetric_gate_and_logical_idle_validation/REPORT.md) contains the full numerical tables, provenance, evidence and reproduction instructions. The research block ran four independent gate propagations. No new simulations were performed for this publication.

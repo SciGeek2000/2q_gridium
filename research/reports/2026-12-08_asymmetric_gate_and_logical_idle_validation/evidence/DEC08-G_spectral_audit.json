@@ -1,0 +1,1141 @@
+{
+  "F0_GHz": 0.00011644743646144207,
+  "coarse": [
+    {
+      "point": 0,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.0,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.0,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.938760971535029,
+      "raw_logical_split_GHz": 0.00011644743646144207,
+      "raw_doublet_23_GHz": 5.533200920915249e-05,
+      "raw_doublet_1011_GHz": 0.000509668394433227,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.550247977881548,
+      "projected_scalar_GHz": 5.8223718230720234e-05,
+      "projected_abs_V_GHz": 9.543328448845494e-12,
+      "projected_diagonal_difference_GHz": 0.0001164474364614389,
+      "projected_hz_GHz": -5.822371823071945e-05,
+      "projected_2_by_2_split_GHz": 0.00011644743646144045,
+      "logical_pair_min_retained_weight": 0.999999999990518,
+      "logical_projected_into_80_min_retained_weight": 0.9999999999905183,
+      "logical_rows_into_80_weight": [
+        0.9999999999999881,
+        0.9999999999999863
+      ],
+      "saved_parity56_split_GHz": 0.00011644743646461332,
+      "absolute_V_difference_from_saved_kHz": 6.462348535570529e-21,
+      "leading_split_GHz": 0.00011644743646144207,
+      "leading_abs_V_GHz": 0.0,
+      "fit_role": "protected",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 0.0,
+          "abs_error_kHz": 0.0,
+          "abs_relative_error": 0.0,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": -1.6127507315721878e-18,
+          "abs_error_kHz": 1.6127507315721878e-12,
+          "abs_relative_error": 1.3849602709856132e-14,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -3.1712913545201005e-18,
+          "abs_error_kHz": 3.1712913545201005e-12,
+          "abs_relative_error": 2.723367255551542e-14,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 9.543328448845494e-12,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": -1.5720931501039814e-18,
+        "constant_instead_of_projected_diagonal": 3.1848438816761693e-18,
+        "projected_block_minus_raw": -1.6127507315721878e-18
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 1,
+      "fractions": {
+        "dng": 0.0001,
+        "dphi": 0.0,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.0001,
+        "phi_ext": 0.0,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.93876097151729,
+      "raw_logical_split_GHz": 0.00011644743114835876,
+      "raw_doublet_23_GHz": 5.5332007507402636e-05,
+      "raw_doublet_1011_GHz": 0.0005096683717962236,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.550247977890802,
+      "projected_scalar_GHz": 5.824081149593113e-05,
+      "projected_abs_V_GHz": 1.1090156118132251e-08,
+      "projected_diagonal_difference_GHz": 0.00011644743567749009,
+      "projected_hz_GHz": -5.8223717838745044e-05,
+      "projected_2_by_2_split_GHz": 0.00011644743778988631,
+      "logical_pair_min_retained_weight": 0.9999999968487234,
+      "logical_projected_into_80_min_retained_weight": 0.9999999999817932,
+      "logical_rows_into_80_weight": [
+        0.9999999999978282,
+        0.9999999999977871
+      ],
+      "saved_parity56_split_GHz": 0.00011644743144216531,
+      "absolute_V_difference_from_saved_kHz": 1.6543612251060553e-18,
+      "leading_split_GHz": 0.00011644743857383828,
+      "leading_abs_V_GHz": 1.1090156118132251e-08,
+      "fit_role": "charge_or_compound_using_measured_V",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 7.42547951566256e-12,
+          "abs_error_kHz": 7.42547951566256e-06,
+          "abs_relative_error": 6.376679538943368e-08,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": 6.6415275514451755e-12,
+          "abs_error_kHz": 6.6415275514451755e-06,
+          "abs_relative_error": 5.703455615936774e-08,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -7.839519777699117e-13,
+          "abs_error_kHz": 7.839519777699117e-07,
+          "abs_relative_error": 6.73223903928098e-09,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 0.0,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 7.839519642173845e-13,
+        "projected_block_minus_raw": 6.6415275514451755e-12
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 2,
+      "fractions": {
+        "dng": 0.001,
+        "dphi": 0.0,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.001,
+        "phi_ext": 0.0,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.938760969768367,
+      "raw_logical_split_GHz": 0.0001164468990495493,
+      "raw_doublet_23_GHz": 5.5331842108152784e-05,
+      "raw_doublet_1011_GHz": 0.0005096661348904519,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.550247978816752,
+      "projected_scalar_GHz": 5.9933041670736716e-05,
+      "projected_abs_V_GHz": 1.1089041396052042e-07,
+      "projected_diagonal_difference_GHz": 0.00011644735188176313,
+      "projected_hz_GHz": -5.822367594088156e-05,
+      "projected_2_by_2_split_GHz": 0.00011644756307888455,
+      "logical_pair_min_retained_weight": 0.9999996863708175,
+      "logical_projected_into_80_min_retained_weight": 0.9999999997706794,
+      "logical_rows_into_80_weight": [
+        0.999999999784209,
+        0.9999999997801439
+      ],
+      "saved_parity56_split_GHz": 0.00011644692778013342,
+      "absolute_V_difference_from_saved_kHz": 1.3234889800848443e-17,
+      "leading_split_GHz": 0.00011644764765841009,
+      "leading_abs_V_GHz": 1.1089041396052042e-07,
+      "fit_role": "charge_or_compound_using_measured_V",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 7.486088607870514e-10,
+          "abs_error_kHz": 0.0007486088607870514,
+          "abs_relative_error": 6.428757372650267e-06,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": 6.640293352477107e-10,
+          "abs_error_kHz": 0.0006640293352477107,
+          "abs_relative_error": 5.702421796265778e-06,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -8.457967894039565e-11,
+          "abs_error_kHz": 8.457967894039565e-05,
+          "abs_relative_error": 7.263335416439293e-07,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 0.0,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 8.457952553934077e-11,
+        "projected_block_minus_raw": 6.640293352477107e-10
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 3,
+      "fractions": {
+        "dng": 0.003,
+        "dphi": 0.0,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.003,
+        "phi_ext": 0.0,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.938760955634987,
+      "raw_logical_split_GHz": 0.00011644259867260587,
+      "raw_doublet_23_GHz": 5.533050265960071e-05,
+      "raw_doublet_1011_GHz": 0.00050964805834397,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.5502479863005636,
+      "projected_scalar_GHz": 7.360762650854365e-05,
+      "projected_abs_V_GHz": 3.327008745598874e-07,
+      "projected_diagonal_difference_GHz": 0.00011644667353594338,
+      "projected_hz_GHz": -5.822333676797169e-05,
+      "projected_2_by_2_split_GHz": 0.00011644857464595394,
+      "logical_pair_min_retained_weight": 0.9999971773463462,
+      "logical_projected_into_80_min_retained_weight": 0.9999999980211622,
+      "logical_rows_into_80_weight": [
+        0.9999999980577681,
+        0.9999999980211999
+      ],
+      "saved_parity56_split_GHz": 0.0001164428574571068,
+      "absolute_V_difference_from_saved_kHz": 1.0587911840678754e-16,
+      "leading_split_GHz": 0.00011644933755899739,
+      "leading_abs_V_GHz": 3.327008745598874e-07,
+      "fit_role": "charge_or_compound_using_measured_V",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 6.738886391524147e-09,
+          "abs_error_kHz": 0.006738886391524147,
+          "abs_relative_error": 5.787303330863852e-05,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": 5.975973348075069e-09,
+          "abs_error_kHz": 0.005975973348075069,
+          "abs_relative_error": 5.132119530308085e-05,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -7.629254986823205e-10,
+          "abs_error_kHz": 0.0007629254986823205,
+          "abs_relative_error": 6.5516727707006195e-06,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 0.0,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 7.629130434490781e-10,
+        "projected_block_minus_raw": 5.975973348075069e-09
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 4,
+      "fractions": {
+        "dng": 0.01,
+        "dphi": 0.0,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.01,
+        "phi_ext": 0.0,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.938760794841357,
+      "raw_logical_split_GHz": 0.0001163936264614307,
+      "raw_doublet_23_GHz": 5.531541092551606e-05,
+      "raw_doublet_1011_GHz": 0.0005094423618228205,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.550248071418311,
+      "projected_scalar_GHz": 0.00022915573372669142,
+      "projected_abs_V_GHz": 1.1097090452443716e-06,
+      "projected_diagonal_difference_GHz": 0.00011643883871652371,
+      "projected_hz_GHz": -5.8219419358261854e-05,
+      "projected_2_by_2_split_GHz": 0.00011645998874425932,
+      "logical_pair_min_retained_weight": 0.9999686376345536,
+      "logical_projected_into_80_min_retained_weight": 0.9999999779817549,
+      "logical_rows_into_80_weight": [
+        0.9999999783970548,
+        0.99999997798827
+      ],
+      "saved_parity56_split_GHz": 0.00011639652550811501,
+      "absolute_V_difference_from_saved_kHz": 4.2351647362715017e-16,
+      "leading_split_GHz": 0.00011646858492787648,
+      "leading_abs_V_GHz": 1.1097090452443716e-06,
+      "fit_role": "charge_or_compound_using_measured_V",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 7.495846644577737e-08,
+          "abs_error_kHz": 0.07495846644577737,
+          "abs_relative_error": 0.0006440083424208482,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": 6.636228282862363e-08,
+          "abs_error_kHz": 0.06636228282862362,
+          "abs_relative_error": 0.0005701539237684467,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -8.597744918358713e-09,
+          "abs_error_kHz": 0.008597744918358713,
+          "abs_relative_error": 7.383369853062921e-05,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 0.0,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 8.596183617153746e-09,
+        "projected_block_minus_raw": 6.636228282862363e-08
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 5,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.0001,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.0006283185307179586,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.938762299953634,
+      "raw_logical_split_GHz": 0.00011910456909447475,
+      "raw_doublet_23_GHz": 0.00020625581294897444,
+      "raw_doublet_1011_GHz": 0.0005144638949214908,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.550171193011706,
+      "projected_scalar_GHz": 5.955931188154437e-05,
+      "projected_abs_V_GHz": 1.2508936200551915e-05,
+      "projected_diagonal_difference_GHz": 0.00011644742736211913,
+      "projected_hz_GHz": -5.8223713681059564e-05,
+      "projected_2_by_2_split_GHz": 0.00011910456447480895,
+      "logical_pair_min_retained_weight": 0.9999999954405983,
+      "logical_projected_into_80_min_retained_weight": 0.9999999962005037,
+      "logical_rows_into_80_weight": [
+        0.9999999962199808,
+        0.9999999962194552
+      ],
+      "saved_parity56_split_GHz": 0.00011910456427713031,
+      "absolute_V_difference_from_saved_kHz": 0.0,
+      "leading_split_GHz": 0.00011910457337113256,
+      "leading_abs_V_GHz": 1.2508936200551916e-05,
+      "fit_role": "amplitude_anchor",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 4.2766578039338254e-12,
+          "abs_error_kHz": 4.2766578039338254e-06,
+          "abs_relative_error": 3.590674846857927e-08,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": -4.6196658016984735e-12,
+          "abs_error_kHz": 4.6196658016984735e-06,
+          "abs_relative_error": 3.878663796713051e-08,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -9.099322939012597e-12,
+          "abs_error_kHz": 9.099322939012597e-06,
+          "abs_relative_error": 7.814103268838858e-08,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": -1.6940658945086007e-21,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 8.896323605632299e-12,
+        "projected_block_minus_raw": -4.6196658016984735e-12
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 6,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.001,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.006283185307179587,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.93884070831225,
+      "raw_logical_split_GHz": 0.00027595050521611597,
+      "raw_doublet_23_GHz": 0.0019877123042633116,
+      "raw_doublet_1011_GHz": 0.0008665373354670436,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.5492025960348155,
+      "projected_scalar_GHz": 0.00013867795897785977,
+      "projected_abs_V_GHz": 0.00012508916851675108,
+      "projected_diagonal_difference_GHz": 0.00011644668932306575,
+      "projected_hz_GHz": -5.8223344661532877e-05,
+      "projected_2_by_2_split_GHz": 0.0002759511401954179,
+      "logical_pair_min_retained_weight": 0.9999995459519184,
+      "logical_projected_into_80_min_retained_weight": 0.9999996219151184,
+      "logical_rows_into_80_weight": [
+        0.9999996219663115,
+        0.9999996219827246
+      ],
+      "saved_parity56_split_GHz": 0.0002759498749300217,
+      "absolute_V_difference_from_saved_kHz": 1.0842021724855044e-13,
+      "leading_split_GHz": 0.0002759518063108717,
+      "leading_abs_V_GHz": 0.00012508936200551914,
+      "fit_role": "held_out",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 1.3010947557518492e-09,
+          "abs_error_kHz": 0.0013010947557518492,
+          "abs_relative_error": 4.714956962056916e-06,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": 6.349793019405463e-10,
+          "abs_error_kHz": 0.0006349793019405463,
+          "abs_relative_error": 2.30106229174413e-06,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -7.471383763133898e-10,
+          "abs_error_kHz": 0.0007471383763133898,
+          "abs_relative_error": 6.4160998216631535e-06,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": -1.9348876805782254e-10,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 3.508349308224863e-10,
+        "constant_instead_of_projected_diagonal": 3.1528052298881656e-10,
+        "projected_block_minus_raw": 6.349793019405463e-10
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 7,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.003,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.01884955592153876,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.93908235124949,
+      "raw_logical_split_GHz": 0.0007594725126551793,
+      "raw_doublet_23_GHz": 0.005960801068907173,
+      "raw_doublet_1011_GHz": 0.0021633362354567254,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.546978768827799,
+      "projected_scalar_GHz": 0.000386059977102041,
+      "projected_abs_V_GHz": 0.0003752587996800482,
+      "projected_diagonal_difference_GHz": 0.0001164407177835032,
+      "projected_hz_GHz": -5.82203588917516e-05,
+      "projected_2_by_2_split_GHz": 0.0007594966146778929,
+      "logical_pair_min_retained_weight": 0.999995913370735,
+      "logical_projected_into_80_min_retained_weight": 0.9999965967282303,
+      "logical_rows_into_80_weight": [
+        0.9999965978048677,
+        0.9999965979743259
+      ],
+      "saved_parity56_split_GHz": 0.0007594592746711759,
+      "absolute_V_difference_from_saved_kHz": 5.421010862427522e-14,
+      "leading_split_GHz": 0.0007595159978490006,
+      "leading_abs_V_GHz": 0.0003752680860165575,
+      "fit_role": "held_out",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 4.3485193821236195e-08,
+          "abs_error_kHz": 0.043485193821236195,
+          "abs_relative_error": 5.725710028557627e-05,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": 2.4102022713572147e-08,
+          "abs_error_kHz": 0.024102022713572147,
+          "abs_relative_error": 3.173521399650063e-05,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -6.71867793886928e-09,
+          "abs_error_kHz": 0.00671867793886928,
+          "abs_relative_error": 5.76970875704418e-05,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": -9.286336509278185e-09,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 1.8353081300374885e-08,
+        "constant_instead_of_projected_diagonal": 1.030089807289164e-09,
+        "projected_block_minus_raw": 2.4102022713572147e-08
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 8,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.01,
+        "dtheta": 0.0
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.06283185307179587,
+        "theta_ext": 3.141592653589793
+      },
+      "biased_E0_GHz": -9.939952693376021,
+      "raw_logical_split_GHz": 0.0025028445878483296,
+      "raw_doublet_23_GHz": 0.019857873452806984,
+      "raw_doublet_1011_GHz": 0.007027877746616618,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.539209423616663,
+      "projected_scalar_GHz": 0.0013216766399598398,
+      "projected_abs_V_GHz": 0.0012505275515538924,
+      "projected_diagonal_difference_GHz": 0.00011637433644297833,
+      "projected_hz_GHz": -5.8187168221489165e-05,
+      "projected_2_by_2_split_GHz": 0.002503761093827451,
+      "logical_pair_min_retained_weight": 0.9999545930553381,
+      "logical_projected_into_80_min_retained_weight": 0.9999621723486785,
+      "logical_rows_into_80_weight": [
+        0.9999622128888179,
+        0.9999622147207605
+      ],
+      "saved_parity56_split_GHz": 0.002502365857430717,
+      "absolute_V_difference_from_saved_kHz": 2.8189256484623115e-12,
+      "leading_split_GHz": 0.002504495837536483,
+      "leading_abs_V_GHz": 0.0012508936200551915,
+      "fit_role": "held_out",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 1.6512496881534826e-06,
+          "abs_error_kHz": 1.6512496881534826,
+          "abs_relative_error": 0.0006597491894504905,
+          "passes": false
+        },
+        "projected": {
+          "signed_error_GHz": 9.165059791215596e-07,
+          "abs_error_kHz": 0.9165059791215596,
+          "abs_relative_error": 0.0003661857326544876,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -7.310001846373704e-08,
+          "abs_error_kHz": 0.07310001846373704,
+          "abs_relative_error": 0.0006277512041919603,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": -3.660685012991591e-07,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 7.313449693542064e-07,
+        "constant_instead_of_projected_diagonal": 3.398739677716589e-09,
+        "projected_block_minus_raw": 9.165059791215596e-07
+      },
+      "all_adequacy_checks_pass": false
+    },
+    {
+      "point": 9,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.0,
+        "dtheta": 0.0001
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.0,
+        "theta_ext": 3.142220972120511
+      },
+      "biased_E0_GHz": -9.938910185100621,
+      "raw_logical_split_GHz": 0.0004149132650699272,
+      "raw_doublet_23_GHz": 0.000291827787789245,
+      "raw_doublet_1011_GHz": 0.0006607064267427631,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.549980498508601,
+      "projected_scalar_GHz": 0.00020909424674122638,
+      "projected_abs_V_GHz": 0.00019911866610807826,
+      "projected_diagonal_difference_GHz": 0.00011644742426464776,
+      "projected_hz_GHz": -5.822371213232388e-05,
+      "projected_2_by_2_split_GHz": 0.0004149132142852434,
+      "logical_pair_min_retained_weight": 0.9999996991131062,
+      "logical_projected_into_80_min_retained_weight": 0.9999999987477072,
+      "logical_rows_into_80_weight": [
+        0.9999999987646151,
+        0.9999999987477339
+      ],
+      "saved_parity56_split_GHz": 0.00041491337302024706,
+      "absolute_V_difference_from_saved_kHz": 1.0842021724855044e-13,
+      "leading_split_GHz": 0.00041491321770833356,
+      "leading_abs_V_GHz": 0.00019911866610807826,
+      "fit_role": "amplitude_anchor",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": -4.736159365083606e-11,
+          "abs_error_kHz": 4.736159365083606e-05,
+          "abs_relative_error": 1.1414817900038456e-07,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": -5.078468380418158e-11,
+          "abs_error_kHz": 5.078468380418158e-05,
+          "abs_relative_error": 1.2239831328512143e-07,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -1.219679430152984e-11,
+          "abs_error_kHz": 1.219679430152984e-05,
+          "abs_relative_error": 1.0474077121971189e-07,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 0.0,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 3.4230901533455205e-12,
+        "projected_block_minus_raw": -5.078468380418158e-11
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 10,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.0,
+        "dtheta": 0.001
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.0,
+        "theta_ext": 3.1478758388969728
+      },
+      "biased_E0_GHz": -9.940692850884151,
+      "raw_logical_split_GHz": 0.003984075866116044,
+      "raw_doublet_23_GHz": 0.0028658774605130333,
+      "raw_doublet_1011_GHz": 0.004235195182817009,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.5469090340101292,
+      "projected_scalar_GHz": 0.002155798988560672,
+      "projected_abs_V_GHz": 0.001991165299014617,
+      "projected_diagonal_difference_GHz": 0.00011644623985173665,
+      "projected_hz_GHz": -5.822311992586832e-05,
+      "projected_2_by_2_split_GHz": 0.003984032720595488,
+      "logical_pair_min_retained_weight": 0.9999699117899536,
+      "logical_projected_into_80_min_retained_weight": 0.9999998746432285,
+      "logical_rows_into_80_weight": [
+        0.9999998764610977,
+        0.999999874833905
+      ],
+      "saved_parity56_split_GHz": 0.00398408270015879,
+      "absolute_V_difference_from_saved_kHz": 4.3368086899420177e-13,
+      "leading_split_GHz": 0.003984075461449316,
+      "leading_abs_V_GHz": 0.0019911866610807824,
+      "fit_role": "held_out",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": -4.04666727210623e-10,
+          "abs_error_kHz": 0.000404666727210623,
+          "abs_relative_error": 1.0157103951063073e-07,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": -4.3145520555593064e-08,
+          "abs_error_kHz": 0.043145520555593064,
+          "abs_relative_error": 1.0829492711858005e-05,
+          "passes": true
+        },
+        "diagonal": {
+          "signed_error_GHz": -1.1966097054200153e-09,
+          "abs_error_kHz": 0.0011966097054200153,
+          "abs_relative_error": 1.0275964347366593e-05,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": -2.136206616546593e-08,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 4.270587886014837e-08,
+        "constant_instead_of_projected_diagonal": 3.4974968234069426e-11,
+        "projected_block_minus_raw": -4.3145520555593064e-08
+      },
+      "all_adequacy_checks_pass": true
+    },
+    {
+      "point": 11,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.0,
+        "dtheta": 0.003
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.0,
+        "theta_ext": 3.160442209511332
+      },
+      "biased_E0_GHz": -9.944659177027823,
+      "raw_logical_split_GHz": 0.011947686559452109,
+      "raw_doublet_23_GHz": 0.008596247371716714,
+      "raw_doublet_1011_GHz": 0.012623556744676634,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.540063188469114,
+      "projected_scalar_GHz": 0.007447677884265602,
+      "projected_abs_V_GHz": 0.005972978325092365,
+      "projected_diagonal_difference_GHz": 0.00011644096191899649,
+      "projected_hz_GHz": -5.822048095949824e-05,
+      "projected_2_by_2_split_GHz": 0.011946524129875827,
+      "logical_pair_min_retained_weight": 0.9997292388243526,
+      "logical_projected_into_80_min_retained_weight": 0.9999988655193501,
+      "logical_rows_into_80_weight": [
+        0.9999988900761531,
+        0.9999988757778192
+      ],
+      "saved_parity56_split_GHz": 0.011947845645380891,
+      "absolute_V_difference_from_saved_kHz": 8.673617379884035e-13,
+      "leading_split_GHz": 0.011947687454023716,
+      "leading_abs_V_GHz": 0.005973559983242348,
+      "fit_role": "held_out",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 8.945716077624066e-10,
+          "abs_error_kHz": 0.0008945716077624066,
+          "abs_relative_error": 7.487404388380853e-08,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": -1.162429576281529e-06,
+          "abs_error_kHz": 1.162429576281529,
+          "abs_relative_error": 9.729327686136044e-05,
+          "passes": false
+        },
+        "diagonal": {
+          "signed_error_GHz": -6.4745424455808775e-09,
+          "abs_error_kHz": 0.0064745424455808775,
+          "abs_relative_error": 5.560055800562617e-05,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": -5.816581499827958e-07,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 1.1632610397507848e-06,
+        "constant_instead_of_projected_diagonal": 6.3108138506629e-11,
+        "projected_block_minus_raw": -1.162429576281529e-06
+      },
+      "all_adequacy_checks_pass": false
+    },
+    {
+      "point": 12,
+      "fractions": {
+        "dng": 0.0,
+        "dphi": 0.0,
+        "dtheta": 0.01
+      },
+      "absolute_bias": {
+        "ng": 0.0,
+        "phi_ext": 0.0,
+        "theta_ext": 3.204424506661589
+      },
+      "biased_E0_GHz": -9.958421133296708,
+      "raw_logical_split_GHz": 0.03982377974471696,
+      "raw_doublet_23_GHz": 0.028655105511411705,
+      "raw_doublet_1011_GHz": 0.04204758066562775,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.5161087634345343,
+      "projected_scalar_GHz": 0.036286296058832435,
+      "projected_abs_V_GHz": 0.01989042236098802,
+      "projected_diagonal_difference_GHz": 0.0001169275792604757,
+      "projected_hz_GHz": -5.846378963023785e-05,
+      "projected_2_by_2_split_GHz": 0.03978101656384311,
+      "logical_pair_min_retained_weight": 0.9969956741204546,
+      "logical_projected_into_80_min_retained_weight": 0.9999872706882356,
+      "logical_rows_into_80_weight": [
+        0.9999879080784746,
+        0.9999877933137531
+      ],
+      "saved_parity56_split_GHz": 0.03982957260207794,
+      "absolute_V_difference_from_saved_kHz": 0.0,
+      "leading_split_GHz": 0.03982390347155678,
+      "leading_abs_V_GHz": 0.019911866610807825,
+      "fit_role": "held_out",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": 1.2372683982214694e-07,
+          "abs_error_kHz": 0.12372683982214694,
+          "abs_relative_error": 3.106858279532359e-06,
+          "passes": true
+        },
+        "projected": {
+          "signed_error_GHz": -4.27631808738449e-05,
+          "abs_error_kHz": 42.763180873844895,
+          "abs_relative_error": 0.0010738101995333047,
+          "passes": false
+        },
+        "diagonal": {
+          "signed_error_GHz": 4.801427990336338e-07,
+          "abs_error_kHz": 0.48014279903363377,
+          "abs_relative_error": 0.004123257785864767,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": -2.1444249819806138e-05,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 4.2888316090637646e-05,
+        "constant_instead_of_projected_diagonal": -1.4083769706019211e-09,
+        "projected_block_minus_raw": -4.27631808738449e-05
+      },
+      "all_adequacy_checks_pass": false
+    },
+    {
+      "point": 13,
+      "fractions": {
+        "dng": 0.003,
+        "dphi": 0.003,
+        "dtheta": 0.003
+      },
+      "absolute_bias": {
+        "ng": 0.003,
+        "phi_ext": 0.01884955592153876,
+        "theta_ext": 3.160442209511332
+      },
+      "biased_E0_GHz": -9.944283934284824,
+      "raw_logical_split_GHz": 0.011197196086030203,
+      "raw_doublet_23_GHz": 0.014556951803392337,
+      "raw_doublet_1011_GHz": 0.010523184162352095,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.537458061677304,
+      "projected_scalar_GHz": 0.0070928151781075735,
+      "projected_abs_V_GHz": 0.005597705578985031,
+      "projected_diagonal_difference_GHz": 0.00011632135448586163,
+      "projected_hz_GHz": -5.8160677242930815e-05,
+      "projected_2_by_2_split_GHz": 0.011196015436462651,
+      "logical_pair_min_retained_weight": 0.9997227546663094,
+      "logical_projected_into_80_min_retained_weight": 0.9999953991910362,
+      "logical_rows_into_80_weight": [
+        0.9999954305548397,
+        0.9999954071337251
+      ],
+      "saved_parity56_split_GHz": 0.011197330768693645,
+      "absolute_V_difference_from_saved_kHz": 8.673617379884035e-13,
+      "leading_split_GHz": 0.01119601674710515,
+      "leading_abs_V_GHz": 0.005597705578985031,
+      "fit_role": "charge_or_compound_using_measured_V",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": -1.1793389250534109e-06,
+          "abs_error_kHz": 1.1793389250534108,
+          "abs_relative_error": 0.00010532448623676176,
+          "passes": false
+        },
+        "projected": {
+          "signed_error_GHz": -1.1806495675524553e-06,
+          "abs_error_kHz": 1.1806495675524553,
+          "abs_relative_error": 0.00010544153719210582,
+          "passes": false
+        },
+        "diagonal": {
+          "signed_error_GHz": -1.26081975580436e-07,
+          "abs_error_kHz": 0.126081975580436,
+          "abs_relative_error": 0.0010827372367461614,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 0.0,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 1.3106424990444454e-09,
+        "projected_block_minus_raw": -1.1806495675524553e-06
+      },
+      "all_adequacy_checks_pass": false
+    },
+    {
+      "point": 14,
+      "fractions": {
+        "dng": 0.01,
+        "dphi": 0.01,
+        "dtheta": 0.01
+      },
+      "absolute_bias": {
+        "ng": 0.01,
+        "phi_ext": 0.06283185307179587,
+        "theta_ext": 3.204424506661589
+      },
+      "biased_E0_GHz": -9.957170461132206,
+      "raw_logical_split_GHz": 0.03732237305906416,
+      "raw_doublet_23_GHz": 0.04852157323052886,
+      "raw_doublet_1011_GHz": 0.03503946900397281,
+      "raw_nearest_nonlogical_gap_E2_minus_E1_GHz": 2.507426001844715,
+      "projected_scalar_GHz": 0.03526080557380699,
+      "projected_abs_V_GHz": 0.018639400484890666,
+      "projected_diagonal_difference_GHz": 0.00011567388940907086,
+      "projected_hz_GHz": -5.783694470453543e-05,
+      "projected_2_by_2_split_GHz": 0.03727898043392899,
+      "logical_pair_min_retained_weight": 0.9969238274330194,
+      "logical_projected_into_80_min_retained_weight": 0.9999487818488877,
+      "logical_rows_into_80_weight": [
+        0.9999494694322812,
+        0.9999492591261959
+      ],
+      "saved_parity56_split_GHz": 0.03732728557475797,
+      "absolute_V_difference_from_saved_kHz": 0.0,
+      "leading_split_GHz": 0.037278982842213225,
+      "leading_abs_V_GHz": 0.018639400484890666,
+      "fit_role": "charge_or_compound_using_measured_V",
+      "tests": {
+        "leading": {
+          "signed_error_GHz": -4.33902168509373e-05,
+          "abs_error_kHz": 43.3902168509373,
+          "abs_relative_error": 0.0011625792599594493,
+          "passes": false
+        },
+        "projected": {
+          "signed_error_GHz": -4.339262513516906e-05,
+          "abs_error_kHz": 43.39262513516906,
+          "abs_relative_error": 0.0011626437865164276,
+          "passes": false
+        },
+        "diagonal": {
+          "signed_error_GHz": -7.73547052371204e-07,
+          "abs_error_kHz": 0.773547052371204,
+          "abs_relative_error": 0.006642886059817555,
+          "passes": true
+        },
+        "logical_pair_pass": true
+      },
+      "measured_minus_leading_abs_V_GHz": 0.0,
+      "error_partition_GHz": {
+        "fitted_V_instead_of_measured_V": 0.0,
+        "constant_instead_of_projected_diagonal": 2.4082842317585396e-09,
+        "projected_block_minus_raw": -4.339262513516906e-05
+      },
+      "all_adequacy_checks_pass": false
+    }
+  ],
+  "flux_fit_and_adequacy": {
+    "dphi": {
+      "alpha_GHz_per_fraction": 0.12508936200551915,
+      "F0_GHz": 0.00011644743646144207,
+      "contiguous_passing_points": [
+        0,
+        5,
+        6,
+        7
+      ],
+      "maximum_contiguous_passing_fraction": 0.003,
+      "eligible_for_illustrative_idle_and_noise": true,
+      "held_out_passes": [
+        6,
+        7
+      ]
+    },
+    "dtheta": {
+      "alpha_GHz_per_fraction": 1.9911866610807825,
+      "F0_GHz": 0.00011644743646144207,
+      "contiguous_passing_points": [
+        0,
+        9,
+        10
+      ],
+      "maximum_contiguous_passing_fraction": 0.001,
+      "eligible_for_illustrative_idle_and_noise": true,
+      "held_out_passes": [
+        10
+      ]
+    }
+  },
+  "fine": {
+    "dphi": [
+      {
+        "fraction": 0,
+        "predicted_split_GHz": 0.00011644743646144207,
+        "saved_eigenframe_interpolated_split_GHz": 0.0001164474364597757,
+        "saved_parity56_interpolated_split_GHz": null,
+        "saved_parity_projected_abs_V_GHz": null,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 1e-06,
+        "predicted_split_GHz": 0.00011644770520639526,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011644770515068579,
+        "saved_parity56_interpolated_split_GHz": 0.00011644770515287113,
+        "saved_parity_projected_abs_V_GHz": 1.2509798260322292e-07,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 2e-06,
+        "predicted_split_GHz": 0.00011644851143753354,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011644851133101661,
+        "saved_parity56_interpolated_split_GHz": 0.00011644851132936164,
+        "saved_parity_projected_abs_V_GHz": 2.501872575021269e-07,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 5e-06,
+        "predicted_split_GHz": 0.00011645415489921466,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011645415462921803,
+        "saved_parity56_interpolated_split_GHz": 0.00011645415462157338,
+        "saved_parity_projected_abs_V_GHz": 6.25455082271991e-07,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 1e-05,
+        "predicted_split_GHz": 0.00011647430788734642,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011647430736290249,
+        "saved_parity56_interpolated_split_GHz": 0.00011647430731206385,
+        "saved_parity_projected_abs_V_GHz": 1.2509014569128158e-06,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 2e-05,
+        "predicted_split_GHz": 0.00011655488499424082,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011655488394935982,
+        "saved_parity56_interpolated_split_GHz": 0.00011655488377863352,
+        "saved_parity_projected_abs_V_GHz": 2.5017942062036105e-06,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 3e-05,
+        "predicted_split_GHz": 0.00011668905652628527,
+        "saved_eigenframe_interpolated_split_GHz": 0.0001166890549784086,
+        "saved_parity56_interpolated_split_GHz": null,
+        "saved_parity_projected_abs_V_GHz": null,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 5e-05,
+        "predicted_split_GHz": 0.00011711737250856966,
+        "saved_eigenframe_interpolated_split_GHz": 0.0001171173699865156,
+        "saved_parity56_interpolated_split_GHz": 0.00011711736889465061,
+        "saved_parity_projected_abs_V_GHz": 6.254472454083309e-06,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 0.0001,
+        "predicted_split_GHz": 0.00011910457337113256,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011910456865129735,
+        "saved_parity56_interpolated_split_GHz": 0.00011910456427838218,
+        "saved_parity_projected_abs_V_GHz": 1.2508936200551915e-05,
+        "evidence": "dependent interpolation diagnostic"
+      }
+    ],
+    "dtheta": [
+      {
+        "fraction": 0,
+        "predicted_split_GHz": 0.00011644743646144207,
+        "saved_eigenframe_interpolated_split_GHz": 0.0001164474364597757,
+        "saved_parity56_interpolated_split_GHz": null,
+        "saved_parity_projected_abs_V_GHz": null,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 1e-06,
+        "predicted_split_GHz": 0.00011651551294020316,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011651551223694931,
+        "saved_parity56_interpolated_split_GHz": 0.00011651551227358949,
+        "saved_parity_projected_abs_V_GHz": 1.9911780405478436e-06,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 2e-06,
+        "predicted_split_GHz": 0.00011671950414369419,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011671950275639853,
+        "saved_parity56_interpolated_split_GHz": 0.00011671950289640661,
+        "saved_parity_projected_abs_V_GHz": 3.98236478870284e-06,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 5e-06,
+        "predicted_split_GHz": 0.00011813758034752612,
+        "saved_eigenframe_interpolated_split_GHz": 0.00011813757708705854,
+        "saved_parity56_interpolated_split_GHz": 0.00011813757798338901,
+        "saved_parity_projected_abs_V_GHz": 9.955925033172427e-06,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 1e-05,
+        "predicted_split_GHz": 0.00012306882296563986,
+        "saved_eigenframe_interpolated_split_GHz": 0.0001230688173951847,
+        "saved_parity56_interpolated_split_GHz": 0.00012306882084626915,
+        "saved_parity_projected_abs_V_GHz": 1.9911858773956606e-05,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 2e-05,
+        "predicted_split_GHz": 0.0001410805598559463,
+        "saved_eigenframe_interpolated_split_GHz": 0.0001410805532552896,
+        "saved_parity56_interpolated_split_GHz": 0.00014108056533371235,
+        "saved_parity_projected_abs_V_GHz": 3.982372625552554e-05,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 3e-05,
+        "predicted_split_GHz": 0.00016683336898773972,
+        "saved_eigenframe_interpolated_split_GHz": 0.00016683336557811207,
+        "saved_parity56_interpolated_split_GHz": null,
+        "saved_parity_projected_abs_V_GHz": null,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 5e-05,
+        "predicted_split_GHz": 0.0002306691324193637,
+        "saved_eigenframe_interpolated_split_GHz": 0.00023066914247355948,
+        "saved_parity56_interpolated_split_GHz": 0.00023066918920601497,
+        "saved_parity_projected_abs_V_GHz": 9.955932870023279e-05,
+        "evidence": "dependent interpolation diagnostic"
+      },
+      {
+        "fraction": 0.0001,
+        "predicted_split_GHz": 0.00041491321770833356,
+        "saved_eigenframe_interpolated_split_GHz": 0.00041491326455409195,
+        "saved_parity56_interpolated_split_GHz": 0.00041491337302024706,
+        "saved_parity_projected_abs_V_GHz": 0.00019911866610807836,
+        "evidence": "dependent interpolation diagnostic"
+      }
+    ]
+  },
+  "derivatives": {
+    "dphi": {
+      "alpha_GHz_per_fraction": 0.12508936200551915,
+      "second_derivative_zero_GHz_per_fraction_squared": 537.490526624996,
+      "quadratic_coefficient_GHz_per_fraction_squared": 268.745263312498,
+      "slope_by_fraction": {
+        "0.0": 0.0,
+        "1e-06": 0.0005374892861723296,
+        "1e-05": 0.005373665238545786,
+        "0.0001": 0.052549950162502405
+      }
+    },
+    "dtheta": {
+      "alpha_GHz_per_fraction": 1.9911866610807825,
+      "second_derivative_zero_GHz_per_fraction_squared": 136192.7557960063,
+      "quadratic_coefficient_GHz_per_fraction_squared": 68096.37789800315,
+      "slope_by_fraction": {
+        "0.0": 0.0,
+        "1e-06": 0.13611318250131446,
+        "1e-05": 1.2886527143833957,
+        "0.0001": 3.8223167159289084
+      }
+    }
+  }
+}

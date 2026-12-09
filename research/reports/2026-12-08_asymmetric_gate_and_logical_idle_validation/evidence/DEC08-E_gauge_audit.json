@@ -1,0 +1,4057 @@
+{
+  "synthetic": {
+    "seed": 20261208,
+    "coarse_covariance": [
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 0,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 1,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 2,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 3,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 4,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 5,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 6,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 7,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 8,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 9,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 10,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 11,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 12,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 13,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_random_signs",
+        "coarse_point": 14,
+        "H_covariance_max": 0.0,
+        "G_covariance_max": 0.0,
+        "H_biased_rephasing_max": 0.0,
+        "G_biased_rephasing_max": 0.0
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 0,
+        "H_covariance_max": 5.3368687752944065e-15,
+        "G_covariance_max": 3.580361673049448e-15,
+        "H_biased_rephasing_max": 3.552713678800501e-15,
+        "G_biased_rephasing_max": 2.3603665272841412e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 1,
+        "H_covariance_max": 8.882150418200312e-15,
+        "G_covariance_max": 2.808666774861361e-15,
+        "H_biased_rephasing_max": 8.881784197001252e-15,
+        "G_biased_rephasing_max": 3.7682219008410606e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 2,
+        "H_covariance_max": 1.0658509957487325e-14,
+        "G_covariance_max": 3.9283700765566935e-15,
+        "H_biased_rephasing_max": 8.881784197001252e-15,
+        "G_biased_rephasing_max": 4.490574227168739e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 3,
+        "H_covariance_max": 1.066150915428379e-14,
+        "G_covariance_max": 6.2803698347351005e-15,
+        "H_biased_rephasing_max": 1.0658141036401503e-14,
+        "G_biased_rephasing_max": 3.4684476073050936e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 4,
+        "H_covariance_max": 1.0663069843750915e-14,
+        "G_covariance_max": 4.440892098500626e-15,
+        "H_biased_rephasing_max": 1.2434497875801753e-14,
+        "G_biased_rephasing_max": 4.453364592678439e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 5,
+        "H_covariance_max": 8.881787709262462e-15,
+        "G_covariance_max": 3.4684476073050936e-15,
+        "H_biased_rephasing_max": 7.105427357601002e-15,
+        "G_biased_rephasing_max": 3.1577990563142797e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 6,
+        "H_covariance_max": 1.0658693856715556e-14,
+        "G_covariance_max": 3.3893637946200148e-15,
+        "H_biased_rephasing_max": 1.0658141036401503e-14,
+        "G_biased_rephasing_max": 3.675911382204534e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 7,
+        "H_covariance_max": 8.884278797805539e-15,
+        "G_covariance_max": 2.9790409838967277e-15,
+        "H_biased_rephasing_max": 8.881784197001252e-15,
+        "G_biased_rephasing_max": 2.7700567400510354e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 8,
+        "H_covariance_max": 8.881793238851898e-15,
+        "G_covariance_max": 2.808666774861361e-15,
+        "H_biased_rephasing_max": 1.0658141036401503e-14,
+        "G_biased_rephasing_max": 2.922230258036413e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 9,
+        "H_covariance_max": 1.0660547724133175e-14,
+        "G_covariance_max": 3.0902038316882622e-15,
+        "H_biased_rephasing_max": 1.4210854715202004e-14,
+        "G_biased_rephasing_max": 3.756755865433588e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 10,
+        "H_covariance_max": 1.0663661947091758e-14,
+        "G_covariance_max": 3.794299872214038e-15,
+        "H_biased_rephasing_max": 1.2434497875801753e-14,
+        "G_biased_rephasing_max": 3.7682219008410606e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 11,
+        "H_covariance_max": 8.88428440323428e-15,
+        "G_covariance_max": 2.886579864025407e-15,
+        "H_biased_rephasing_max": 8.881784197001252e-15,
+        "G_biased_rephasing_max": 2.3603665272841412e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 12,
+        "H_covariance_max": 1.0658145277075538e-14,
+        "G_covariance_max": 5.329070518200751e-15,
+        "H_biased_rephasing_max": 7.105427357601002e-15,
+        "G_biased_rephasing_max": 5.329070518200751e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 13,
+        "H_covariance_max": 8.889821803088133e-15,
+        "G_covariance_max": 3.6048071405790294e-15,
+        "H_biased_rephasing_max": 7.105427357601002e-15,
+        "G_biased_rephasing_max": 2.3914935841127266e-15
+      },
+      {
+        "kind": "seeded_complex_phases",
+        "coarse_point": 14,
+        "H_covariance_max": 8.883616422522815e-15,
+        "G_covariance_max": 3.44458439004445e-15,
+        "H_biased_rephasing_max": 8.881784197001252e-15,
+        "G_biased_rephasing_max": 2.3914935841127266e-15
+      }
+    ],
+    "comparison": [
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dng",
+        "offset": 1e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -4.954287229865259e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.14978787138107175
+          ],
+          "logical_control_axis_change_rad": -1.3357077815626083e-32
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -4.954287229865259e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.14978787138107175
+          ],
+          "logical_control_axis_change_rad": -1.3357077815626083e-32
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 8.381638283505895e-05,
+            "fro": 0.0002454923536570273,
+            "max_entry": 5.798612453192393e-05
+          },
+          "G_difference": {
+            "spectral": 1.4911752168694155,
+            "fro": 4.705091628375419,
+            "max_entry": 1.0638680674910272
+          },
+          "G_eigenspectrum_max_difference": 0.8904587456838238,
+          "static_spectrum_difference_max_MHz": 3.6915711376650506e-05,
+          "f01_difference_kHz": -3.4730112665956603e-09,
+          "V01_difference_kHz": [
+            6.9374430074875205e-06,
+            0.002218020374312726
+          ],
+          "V01_axis_change_rad": -3.1274400057720615,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.11983029710487962
+          ],
+          "logical_control_axis_change_rad": 5.9711249010323e-16
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -4.954287229865259e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.14978787138107175
+          ],
+          "logical_control_axis_change_rad": -1.3357077815626083e-32
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dng",
+        "offset": 2e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -3.750731361849089e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.14978787138105942
+          ],
+          "logical_control_axis_change_rad": 2.3495534182115527e-32
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -3.750731361849089e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.14978787138105942
+          ],
+          "logical_control_axis_change_rad": 2.3495534182115527e-32
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.00016763276567011788,
+            "fro": 0.0004909847073140546,
+            "max_entry": 0.00011597224906384787
+          },
+          "G_difference": {
+            "spectral": 2.982350433738828,
+            "fro": 9.410183256750837,
+            "max_entry": 2.1277361349820536
+          },
+          "G_eigenspectrum_max_difference": 1.3761843608782485,
+          "static_spectrum_difference_max_MHz": 7.355014552956618e-05,
+          "f01_difference_kHz": 4.035359828409579e-09,
+          "V01_difference_kHz": [
+            1.3874886014975043e-05,
+            0.004436040748625452
+          ],
+          "V01_axis_change_rad": -3.1353025536359618,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.08987272282867513
+          ],
+          "logical_control_axis_change_rad": 1.4147822158055081e-15
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -3.750731361849089e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.14978787138105942
+          ],
+          "logical_control_axis_change_rad": 2.3495534182115527e-32
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dng",
+        "offset": 5e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.8563504000262373e-19,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            0.1497878713810224
+          ],
+          "logical_control_axis_change_rad": -2.8638307374743466e-32
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.8563504000262373e-19,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            0.1497878713810224
+          ],
+          "logical_control_axis_change_rad": -2.8638307374743466e-32
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0004190819141752946,
+            "fro": 0.0012274617682851365,
+            "max_entry": 0.00028993062265961965
+          },
+          "G_difference": {
+            "spectral": 7.455876084347072,
+            "fro": 23.52545814187709,
+            "max_entry": 5.319340337455134
+          },
+          "G_eigenspectrum_max_difference": 2.299929379476681,
+          "static_spectrum_difference_max_MHz": 0.00017834723742282677,
+          "f01_difference_kHz": 2.8819584522651875e-09,
+          "V01_difference_kHz": [
+            3.4687215037437606e-05,
+            0.01109010187156363
+          ],
+          "V01_axis_change_rad": -3.140020126625079,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            6.170067278376856e-14
+          ],
+          "logical_control_axis_change_rad": null
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.8563504000262373e-19,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            0.1497878713810224
+          ],
+          "logical_control_axis_change_rad": -2.8638307374743466e-32
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dng",
+        "offset": 0.0001,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.0721704278276073e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.14978787138096072
+          ],
+          "logical_control_axis_change_rad": -1.086724767611929e-31
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.0721704278276073e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.14978787138096072
+          ],
+          "logical_control_axis_change_rad": -1.086724767611929e-31
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.000838163828350589,
+            "fro": 0.002454923536570273,
+            "max_entry": 0.0005798612453192393
+          },
+          "G_difference": {
+            "spectral": 14.911752168694147,
+            "fro": 47.05091628375418,
+            "max_entry": 10.638680674910265
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            6.937443007487521e-05,
+            0.02218020374312726
+          ],
+          "V01_axis_change_rad": -3.141592653589793,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.1497878713809607
+          ],
+          "logical_control_axis_change_rad": 3.141592653589793
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.0721704278276073e-19,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.14978787138096072
+          ],
+          "logical_control_axis_change_rad": -1.086724767611929e-31
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dphi",
+        "offset": 1e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -5.632993781585669e-23,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.14978787127807552
+          ],
+          "logical_control_axis_change_rad": -1.7696292380410878e-31
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -5.632993781585669e-23,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.14978787127807552
+          ],
+          "logical_control_axis_change_rad": -1.7696292380410878e-31
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.00011171769857978885,
+            "fro": 0.0002948911486543705,
+            "max_entry": 5.950596436243574e-05
+          },
+          "G_difference": {
+            "spectral": 1.4911752031243721,
+            "fro": 4.705091594958794,
+            "max_entry": 1.0638680611628697
+          },
+          "G_eigenspectrum_max_difference": 0.8904796273973874,
+          "static_spectrum_difference_max_MHz": 0.001415642747915058,
+          "f01_difference_kHz": -6.752052123795357e-07,
+          "V01_difference_kHz": [
+            2.501787240110246,
+            -8.262615669844045e-07
+          ],
+          "V01_axis_change_rad": -3.1415870337529497,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.11983029720787583
+          ],
+          "logical_control_axis_change_rad": 4.321430204179478e-15
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -5.632993781585669e-23,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.14978787127807552
+          ],
+          "logical_control_axis_change_rad": -1.7696292380410878e-31
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dphi",
+        "offset": 2e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -1.0509066933556719e-22,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.14978787117506698
+          ],
+          "logical_control_axis_change_rad": 3.837272898081994e-31
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -1.0509066933556719e-22,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.14978787117506698
+          ],
+          "logical_control_axis_change_rad": 3.837272898081994e-31
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0002234353971595779,
+            "fro": 0.000589782297308741,
+            "max_entry": 0.00011901192872487145
+          },
+          "G_difference": {
+            "spectral": 2.9823504062487416,
+            "fro": 9.410183189917587,
+            "max_entry": 2.127736122325737
+          },
+          "G_eigenspectrum_max_difference": 1.3761918456107765,
+          "static_spectrum_difference_max_MHz": 0.0012595397684833642,
+          "f01_difference_kHz": -1.2029218224816896e-06,
+          "V01_difference_kHz": [
+            5.003574480220492,
+            -1.6525231339679816e-06
+          ],
+          "V01_axis_change_rad": -3.1415901558845296,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.08987272303466755
+          ],
+          "logical_control_axis_change_rad": 1.0243214028216972e-14
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -1.0509066933556719e-22,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.14978787117506698
+          ],
+          "logical_control_axis_change_rad": 3.837272898081994e-31
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dphi",
+        "offset": 5e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 6.355949691996765e-24,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            0.1497878708660413
+          ],
+          "logical_control_axis_change_rad": 8.096231528714035e-32
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 6.355949691996765e-24,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            0.1497878708660413
+          ],
+          "logical_control_axis_change_rad": 8.096231528714035e-32
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0005585884928989442,
+            "fro": 0.0014744557432718522,
+            "max_entry": 0.00029752982181217863
+          },
+          "G_difference": {
+            "spectral": 7.455876015621856,
+            "fro": 23.52545797479397,
+            "max_entry": 5.319340305814341
+          },
+          "G_eigenspectrum_max_difference": 2.2999797862899416,
+          "static_spectrum_difference_max_MHz": 0.000787620219711016,
+          "f01_difference_kHz": -1.8616564995306562e-06,
+          "V01_difference_kHz": [
+            12.508936200551233,
+            -4.131307834922002e-06
+          ],
+          "V01_axis_change_rad": -3.141592029163477,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            5.15042770297383e-10
+          ],
+          "logical_control_axis_change_rad": 2.792778553615806e-06
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 6.355949691996765e-24,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            0.1497878708660413
+          ],
+          "logical_control_axis_change_rad": 8.096231528714035e-32
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dphi",
+        "offset": 0.0001,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -1.6606967596190696e-23,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099855
+          ],
+          "logical_control_axis_change_rad": -1.416172888450306e-31
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -1.6606967596190696e-23,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099855
+          ],
+          "logical_control_axis_change_rad": -1.416172888450306e-31
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0011171769857978885,
+            "fro": 0.0029489114865437044,
+            "max_entry": 0.0005950596436243574
+          },
+          "G_difference": {
+            "spectral": 14.911752031243703,
+            "fro": 47.05091594958794,
+            "max_entry": 10.638680611628683
+          },
+          "G_eigenspectrum_max_difference": 1.7763568394002505e-14,
+          "static_spectrum_difference_max_MHz": 1.2434497875801753e-11,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            25.017872401102462,
+            -8.262615669847313e-06
+          ],
+          "V01_axis_change_rad": 3.141592653589793,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099855
+          ],
+          "logical_control_axis_change_rad": 3.141592653589793
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -1.6606967596190696e-23,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099855
+          ],
+          "logical_control_axis_change_rad": -1.416172888450306e-31
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dtheta",
+        "offset": 1e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 3.848771566722913e-24,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.14978787141846897
+          ],
+          "logical_control_axis_change_rad": -1.0639363936687153e-31
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 3.848771566722913e-24,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.14978787141846897
+          ],
+          "logical_control_axis_change_rad": -1.0639363936687153e-31
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.000739408759042473,
+            "fro": 0.0023439121462895374,
+            "max_entry": 0.0004426855972917518
+          },
+          "G_difference": {
+            "spectral": 1.4911748590739642,
+            "fro": 4.70509057597599,
+            "max_entry": 1.0638677806255261
+          },
+          "G_eigenspectrum_max_difference": 0.8904877911174349,
+          "static_spectrum_difference_max_MHz": 0.0014168231032840595,
+          "f01_difference_kHz": 1.0145941514239434e-05,
+          "V01_difference_kHz": [
+            -39.823733221615655,
+            1.638524682137244e-07
+          ],
+          "V01_axis_change_rad": 3.141592300542874,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.11983029706748238
+          ],
+          "logical_control_axis_change_rad": -7.446777709437522e-15
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 3.848771566722913e-24,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.14978787141846897
+          ],
+          "logical_control_axis_change_rad": -1.0639363936687153e-31
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dtheta",
+        "offset": 2e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 3.057556332177058e-24,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.1497878714558539
+          ],
+          "logical_control_axis_change_rad": 3.8948231675127915e-31
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 3.057556332177058e-24,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.1497878714558539
+          ],
+          "logical_control_axis_change_rad": 3.8948231675127915e-31
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0014788175180849468,
+            "fro": 0.004687824292579075,
+            "max_entry": 0.0008853711945835036
+          },
+          "G_difference": {
+            "spectral": 2.982349718147931,
+            "fro": 9.41018115195198,
+            "max_entry": 2.1277355612510545
+          },
+          "G_eigenspectrum_max_difference": 1.376264360320958,
+          "static_spectrum_difference_max_MHz": 0.0012595109097901513,
+          "f01_difference_kHz": 1.5728885940013634e-05,
+          "V01_difference_kHz": [
+            -79.64746644323131,
+            3.277049364406841e-07
+          ],
+          "V01_axis_change_rad": 3.1415924966800515,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.08987272275388067
+          ],
+          "logical_control_axis_change_rad": -1.765262560759707e-14
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 3.057556332177058e-24,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.1497878714558539
+          ],
+          "logical_control_axis_change_rad": 3.8948231675127915e-31
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dtheta",
+        "offset": 5e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 9.719763355286709e-25,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            0.14978787156800857
+          ],
+          "logical_control_axis_change_rad": -2.476285760146525e-31
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 9.719763355286709e-25,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            0.14978787156800857
+          ],
+          "logical_control_axis_change_rad": -2.476285760146525e-31
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0036970437952123657,
+            "fro": 0.01171956073144769,
+            "max_entry": 0.002213427986458759
+          },
+          "G_difference": {
+            "spectral": 7.455874295369819,
+            "fro": 23.52545287987995,
+            "max_entry": 5.319338903127633
+          },
+          "G_eigenspectrum_max_difference": 2.300042338995378,
+          "static_spectrum_difference_max_MHz": 0.0007872205713965741,
+          "f01_difference_kHz": 1.503365685520848e-05,
+          "V01_difference_kHz": [
+            -199.11866610807826,
+            8.192623410993014e-07
+          ],
+          "V01_axis_change_rad": 3.1415926143623576,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            1.8692447738813114e-10
+          ],
+          "logical_control_axis_change_rad": -3.1415793918549637
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": 9.719763355286709e-25,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            0.14978787156800857
+          ],
+          "logical_control_axis_change_rad": -2.476285760146525e-31
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_random_signs",
+        "bias": "dtheta",
+        "offset": 0.0001,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -3.840212359575276e-25,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.14978787175493302
+          ],
+          "logical_control_axis_change_rad": -1.8557446722078123e-30
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -3.840212359575276e-25,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.14978787175493302
+          ],
+          "logical_control_axis_change_rad": -1.8557446722078123e-30
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.007394087590424737,
+            "fro": 0.02343912146289538,
+            "max_entry": 0.004426855972917518
+          },
+          "G_difference": {
+            "spectral": 14.911748590739645,
+            "fro": 47.0509057597599,
+            "max_entry": 10.638677806255266
+          },
+          "G_eigenspectrum_max_difference": 1.4210854715202004e-14,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            -398.2373322161565,
+            1.638524682198603e-06
+          ],
+          "V01_axis_change_rad": 3.141592653589793,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.14978787175493305
+          ],
+          "logical_control_axis_change_rad": -3.141592653589793
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_difference": {
+            "spectral": 0.0,
+            "fro": 0.0,
+            "max_entry": 0.0
+          },
+          "G_eigenspectrum_max_difference": 0.0,
+          "static_spectrum_difference_max_MHz": 0.0,
+          "f01_difference_kHz": 0.0,
+          "V01_difference_kHz": [
+            0.0,
+            0.0
+          ],
+          "V01_axis_change_rad": -3.840212359575276e-25,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.14978787175493302
+          ],
+          "logical_control_axis_change_rad": -1.8557446722078123e-30
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 1.0,
+        "synthetic_perfect_gate_F_with_untransported_target": 1.0
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dng",
+        "offset": 1e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 7.115898143597353e-15,
+            "fro": 1.944420894325252e-14,
+            "max_entry": 7.111124113977361e-15
+          },
+          "G_difference": {
+            "spectral": 5.151493130516594e-15,
+            "fro": 1.9069947528763567e-14,
+            "max_entry": 3.2133440547377072e-15
+          },
+          "G_eigenspectrum_max_difference": 1.3322676295501878e-14,
+          "static_spectrum_difference_max_MHz": 3.552713678800501e-11,
+          "f01_difference_kHz": -1.9260445018390304e-09,
+          "V01_difference_kHz": [
+            3.2473301391241907e-19,
+            2.0679515313825692e-19
+          ],
+          "V01_axis_change_rad": 2.9130540531813383e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.14978787138107183
+          ],
+          "logical_control_axis_change_rad": -3.363036693702232e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 3.924858705267429e-15,
+            "fro": 1.0875478368063878e-14,
+            "max_entry": 3.552713679805532e-15
+          },
+          "G_difference": {
+            "spectral": 3.986359364560752e-15,
+            "fro": 1.1976348944355296e-14,
+            "max_entry": 2.7910982506258466e-15
+          },
+          "G_eigenspectrum_max_difference": 1.3322676295501878e-14,
+          "static_spectrum_difference_max_MHz": 2.3092638912203256e-11,
+          "f01_difference_kHz": 1.4452821535046456e-09,
+          "V01_difference_kHz": [
+            1.809457589959748e-19,
+            -2.0679515313825692e-19
+          ],
+          "V01_axis_change_rad": 1.6507872831049474e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.14978787138107177
+          ],
+          "logical_control_axis_change_rad": -4.3025645892174386e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 7.400714801576425e-05,
+            "fro": 0.000253975383353269,
+            "max_entry": 4.89820130158802e-05
+          },
+          "G_difference": {
+            "spectral": 1.4322966326582516,
+            "fro": 4.56932306485927,
+            "max_entry": 1.0219869916457436
+          },
+          "G_eigenspectrum_max_difference": 0.9672618980008263,
+          "static_spectrum_difference_max_MHz": 2.2190918436137963e-05,
+          "f01_difference_kHz": -4.297262415700609e-09,
+          "V01_difference_kHz": [
+            0.0009199526440394716,
+            0.00048453212751055905
+          ],
+          "V01_axis_change_rad": 0.981529441343094,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.14374102171701206
+          ],
+          "logical_control_axis_change_rad": 0.08640644211861413
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 1.7846175789053516e-15,
+            "fro": 3.214171972656271e-15,
+            "max_entry": 1.7846175789039336e-15
+          },
+          "G_difference": {
+            "spectral": 5.724991791516365e-16,
+            "fro": 1.4845445558787552e-15,
+            "max_entry": 4.963115832396093e-16
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 2.3092638912203256e-11,
+          "f01_difference_kHz": 1.121146361512948e-09,
+          "V01_difference_kHz": [
+            -6.785465962349055e-20,
+            -2.0679515313825692e-19
+          ],
+          "V01_axis_change_rad": -5.995561234601847e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787138107175,
+            0.14978787138107177
+          ],
+          "logical_control_axis_change_rad": -1.752014474096191e-18
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dng",
+        "offset": 2e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 5.443024729022655e-15,
+            "fro": 1.8473110344125655e-14,
+            "max_entry": 5.434398634374513e-15
+          },
+          "G_difference": {
+            "spectral": 5.066509007327249e-15,
+            "fro": 1.8557131320634037e-14,
+            "max_entry": 3.0303938694526015e-15
+          },
+          "G_eigenspectrum_max_difference": 2.3092638912203256e-14,
+          "static_spectrum_difference_max_MHz": 2.1316282072803006e-11,
+          "f01_difference_kHz": -3.216150219406688e-10,
+          "V01_difference_kHz": [
+            6.3007898221812655e-19,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.8408711062901577e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.14978787138105948
+          ],
+          "logical_control_axis_change_rad": 2.6055206617723485e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 3.64029355966822e-15,
+            "fro": 1.0833406586761947e-14,
+            "max_entry": 3.585017002582639e-15
+          },
+          "G_difference": {
+            "spectral": 3.407742356487845e-15,
+            "fro": 1.1315987182560858e-14,
+            "max_entry": 2.051854850781564e-15
+          },
+          "G_eigenspectrum_max_difference": 1.7763568394002505e-14,
+          "static_spectrum_difference_max_MHz": 2.3092638912203256e-11,
+          "f01_difference_kHz": 9.03099752098957e-10,
+          "V01_difference_kHz": [
+            3.6996945366141277e-19,
+            -4.1359030627651384e-19
+          ],
+          "V01_axis_change_rad": 1.6782740513405247e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.14978787138105945
+          ],
+          "logical_control_axis_change_rad": -3.9804624308069497e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0001480142960315152,
+            "fro": 0.000507950766706538,
+            "max_entry": 9.796402603176042e-05
+          },
+          "G_difference": {
+            "spectral": 2.8645932653165036,
+            "fro": 9.138646129718541,
+            "max_entry": 2.043973983291488
+          },
+          "G_eigenspectrum_max_difference": 1.7947836320536341,
+          "static_spectrum_difference_max_MHz": 4.3948935157800406e-05,
+          "f01_difference_kHz": 1.8519528358768023e-09,
+          "V01_difference_kHz": [
+            0.0018399052880789433,
+            0.0009690642550211183
+          ],
+          "V01_axis_change_rad": 0.9783441973866236,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.138855983065536
+          ],
+          "logical_control_axis_change_rad": 0.179634560812651
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 2.1043841782310095e-15,
+            "fro": 3.860574950864859e-15,
+            "max_entry": 2.1043841782014935e-15
+          },
+          "G_difference": {
+            "spectral": 9.575685350966392e-16,
+            "fro": 2.1660516845132368e-15,
+            "max_entry": 9.155424850669065e-16
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 2.3092638912203256e-11,
+          "f01_difference_kHz": -3.095397202446115e-10,
+          "V01_difference_kHz": [
+            -1.308625578453032e-19,
+            -4.1359030627651384e-19
+          ],
+          "V01_axis_change_rad": -5.828356144854289e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787138105942,
+            0.14978787138105942
+          ],
+          "logical_control_axis_change_rad": -4.34295045048325e-18
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dng",
+        "offset": 5e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 7.10592431047235e-15,
+            "fro": 2.0308106950599783e-14,
+            "max_entry": 7.10549592623602e-15
+          },
+          "G_difference": {
+            "spectral": 5.159057392545999e-15,
+            "fro": 1.777342303340129e-14,
+            "max_entry": 3.592292403541081e-15
+          },
+          "G_eigenspectrum_max_difference": 1.7763568394002505e-14,
+          "static_spectrum_difference_max_MHz": 2.8421709430404007e-11,
+          "f01_difference_kHz": 7.408488969865012e-10,
+          "V01_difference_kHz": [
+            1.4831089889134363e-18,
+            0.0
+          ],
+          "V01_axis_change_rad": 2.6784110851290754e-16,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            0.14978787138102242
+          ],
+          "logical_control_axis_change_rad": -7.127415497160707e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 4.4408936693148676e-15,
+            "fro": 1.4194675184624713e-14,
+            "max_entry": 4.4408936428192875e-15
+          },
+          "G_difference": {
+            "spectral": 4.441721707723548e-15,
+            "fro": 1.1689534326216624e-14,
+            "max_entry": 3.5937067998881825e-15
+          },
+          "G_eigenspectrum_max_difference": 1.4210854715202004e-14,
+          "static_spectrum_difference_max_MHz": 2.3092638912203256e-11,
+          "f01_difference_kHz": -1.4169302666941497e-09,
+          "V01_difference_kHz": [
+            9.305781891221561e-19,
+            -8.271806125530277e-19
+          ],
+          "V01_axis_change_rad": 1.687476917074229e-16,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            0.14978787138102242
+          ],
+          "logical_control_axis_change_rad": -3.0069177048243566e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.00037003574007850006,
+            "fro": 0.0012698769167663448,
+            "max_entry": 0.000244910065079401
+          },
+          "G_difference": {
+            "spectral": 7.161483163291257,
+            "fro": 22.846615324296348,
+            "max_entry": 5.109934958228718
+          },
+          "G_eigenspectrum_max_difference": 3.1019067953070136,
+          "static_spectrum_difference_max_MHz": 0.00010392055571628589,
+          "f01_difference_kHz": 2.7615578010106723e-09,
+          "V01_difference_kHz": [
+            0.004599763220197358,
+            0.002422660637552796
+          ],
+          "V01_axis_change_rad": 0.9764365187918342,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            0.13231046422888618
+          ],
+          "logical_control_axis_change_rad": 0.4879006051188917
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 3.6242772510028555e-15,
+            "fro": 9.124322912663082e-15,
+            "max_entry": 3.624277250991629e-15
+          },
+          "G_difference": {
+            "spectral": 1.0665499402505357e-15,
+            "fro": 3.3319485113853962e-15,
+            "max_entry": 8.938168792057815e-16
+          },
+          "G_eigenspectrum_max_difference": 1.5987211554602254e-14,
+          "static_spectrum_difference_max_MHz": 2.042810365310288e-11,
+          "f01_difference_kHz": 1.0152469143154264e-09,
+          "V01_difference_kHz": [
+            -3.360421238496675e-19,
+            -8.271806125530277e-19
+          ],
+          "V01_axis_change_rad": -5.975284337183352e-17,
+          "logical_absG01_before_and_after": [
+            0.1497878713810224,
+            0.14978787138102242
+          ],
+          "logical_control_axis_change_rad": -1.0437915375065196e-17
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dng",
+        "offset": 0.0001,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 7.115205627204267e-15,
+            "fro": 2.4669591293149934e-14,
+            "max_entry": 7.11520562245581e-15
+          },
+          "G_difference": {
+            "spectral": 6.6269656103118e-15,
+            "fro": 2.1135959959222663e-14,
+            "max_entry": 4.788138189812836e-15
+          },
+          "G_eigenspectrum_max_difference": 2.220446049250313e-14,
+          "static_spectrum_difference_max_MHz": 2.4868995751603507e-11,
+          "f01_difference_kHz": -4.690800699258535e-10,
+          "V01_difference_kHz": [
+            3.528442300421509e-18,
+            1.6543612251060553e-18
+          ],
+          "V01_axis_change_rad": 3.178989229653541e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.14978787138096067
+          ],
+          "logical_control_axis_change_rad": -6.490992925902206e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 8.891533765609122e-15,
+            "fro": 2.3781750300113133e-14,
+            "max_entry": 8.89153375927784e-15
+          },
+          "G_difference": {
+            "spectral": 4.8757506185888464e-15,
+            "fro": 1.680357972075031e-14,
+            "max_entry": 3.684039770822817e-15
+          },
+          "G_eigenspectrum_max_difference": 2.220446049250313e-14,
+          "static_spectrum_difference_max_MHz": 2.1316282072803006e-11,
+          "f01_difference_kHz": 2.5896982041445638e-09,
+          "V01_difference_kHz": [
+            1.8676187267798828e-18,
+            -1.6543612251060553e-18
+          ],
+          "V01_axis_change_rad": 1.6907625700538028e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.14978787138096072
+          ],
+          "logical_control_axis_change_rad": -1.3897441441555644e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0007400714801574573,
+            "fro": 0.0025397538335326895,
+            "max_entry": 0.000489820130158802
+          },
+          "G_difference": {
+            "spectral": 14.32296632658251,
+            "fro": 45.6932306485927,
+            "max_entry": 10.219869916457437
+          },
+          "G_eigenspectrum_max_difference": 1.4210854715202004e-14,
+          "static_spectrum_difference_max_MHz": 1.5987211554602254e-11,
+          "f01_difference_kHz": -8.28845455810856e-10,
+          "V01_difference_kHz": [
+            0.009199526440394717,
+            0.004845321275105593
+          ],
+          "V01_axis_change_rad": 0.9758012102382205,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.14978787138096072
+          ],
+          "logical_control_axis_change_rad": 0.9758012102382205
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 3.870644770727827e-15,
+            "fro": 1.2031015517828022e-14,
+            "max_entry": 3.8706447701453595e-15
+          },
+          "G_difference": {
+            "spectral": 2.0954609622552087e-15,
+            "fro": 5.113649831972957e-15,
+            "max_entry": 1.7777894020538607e-15
+          },
+          "G_eigenspectrum_max_difference": 2.3092638912203256e-14,
+          "static_spectrum_difference_max_MHz": 1.7763568394002505e-11,
+          "f01_difference_kHz": 2.4131765379367676e-09,
+          "V01_difference_kHz": [
+            -6.656218991637645e-19,
+            -1.6543612251060553e-18
+          ],
+          "V01_axis_change_rad": -5.93450751946031e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787138096072,
+            0.14978787138096075
+          ],
+          "logical_control_axis_change_rad": -2.129529150128499e-17
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dphi",
+        "offset": 1e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 8.882795558408584e-15,
+            "fro": 2.1129668897261378e-14,
+            "max_entry": 8.88261491186347e-15
+          },
+          "G_difference": {
+            "spectral": 5.245449656103099e-15,
+            "fro": 1.9240015315627725e-14,
+            "max_entry": 3.740971055435386e-15
+          },
+          "G_eigenspectrum_max_difference": 3.197442310920451e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": -1.628336137801667e-09,
+          "V01_difference_kHz": [
+            2.1175823681357508e-16,
+            4.097872141633306e-16
+          ],
+          "V01_axis_change_rad": -3.275941100848799e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.14978787127807563
+          ],
+          "logical_control_axis_change_rad": 8.324531577981657e-18
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 3.8895370478222235e-15,
+            "fro": 1.0218835665528354e-14,
+            "max_entry": 3.552713678880991e-15
+          },
+          "G_difference": {
+            "spectral": 3.676290106759822e-15,
+            "fro": 1.1631001299684435e-14,
+            "max_entry": 2.2305135814560102e-15
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 1.5987211554602254e-11,
+          "f01_difference_kHz": 1.6743063099150524e-09,
+          "V01_difference_kHz": [
+            2.1175823681357508e-16,
+            3.39209482425664e-16
+          ],
+          "V01_axis_change_rad": -2.711726139332149e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.14978787127807558
+          ],
+          "logical_control_axis_change_rad": -4.3671333668415294e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.00011416045648972604,
+            "fro": 0.0002964562129226368,
+            "max_entry": 5.7146785906573446e-05
+          },
+          "G_difference": {
+            "spectral": 1.4322936838796563,
+            "fro": 4.569323029477349,
+            "max_entry": 1.0219869855231807
+          },
+          "G_eigenspectrum_max_difference": 0.9672675822287058,
+          "static_spectrum_difference_max_MHz": 0.0009037551471635652,
+          "f01_difference_kHz": -2.699519346125237e-07,
+          "V01_difference_kHz": [
+            0.5497615118255069,
+            -1.0359292791752992
+          ],
+          "V01_axis_change_rad": 0.9757972568042934,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.14374102165213679
+          ],
+          "logical_control_axis_change_rad": 0.08640644156208463
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 1.77666259401303e-15,
+            "fro": 1.7808767226021082e-15,
+            "max_entry": 1.7766625940123255e-15
+          },
+          "G_difference": {
+            "spectral": 8.890552194025151e-16,
+            "fro": 1.4449871110939718e-15,
+            "max_entry": 8.886119947416683e-16
+          },
+          "G_eigenspectrum_max_difference": 3.197442310920451e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": 1.0580593476014477e-09,
+          "V01_difference_kHz": [
+            0.0,
+            5.624828165360588e-17
+          ],
+          "V01_axis_change_rad": -4.496625358111658e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787127807552,
+            0.14978787127807552
+          ],
+          "logical_control_axis_change_rad": 5.79060060462541e-18
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dphi",
+        "offset": 2e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 5.4135461607344016e-15,
+            "fro": 1.9058147662093418e-14,
+            "max_entry": 5.332816074996549e-15
+          },
+          "G_difference": {
+            "spectral": 5.370429122928333e-15,
+            "fro": 1.8569945783444953e-14,
+            "max_entry": 3.2092912747859378e-15
+          },
+          "G_eigenspectrum_max_difference": 1.865174681370263e-14,
+          "static_spectrum_difference_max_MHz": 1.5987211554602254e-11,
+          "f01_difference_kHz": -7.450095228234144e-10,
+          "V01_difference_kHz": [
+            -4.2351647362715017e-16,
+            7.107646348589924e-16
+          ],
+          "V01_axis_change_rad": -2.841017967139457e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.1497878711750671
+          ],
+          "logical_control_axis_change_rad": -5.887528256903796e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 3.6465006909474806e-15,
+            "fro": 1.1485314676231466e-14,
+            "max_entry": 3.64416808838838e-15
+          },
+          "G_difference": {
+            "spectral": 3.3331725086344053e-15,
+            "fro": 1.1028840889874366e-14,
+            "max_entry": 1.9800851610336597e-15
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 1.5987211554602254e-11,
+          "f01_difference_kHz": -6.176293200835237e-10,
+          "V01_difference_kHz": [
+            4.2351647362715017e-16,
+            6.78418964851328e-16
+          ],
+          "V01_axis_change_rad": -2.7117334226204737e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.14978787117506703
+          ],
+          "logical_control_axis_change_rad": -4.113794593218185e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.00022832091297945455,
+            "fro": 0.0005929124258452737,
+            "max_entry": 0.00011429357181314689
+          },
+          "G_difference": {
+            "spectral": 2.8645873677593126,
+            "fro": 9.1386460589547,
+            "max_entry": 2.04397397104636
+          },
+          "G_eigenspectrum_max_difference": 1.794784843799496,
+          "static_spectrum_difference_max_MHz": 0.0010776936045786556,
+          "f01_difference_kHz": -4.869794752995413e-07,
+          "V01_difference_kHz": [
+            1.0995230236510136,
+            -2.0718585583505984
+          ],
+          "V01_axis_change_rad": 0.9757994531588438,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.13885598292145462
+          ],
+          "logical_control_axis_change_rad": 0.17963455975242604
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 1.7834942397185697e-15,
+            "fro": 3.2161407721902448e-15,
+            "max_entry": 1.783494239643468e-15
+          },
+          "G_difference": {
+            "spectral": 1.2511025184064695e-15,
+            "fro": 2.599400521761976e-15,
+            "max_entry": 1.0151889412250002e-15
+          },
+          "G_eigenspectrum_max_difference": 1.4210854715202004e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": 7.988672657416318e-10,
+          "V01_difference_kHz": [
+            0.0,
+            1.1249656330721176e-16
+          ],
+          "V01_axis_change_rad": -4.496645884915106e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787117506698,
+            0.14978787117506698
+          ],
+          "logical_control_axis_change_rad": 1.1581201217215903e-17
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dphi",
+        "offset": 5e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 8.892305028720892e-15,
+            "fro": 2.1637860791423422e-14,
+            "max_entry": 8.885930679360869e-15
+          },
+          "G_difference": {
+            "spectral": 5.394555495799165e-15,
+            "fro": 1.7842625017146804e-14,
+            "max_entry": 3.430309260139393e-15
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 2.3092638912203256e-11,
+          "f01_difference_kHz": -7.384772047341892e-10,
+          "V01_difference_kHz": [
+            0.0,
+            1.7574130660285308e-15
+          ],
+          "V01_axis_change_rad": -2.809850133927295e-16,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            0.14978787086604148
+          ],
+          "logical_control_axis_change_rad": -1.9959969611132198e-16
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 3.777197581375521e-15,
+            "fro": 1.1411629639200406e-14,
+            "max_entry": 3.7521416788904056e-15
+          },
+          "G_difference": {
+            "spectral": 3.674663220754789e-15,
+            "fro": 1.1185756798836363e-14,
+            "max_entry": 1.9813473574842202e-15
+          },
+          "G_eigenspectrum_max_difference": 3.108624468950438e-14,
+          "static_spectrum_difference_max_MHz": 2.1316282072803006e-11,
+          "f01_difference_kHz": 1.4531019616736973e-10,
+          "V01_difference_kHz": [
+            8.470329472543003e-16,
+            1.6959827886429643e-15
+          ],
+          "V01_axis_change_rad": -2.7116328444059635e-16,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            0.1497878708660414
+          ],
+          "logical_control_axis_change_rad": -3.345964537343797e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0005708022824486377,
+            "fro": 0.001482281064613184,
+            "max_entry": 0.0002857339295328673
+          },
+          "G_difference": {
+            "spectral": 7.1614684193982825,
+            "fro": 22.84661514738675,
+            "max_entry": 5.1099349276159005
+          },
+          "G_eigenspectrum_max_difference": 3.101929560014119,
+          "static_spectrum_difference_max_MHz": 0.0005090441117516775,
+          "f01_difference_kHz": -7.561336810586045e-07,
+          "V01_difference_kHz": [
+            2.7488075591275343,
+            -5.179646395876494
+          ],
+          "V01_axis_change_rad": 0.9758007709687316,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            0.13231046377399422
+          ],
+          "logical_control_axis_change_rad": 0.48790060329432733
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 3.552888766526394e-15,
+            "fro": 6.675593575220659e-15,
+            "max_entry": 3.552888766487539e-15
+          },
+          "G_difference": {
+            "spectral": 1.2779542610442966e-15,
+            "fro": 3.7679887948477855e-15,
+            "max_entry": 1.0828421755439484e-15
+          },
+          "G_eigenspectrum_max_difference": 2.1316282072803006e-14,
+          "static_spectrum_difference_max_MHz": 1.5987211554602254e-11,
+          "f01_difference_kHz": -3.492486248118931e-11,
+          "V01_difference_kHz": [
+            0.0,
+            2.812414082680294e-16
+          ],
+          "V01_axis_change_rad": -4.4966441307331563e-17,
+          "logical_absG01_before_and_after": [
+            0.1497878708660413,
+            0.1497878708660413
+          ],
+          "logical_control_axis_change_rad": 2.895300310277149e-17
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dphi",
+        "offset": 0.0001,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 1.0741278441704473e-14,
+            "fro": 2.8714054241458705e-14,
+            "max_entry": 1.0664806200656207e-14
+          },
+          "G_difference": {
+            "spectral": 7.0451653812000185e-15,
+            "fro": 2.3236450530356424e-14,
+            "max_entry": 3.978807113973621e-15
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 3.197442310920451e-11,
+          "f01_difference_kHz": 4.892462303340839e-11,
+          "V01_difference_kHz": [
+            -1.6940658945086007e-15,
+            2.455945282903255e-15
+          ],
+          "V01_axis_change_rad": -1.9633523520838044e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099875
+          ],
+          "logical_control_axis_change_rad": -3.97751689415177e-16
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 7.22236524695986e-15,
+            "fro": 2.118279752872021e-14,
+            "max_entry": 7.1062954415323e-15
+          },
+          "G_difference": {
+            "spectral": 5.7127053974968605e-15,
+            "fro": 1.746657648235686e-14,
+            "max_entry": 3.1090611782727053e-15
+          },
+          "G_eigenspectrum_max_difference": 2.398081733190338e-14,
+          "static_spectrum_difference_max_MHz": 2.3092638912203256e-11,
+          "f01_difference_kHz": 9.959074580637162e-10,
+          "V01_difference_kHz": [
+            1.6940658945086007e-15,
+            3.3919663850794955e-15
+          ],
+          "V01_axis_change_rad": -2.711635184582511e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099866
+          ],
+          "logical_control_axis_change_rad": -2.0678378004061035e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.001141604564897043,
+            "fro": 0.0029645621292263675,
+            "max_entry": 0.0005714678590657345
+          },
+          "G_difference": {
+            "spectral": 14.322936838796558,
+            "fro": 45.6932302947735,
+            "max_entry": 10.219869855231801
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 2.4868995751603507e-11,
+          "f01_difference_kHz": -4.2991326644481465e-10,
+          "V01_difference_kHz": [
+            5.497615118255069,
+            -10.359292791752988
+          ],
+          "V01_axis_change_rad": 0.9758012102382205,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099855
+          ],
+          "logical_control_axis_change_rad": 0.9758012102382206
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 5.3396469320087164e-15,
+            "fro": 1.279392452036684e-14,
+            "max_entry": 5.339646931656029e-15
+          },
+          "G_difference": {
+            "spectral": 2.1883538332951085e-15,
+            "fro": 5.309109563073662e-15,
+            "max_entry": 1.788145613027189e-15
+          },
+          "G_eigenspectrum_max_difference": 1.865174681370263e-14,
+          "static_spectrum_difference_max_MHz": 1.0658141036401503e-11,
+          "f01_difference_kHz": 4.3095681103583194e-10,
+          "V01_difference_kHz": [
+            0.0,
+            5.624828165360588e-16
+          ],
+          "V01_axis_change_rad": -4.4966495571918317e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787035099855,
+            0.14978787035099855
+          ],
+          "logical_control_axis_change_rad": 5.754409386462231e-17
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dtheta",
+        "offset": 1e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 8.925192001583188e-15,
+            "fro": 2.1420360457014316e-14,
+            "max_entry": 8.917099187670217e-15
+          },
+          "G_difference": {
+            "spectral": 5.678673458583843e-15,
+            "fro": 1.951153592310556e-14,
+            "max_entry": 3.6212895346876626e-15
+          },
+          "G_eigenspectrum_max_difference": 2.3092638912203256e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": 1.2890621729766405e-09,
+          "V01_difference_kHz": [
+            -1.0164395367051604e-14,
+            6.963998034166994e-15
+          ],
+          "V01_axis_change_rad": 3.4974132461936016e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.14978787141846908
+          ],
+          "logical_control_axis_change_rad": 3.5991755515414634e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 5.561025084548904e-15,
+            "fro": 1.2694298356735526e-14,
+            "max_entry": 5.329070518213869e-15
+          },
+          "G_difference": {
+            "spectral": 4.11928612975749e-15,
+            "fro": 1.2165591506584054e-14,
+            "max_entry": 2.8555932579379875e-15
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": -3.117081245895825e-10,
+          "V01_difference_kHz": [
+            -6.776263578034403e-15,
+            -3.4034713849567284e-15
+          ],
+          "V01_axis_change_rad": -1.70926791851426e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.149787871418469
+          ],
+          "logical_control_axis_change_rad": -4.1976099522827663e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0006642057332109736,
+            "fro": 0.0022795421144597644,
+            "max_entry": 0.0004011685621816536
+          },
+          "G_difference": {
+            "spectral": 1.432293383657639,
+            "fro": 4.569322185511078,
+            "max_entry": 1.021986716875239
+          },
+          "G_eigenspectrum_max_difference": 0.9672768970941767,
+          "static_spectrum_difference_max_MHz": 0.0009131576863552482,
+          "f01_difference_kHz": 4.117479496463031e-06,
+          "V01_difference_kHz": [
+            -8.751171517219241,
+            16.490036981659088
+          ],
+          "V01_axis_change_rad": 0.9758014585981832,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.14374102174056747
+          ],
+          "logical_control_axis_change_rad": 0.08640644232068521
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 1.779896367734073e-15,
+            "fro": 2.518093405388732e-15,
+            "max_entry": 1.7798963668551195e-15
+          },
+          "G_difference": {
+            "spectral": 5.202592214109769e-16,
+            "fro": 1.1079220362447552e-15,
+            "max_entry": 4.447522650367981e-16
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 1.865174681370263e-11,
+          "f01_difference_kHz": 2.1703016987728585e-10,
+          "V01_difference_kHz": [
+            3.3881317890172014e-15,
+            -1.2959670493621998e-15
+          ],
+          "V01_axis_change_rad": -6.508521236428873e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787141846897,
+            0.14978787141846897
+          ],
+          "logical_control_axis_change_rad": 2.5333877621490894e-18
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dtheta",
+        "offset": 2e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 7.130775601514724e-15,
+            "fro": 2.0140623455898237e-14,
+            "max_entry": 7.118887432016941e-15
+          },
+          "G_difference": {
+            "spectral": 5.059153359660168e-15,
+            "fro": 1.8792807507085205e-14,
+            "max_entry": 3.0289027530026755e-15
+          },
+          "G_eigenspectrum_max_difference": 1.7763568394002505e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": 4.1945071548032953e-10,
+          "V01_difference_kHz": [
+            -1.3552527156068805e-14,
+            1.0617458102080166e-14
+          ],
+          "V01_axis_change_rad": 2.6661139550875454e-16,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.14978787145585395
+          ],
+          "logical_control_axis_change_rad": -1.96378551326898e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 5.494149173616548e-15,
+            "fro": 1.2877454568823408e-14,
+            "max_entry": 5.329070518369311e-15
+          },
+          "G_difference": {
+            "spectral": 4.0368155530439855e-15,
+            "fro": 1.1590975581733986e-14,
+            "max_entry": 2.245605357681053e-15
+          },
+          "G_eigenspectrum_max_difference": 2.1316282072803006e-14,
+          "static_spectrum_difference_max_MHz": 2.1316282072803006e-11,
+          "f01_difference_kHz": 7.172810522620976e-10,
+          "V01_difference_kHz": [
+            -1.3552527156068805e-14,
+            -6.806942366016673e-15
+          ],
+          "V01_axis_change_rad": -1.7092677850074499e-16,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.1497878714558539
+          ],
+          "logical_control_axis_change_rad": -3.774747764660174e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.001328411466421947,
+            "fro": 0.004559084228919529,
+            "max_entry": 0.0008023371243633072
+          },
+          "G_difference": {
+            "spectral": 2.864586767315277,
+            "fro": 9.138644371022155,
+            "max_entry": 2.0439734337504767
+          },
+          "G_eigenspectrum_max_difference": 1.7947901499289882,
+          "static_spectrum_difference_max_MHz": 0.0008137993514623076,
+          "f01_difference_kHz": 6.376843958476666e-06,
+          "V01_difference_kHz": [
+            -17.50234303443848,
+            32.980073963318176
+          ],
+          "V01_axis_change_rad": 0.9758013206204355,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.13885598311785036
+          ],
+          "logical_control_axis_change_rad": 0.17963456119761004
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 1.890889341776259e-15,
+            "fro": 3.1274485975946178e-15,
+            "max_entry": 1.890889339802981e-15
+          },
+          "G_difference": {
+            "spectral": 1.0135718076186475e-15,
+            "fro": 2.4729199446785593e-15,
+            "max_entry": 9.153018098782375e-16
+          },
+          "G_eigenspectrum_max_difference": 1.7763568394002505e-14,
+          "static_spectrum_difference_max_MHz": 1.7763568394002505e-11,
+          "f01_difference_kHz": 1.401060257394393e-10,
+          "V01_difference_kHz": [
+            6.776263578034403e-15,
+            -2.5919340987243996e-15
+          ],
+          "V01_axis_change_rad": -6.508518223735796e-17,
+          "logical_absG01_before_and_after": [
+            0.1497878714558539,
+            0.1497878714558539
+          ],
+          "logical_control_axis_change_rad": 5.0667755230341856e-18
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dtheta",
+        "offset": 5e-05,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 1.0691545000970562e-14,
+            "fro": 2.343710781363374e-14,
+            "max_entry": 1.066130799908805e-14
+          },
+          "G_difference": {
+            "spectral": 5.1588992804642324e-15,
+            "fro": 1.7520864324058304e-14,
+            "max_entry": 3.018878719044047e-15
+          },
+          "G_eigenspectrum_max_difference": 2.220446049250313e-14,
+          "static_spectrum_difference_max_MHz": 1.7763568394002505e-11,
+          "f01_difference_kHz": -9.658344003043995e-10,
+          "V01_difference_kHz": [
+            -4.0657581468206416e-14,
+            2.997595729387783e-14
+          ],
+          "V01_axis_change_rad": 3.0108638147878706e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            0.1497878715680086
+          ],
+          "logical_control_axis_change_rad": -9.340006845156543e-17
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 1.068994348414853e-14,
+            "fro": 1.896175339785099e-14,
+            "max_entry": 1.0658141036445318e-14
+          },
+          "G_difference": {
+            "spectral": 4.977756226831408e-15,
+            "fro": 1.2445265917562662e-14,
+            "max_entry": 2.3453378171457703e-15
+          },
+          "G_eigenspectrum_max_difference": 1.687538997430238e-14,
+          "static_spectrum_difference_max_MHz": 1.7763568394002505e-11,
+          "f01_difference_kHz": -1.8621172312438539e-10,
+          "V01_difference_kHz": [
+            -2.710505431213761e-14,
+            -1.7002016521050548e-14
+          ],
+          "V01_axis_change_rad": -1.7077270634642978e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            0.14978787156800857
+          ],
+          "logical_control_axis_change_rad": -2.4899582551693805e-16
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0033210286660546938,
+            "fro": 0.011397710572298821,
+            "max_entry": 0.002005842810908268
+          },
+          "G_difference": {
+            "spectral": 7.161466918288193,
+            "fro": 22.846610927555385,
+            "max_entry": 5.109933584376193
+          },
+          "G_eigenspectrum_max_difference": 3.1019791221031072,
+          "static_spectrum_difference_max_MHz": 0.0005094494266444372,
+          "f01_difference_kHz": 6.096080264932427e-06,
+          "V01_difference_kHz": [
+            -43.755857586096205,
+            82.45018490829545
+          ],
+          "V01_axis_change_rad": 0.9758012378337758,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            0.13231046439405333
+          ],
+          "logical_control_axis_change_rad": 0.4879006057813788
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 5.3506602439034605e-15,
+            "fro": 7.016835111481089e-15,
+            "max_entry": 5.350660240869984e-15
+          },
+          "G_difference": {
+            "spectral": 1.1854669387678408e-15,
+            "fro": 3.0832796525668386e-15,
+            "max_entry": 9.153018098782375e-16
+          },
+          "G_eigenspectrum_max_difference": 1.3322676295501878e-14,
+          "static_spectrum_difference_max_MHz": 1.4210854715202004e-11,
+          "f01_difference_kHz": -5.583099087214105e-10,
+          "V01_difference_kHz": [
+            1.3552527156068805e-14,
+            -6.480886994035163e-15
+          ],
+          "V01_axis_change_rad": -6.509572926946681e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787156800857,
+            0.14978787156800857
+          ],
+          "logical_control_axis_change_rad": 1.1943113723922642e-17
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      },
+      {
+        "trial": "seeded_complex_phases",
+        "bias": "dtheta",
+        "offset": 0.0001,
+        "common_reference": {
+          "H_difference_GHz": {
+            "spectral": 1.2567969264105368e-14,
+            "fro": 3.059180331458395e-14,
+            "max_entry": 1.2450371638492104e-14
+          },
+          "G_difference": {
+            "spectral": 7.64269813555811e-15,
+            "fro": 2.192978422176428e-14,
+            "max_entry": 3.603541426376619e-15
+          },
+          "G_eigenspectrum_max_difference": 2.1316282072803006e-14,
+          "static_spectrum_difference_max_MHz": 1.7763568394002505e-11,
+          "f01_difference_kHz": 1.8897643866422342e-10,
+          "V01_difference_kHz": [
+            -1.0842021724855044e-13,
+            5.947152964896388e-14
+          ],
+          "V01_axis_change_rad": 2.986738023552709e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.14978787175493305
+          ],
+          "logical_control_axis_change_rad": -1.8493297175338702e-16
+        },
+        "biased_eigenstate_only": {
+          "H_difference_GHz": {
+            "spectral": 1.431464928692927e-14,
+            "fro": 3.19325583885211e-14,
+            "max_entry": 1.4210854715220097e-14
+          },
+          "G_difference": {
+            "spectral": 7.824389860231086e-15,
+            "fro": 1.9855328544089072e-14,
+            "max_entry": 4.031433592522948e-15
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 2.4868995751603507e-11,
+          "f01_difference_kHz": 7.3075226425523e-11,
+          "V01_difference_kHz": [
+            -5.421010862427522e-14,
+            -3.40040329411269e-14
+          ],
+          "V01_axis_change_rad": -1.707727050671396e-16,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.149787871754933
+          ],
+          "logical_control_axis_change_rad": -3.51630642672392e-17
+        },
+        "independent_one_endpoint": {
+          "H_difference_GHz": {
+            "spectral": 0.0066420573321095975,
+            "fro": 0.022795421144597643,
+            "max_entry": 0.004011685621816537
+          },
+          "G_difference": {
+            "spectral": 14.322933836576379,
+            "fro": 45.69322185511078,
+            "max_entry": 10.219867168752383
+          },
+          "G_eigenspectrum_max_difference": 1.9539925233402755e-14,
+          "static_spectrum_difference_max_MHz": 1.9539925233402755e-11,
+          "f01_difference_kHz": -1.1732151708465643e-09,
+          "V01_difference_kHz": [
+            -87.51171517219241,
+            164.9003698165909
+          ],
+          "V01_axis_change_rad": 0.9758012102382206,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.149787871754933
+          ],
+          "logical_control_axis_change_rad": 0.9758012102382206
+        },
+        "independent_with_known_bridge": {
+          "H_difference_GHz": {
+            "spectral": 5.350482719670486e-15,
+            "fro": 1.0862261997004754e-14,
+            "max_entry": 5.3504827189304044e-15
+          },
+          "G_difference": {
+            "spectral": 1.6064426606165331e-15,
+            "fro": 4.733614506609625e-15,
+            "max_entry": 9.880196411736575e-16
+          },
+          "G_eigenspectrum_max_difference": 1.4210854715202004e-14,
+          "static_spectrum_difference_max_MHz": 1.5987211554602254e-11,
+          "f01_difference_kHz": 7.681572392059799e-11,
+          "V01_difference_kHz": [
+            2.710505431213761e-14,
+            -1.2961773988070326e-14
+          ],
+          "V01_axis_change_rad": -6.509572510885793e-17,
+          "logical_absG01_before_and_after": [
+            0.14978787175493302,
+            0.14978787175493302
+          ],
+          "logical_control_axis_change_rad": 2.3886227418035632e-17
+        },
+        "pure_endpoint_fixed_vs_transformed_target_axis_overlap": 0.560504710275803,
+        "synthetic_perfect_gate_F_with_untransported_target": 0.542777020160908
+      }
+    ],
+    "trial_rephasings": {
+      "sign_reference": [
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0
+      ],
+      "complex_reference": [
+        [
+          0.1752461275646514,
+          0.9845246542233435
+        ],
+        [
+          -0.7171090293517466,
+          0.6969610032291591
+        ],
+        [
+          0.9951570703054365,
+          -0.0982975351730676
+        ],
+        [
+          -0.8782402182234065,
+          0.4782197393405079
+        ],
+        [
+          0.5310016706590142,
+          0.8473707723053326
+        ],
+        [
+          -0.18167362197002557,
+          0.9833588841721481
+        ],
+        [
+          0.9620476394798416,
+          -0.27288154824257466
+        ],
+        [
+          -0.9986719623072722,
+          0.051520012629484455
+        ],
+        [
+          -0.9708967906638257,
+          0.2394982711392367
+        ],
+        [
+          0.5000763064852985,
+          0.8659813437320817
+        ],
+        [
+          -0.02950519808965307,
+          -0.9995646268679631
+        ],
+        [
+          -0.997816040776315,
+          -0.0660541351429205
+        ],
+        [
+          -0.705773652869775,
+          -0.708437400844178
+        ],
+        [
+          -0.42546962809846567,
+          -0.9049727043208283
+        ],
+        [
+          -0.6254323361848081,
+          -0.7802784072716694
+        ],
+        [
+          -0.9998723808111895,
+          0.015975671847024912
+        ],
+        [
+          0.9849269135321914,
+          0.17297102358473523
+        ],
+        [
+          0.17042193770324368,
+          0.9853711803931916
+        ],
+        [
+          -0.48528025366726474,
+          -0.8743586651944585
+        ],
+        [
+          0.9390628075104801,
+          -0.3437456087727303
+        ],
+        [
+          -0.23189714770885805,
+          0.9727403111234242
+        ],
+        [
+          -0.5812388388566113,
+          -0.8137330103938382
+        ],
+        [
+          -0.9991907219680752,
+          0.04022314175840378
+        ],
+        [
+          0.5277308990191387,
+          -0.8494116188400366
+        ],
+        [
+          0.9868798944734981,
+          0.16145610513070516
+        ],
+        [
+          0.829173016806951,
+          -0.558992046633277
+        ],
+        [
+          -0.40533960734920116,
+          0.9141661789379409
+        ],
+        [
+          0.9777586089377543,
+          -0.20973340851687783
+        ],
+        [
+          0.9074650205369905,
+          -0.4201276431059963
+        ],
+        [
+          0.22694059907929512,
+          -0.973908601712466
+        ],
+        [
+          -0.9844686605381164,
+          -0.1755604067501751
+        ],
+        [
+          -0.15779570006642538,
+          0.9874717803768099
+        ],
+        [
+          -0.5061907291585519,
+          -0.8624215591657792
+        ],
+        [
+          0.7116853521516778,
+          -0.7024983697723023
+        ],
+        [
+          0.6248302170509329,
+          -0.7807606546567802
+        ],
+        [
+          -0.6182656467001519,
+          0.7859692043015699
+        ],
+        [
+          -0.3614028442937661,
+          -0.9324097726516898
+        ],
+        [
+          0.4262155534566343,
+          -0.9046216347134612
+        ],
+        [
+          -0.8527744411343462,
+          0.5222793816991089
+        ],
+        [
+          0.9699647084808186,
+          -0.24324568711843725
+        ],
+        [
+          0.9446584608312759,
+          -0.3280554714981672
+        ],
+        [
+          -0.7346984757963723,
+          0.6783938013149056
+        ],
+        [
+          -0.8251317060156981,
+          -0.5649404107758832
+        ],
+        [
+          0.886121096468147,
+          -0.4634537758979735
+        ],
+        [
+          -0.060981858227189364,
+          0.998138874589683
+        ],
+        [
+          -0.5547529182123583,
+          -0.8320151439336141
+        ],
+        [
+          -0.7966849663833635,
+          0.6043947917865763
+        ],
+        [
+          -0.042862635892917264,
+          0.9990809749186055
+        ],
+        [
+          0.34805542671303485,
+          0.9374739569372619
+        ],
+        [
+          -0.9094243116594132,
+          0.41586947635382254
+        ],
+        [
+          -0.47265491803334,
+          -0.881247597703901
+        ],
+        [
+          -0.99583624436929,
+          0.09116015796644787
+        ],
+        [
+          0.9753719787809678,
+          -0.22056632337893106
+        ],
+        [
+          0.9917805211430124,
+          0.12795076350414888
+        ],
+        [
+          -0.9630359986977381,
+          -0.26937272544236945
+        ],
+        [
+          0.3800291620508544,
+          0.9249745055897084
+        ],
+        [
+          0.22888949702973346,
+          -0.9734524118566226
+        ],
+        [
+          -0.9973356879199751,
+          -0.072948787523783
+        ],
+        [
+          0.9730575695993249,
+          0.23056228279025812
+        ],
+        [
+          -0.11686330197785874,
+          -0.9931480094380856
+        ],
+        [
+          -0.8890625570097297,
+          -0.45778572468276146
+        ],
+        [
+          -0.934164173059588,
+          -0.35684352000827485
+        ],
+        [
+          0.768111408026623,
+          -0.6403162225489517
+        ],
+        [
+          0.21960688808021456,
+          0.9755884453537383
+        ],
+        [
+          0.7636232147139149,
+          -0.6456621298713331
+        ],
+        [
+          -0.7197882987026177,
+          0.6941936365674861
+        ],
+        [
+          -0.45784385781065645,
+          -0.8890326213728355
+        ],
+        [
+          0.8873316593198994,
+          0.4611317885036705
+        ],
+        [
+          -0.49266195766807475,
+          -0.870220773980178
+        ],
+        [
+          -0.9402763956620044,
+          -0.3404119559605241
+        ],
+        [
+          0.9999346747959703,
+          -0.011430054272709635
+        ],
+        [
+          0.37777060881867913,
+          0.9258992208187479
+        ],
+        [
+          -0.9992274424239485,
+          -0.03930036013696163
+        ],
+        [
+          0.38374298043139465,
+          0.923439941181683
+        ],
+        [
+          0.8817026331344919,
+          0.47180553909815803
+        ],
+        [
+          0.9994996784184376,
+          0.03162898736033119
+        ],
+        [
+          0.21278144443138128,
+          0.9770998193151481
+        ],
+        [
+          0.9975047197973972,
+          -0.07059981573571011
+        ],
+        [
+          -0.994144450039115,
+          -0.10805930064749454
+        ],
+        [
+          -0.9973998193901124,
+          0.07206663777762422
+        ]
+      ],
+      "sign_biased": [
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "complex_biased": [
+        [
+          -0.1081524031015198,
+          0.9941343257846831
+        ],
+        [
+          0.2886894584640933,
+          -0.9574227888303624
+        ],
+        [
+          0.12611931881134747,
+          0.9920150792314407
+        ],
+        [
+          0.6575903248698391,
+          -0.7533757128004455
+        ],
+        [
+          0.6782604060536603,
+          -0.7348216256887952
+        ],
+        [
+          0.5254786396615542,
+          0.8508067931436857
+        ],
+        [
+          0.6868435950534298,
+          0.7268052531002236
+        ],
+        [
+          -0.9245734260469127,
+          -0.3810039105414457
+        ],
+        [
+          0.9785771665532114,
+          0.20588037570562312
+        ],
+        [
+          -0.9171335413581793,
+          0.3985800638714948
+        ],
+        [
+          -0.96964297239126,
+          -0.24452506229882096
+        ],
+        [
+          0.1261391242822728,
+          -0.9920125610723391
+        ],
+        [
+          -0.035244922666024324,
+          -0.9993787047092139
+        ],
+        [
+          -0.9120146364366082,
+          0.4101576561828408
+        ],
+        [
+          -0.9891694232685018,
+          0.14677824113491628
+        ],
+        [
+          0.00196216848092722,
+          -0.9999980749455734
+        ],
+        [
+          0.724002415499978,
+          0.689797435737621
+        ],
+        [
+          -0.8681568307192807,
+          -0.4962899528254164
+        ],
+        [
+          0.8755296286861297,
+          -0.48316443297569817
+        ],
+        [
+          -0.9639419868909842,
+          0.26611246853287723
+        ],
+        [
+          0.9954852493886234,
+          -0.09491637503439727
+        ],
+        [
+          -0.6358398198360448,
+          -0.771821043708233
+        ],
+        [
+          0.9778495068336754,
+          0.209309201864461
+        ],
+        [
+          0.14673728257430024,
+          0.9891755000517906
+        ],
+        [
+          -0.06118088429314912,
+          0.9981266950628604
+        ],
+        [
+          0.9518264967434794,
+          0.30663711467634686
+        ],
+        [
+          -0.994785055816507,
+          0.10199359158373206
+        ],
+        [
+          0.05210248562462594,
+          -0.9986417430649169
+        ],
+        [
+          0.8743496584330394,
+          -0.4852964813369528
+        ],
+        [
+          0.7350465933011257,
+          0.6780165969033572
+        ],
+        [
+          0.39450997794201653,
+          0.9188916569999913
+        ],
+        [
+          -0.030949403893214964,
+          -0.9995209524560527
+        ],
+        [
+          0.15082313195580682,
+          0.9885607633661379
+        ],
+        [
+          -0.21033539985021749,
+          -0.9776292853479017
+        ],
+        [
+          -0.6737117001946379,
+          0.7389942794236302
+        ],
+        [
+          0.34819036169368084,
+          -0.9374238486531179
+        ],
+        [
+          0.5259174836072882,
+          -0.8505355962193338
+        ],
+        [
+          -0.1423481550559427,
+          0.9898166510784557
+        ],
+        [
+          0.4438059747197508,
+          -0.8961229027332422
+        ],
+        [
+          -0.3945225938757516,
+          0.9188862404680728
+        ],
+        [
+          0.15605526792439198,
+          -0.9877483249052089
+        ],
+        [
+          0.9598847306651007,
+          0.2803949069366044
+        ],
+        [
+          -0.9996245531133741,
+          0.027399868847992642
+        ],
+        [
+          -0.9746296272259247,
+          0.22382379170556255
+        ],
+        [
+          -0.40870312798010017,
+          -0.9126673836504084
+        ],
+        [
+          0.9094100498970192,
+          -0.4159006625942076
+        ],
+        [
+          0.9997007377562522,
+          0.024462929701998072
+        ],
+        [
+          0.9095816098774424,
+          0.4155253241052345
+        ],
+        [
+          -0.34715275346852115,
+          -0.9378085976142595
+        ],
+        [
+          -0.19914424529949862,
+          0.9799701880996652
+        ],
+        [
+          -0.7268554646322994,
+          0.6867904582433889
+        ],
+        [
+          0.9470030628414943,
+          0.32122453045934835
+        ],
+        [
+          0.5402751725340589,
+          -0.8414884063035527
+        ],
+        [
+          0.5127792303971017,
+          -0.8585205069614564
+        ],
+        [
+          -0.1510123346726174,
+          -0.988531878482796
+        ],
+        [
+          -0.5850851528165456,
+          -0.8109718638483332
+        ],
+        [
+          -0.8304198320236944,
+          0.5571381359965759
+        ],
+        [
+          0.49343016270706064,
+          -0.8697854186699635
+        ],
+        [
+          -0.8598539107800254,
+          -0.5105401572024438
+        ],
+        [
+          -0.09866614858652765,
+          -0.9951205912466595
+        ],
+        [
+          -0.40333985258356136,
+          -0.91505025179925
+        ],
+        [
+          -0.805226189065709,
+          0.5929677769008321
+        ],
+        [
+          0.40472484544164355,
+          0.9144385159660751
+        ],
+        [
+          0.99601735342583,
+          0.0891595854331175
+        ],
+        [
+          -0.986901349455657,
+          0.16132490955399073
+        ],
+        [
+          0.24631374122695074,
+          0.9691901469179217
+        ],
+        [
+          -0.5322799848855703,
+          -0.846568377445211
+        ],
+        [
+          -0.6059054570535015,
+          -0.795536659816999
+        ],
+        [
+          -0.6009413265229959,
+          0.7992931390152064
+        ],
+        [
+          0.9950500473675122,
+          0.09937506344104517
+        ],
+        [
+          0.40214635161789075,
+          0.9155753993420858
+        ],
+        [
+          -0.6724452250477368,
+          0.740146890360622
+        ],
+        [
+          0.5976719537904898,
+          -0.8017407533936757
+        ],
+        [
+          0.8743021575316278,
+          -0.48538205295987286
+        ],
+        [
+          0.4860166217957682,
+          -0.8739495656719725
+        ],
+        [
+          -0.8682484103340302,
+          -0.4961297188764543
+        ],
+        [
+          0.3093804259859485,
+          0.9509383534261057
+        ],
+        [
+          -0.975800133108506,
+          0.21866435517802635
+        ],
+        [
+          -0.0430681718698328,
+          -0.9990721358199269
+        ],
+        [
+          0.3942119760822659,
+          0.9190195416384328
+        ]
+      ]
+    }
+  },
+  "reference_phase": {
+    "reference_point0_vs_original_ladder_logical_G01": [
+      -0.14978748760077218,
+      0.00033907392220121
+    ],
+    "original_ladder_logical_G01": [
+      -0.1497874876007859,
+      0.00033907392220351354
+    ],
+    "grid_operator_bound": 37.0,
+    "points": [
+      {
+        "idx": 0,
+        "logical_G01_projected": [
+          -0.14978748760077218,
+          0.00033907392220121
+        ],
+        "phase_vs_p00_rad": 1.359504924279963e-19,
+        "phase_vs_ladder_rad": 1.5171516047247932e-14,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 3.938379701086629e-17,
+        "median_strong_phase_rad": 7.835382841549531e-18,
+        "logical_projection_missing_norms": [
+          1.0848209096909341e-07,
+          1.1685779051004442e-07
+        ],
+        "conditional_bounded_operator_error": 8.337576083776265e-06,
+        "conditional_G01_phase_bound_rad": 5.566255806432793e-05
+      },
+      {
+        "idx": 1,
+        "logical_G01_projected": [
+          -0.1497874876006488,
+          0.00033907392220132795
+        ],
+        "phase_vs_p00_rad": -2.651886752281978e-15,
+        "phase_vs_ladder_rad": 1.2519493344473526e-14,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 7.816903141092414e-11,
+        "median_strong_phase_rad": 2.0198197625889845e-14,
+        "logical_projection_missing_norms": [
+          1.4735960144708399e-06,
+          1.4878046466178405e-06
+        ],
+        "conditional_bounded_operator_error": 0.00010957190557993209,
+        "conditional_G01_phase_bound_rad": 0.000731513935954622
+      },
+      {
+        "idx": 2,
+        "logical_G01_projected": [
+          -0.14978748758767035,
+          0.00033907392217255583
+        ],
+        "phase_vs_p00_rad": -6.7055840966362455e-15,
+        "phase_vs_ladder_rad": 8.465796000119256e-15,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 1.8944262317124452e-08,
+        "median_strong_phase_rad": 9.199400186988265e-14,
+        "logical_projection_missing_norms": [
+          1.4689820613255299e-05,
+          1.4827542691780986e-05
+        ],
+        "conditional_bounded_operator_error": 0.0010921505014022067,
+        "conditional_G01_phase_bound_rad": 0.0072913792599347054
+      },
+      {
+        "idx": 3,
+        "logical_G01_projected": [
+          -0.14978748748247805,
+          0.00033907392193237296
+        ],
+        "phase_vs_p00_rad": 7.040988322916073e-15,
+        "phase_vs_ladder_rad": 2.2212368419671572e-14,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 1.2858581275260054e-07,
+        "median_strong_phase_rad": 1.8406814098845173e-13,
+        "logical_projection_missing_norms": [
+          4.407076427641491e-05,
+          4.4483712512223275e-05
+        ],
+        "conditional_bounded_operator_error": 0.003276588177134319,
+        "conditional_G01_phase_bound_rad": 0.021876601348310997
+      },
+      {
+        "idx": 4,
+        "logical_G01_projected": [
+          -0.1497874862451566,
+          0.00033907391913298723
+        ],
+        "phase_vs_p00_rad": -3.2319894353143607e-15,
+        "phase_vs_ladder_rad": 1.1939390661441142e-14,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 9.011942443726209e-10,
+        "median_strong_phase_rad": 3.860782113198465e-13,
+        "logical_projection_missing_norms": [
+          0.00014697940554568898,
+          0.00014836350627521477
+        ],
+        "conditional_bounded_operator_error": 0.010928494573431848,
+        "conditional_G01_phase_bound_rad": 0.07302469492672266
+      },
+      {
+        "idx": 5,
+        "logical_G01_projected": [
+          -0.14978748657068927,
+          0.0003390739198722882
+        ],
+        "phase_vs_p00_rad": -1.9205696868451972e-14,
+        "phase_vs_ladder_rad": -4.034316771696466e-15,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 7.0491633519598035e-12,
+        "median_strong_phase_rad": 1.7884061287189776e-14,
+        "logical_projection_missing_norms": [
+          6.14818651446224e-05,
+          6.148613745550119e-05
+        ],
+        "conditional_bounded_operator_error": 0.0045499559666537905,
+        "conditional_G01_phase_bound_rad": 0.03038067071118877
+      },
+      {
+        "idx": 6,
+        "logical_G01_projected": [
+          -0.14978738459597257,
+          0.00033907368900915405
+        ],
+        "phase_vs_p00_rad": 1.3419195097843773e-13,
+        "phase_vs_ladder_rad": 1.4936333107519323e-13,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 1.3715804131408184e-11,
+        "median_strong_phase_rad": 3.515225796222054e-14,
+        "logical_projection_missing_norms": [
+          0.0006148444429440014,
+          0.0006148310946323484
+        ],
+        "conditional_bounded_operator_error": 0.04551198183315464,
+        "conditional_G01_phase_bound_rad": 0.30872389735684364
+      },
+      {
+        "idx": 7,
+        "logical_G01_projected": [
+          -0.1497865609616304,
+          0.00033907182452552753
+        ],
+        "phase_vs_p00_rad": 2.853421023156413e-13,
+        "phase_vs_ladder_rad": 3.0051348241239676e-13,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 7.064830368257815e-12,
+        "median_strong_phase_rad": 6.406166734685138e-14,
+        "logical_projection_missing_norms": [
+          0.001844504034017748,
+          0.0018444580974892161
+        ],
+        "conditional_bounded_operator_error": 0.1366174769506093,
+        "conditional_G01_phase_bound_rad": 1.148325545614045
+      },
+      {
+        "idx": 8,
+        "logical_G01_projected": [
+          -0.14977723931673265,
+          0.00033905072311895407
+        ],
+        "phase_vs_p00_rad": 2.844074937366844e-13,
+        "phase_vs_ladder_rad": 2.995788738334399e-13,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 9.638221247567148e-12,
+        "median_strong_phase_rad": 7.979183650796959e-14,
+        "logical_projection_missing_norms": [
+          0.006147122187022633,
+          0.00614697317706758
+        ],
+        "conditional_bounded_operator_error": 0.45627961769373,
+        "conditional_G01_phase_bound_rad": null
+      },
+      {
+        "idx": 9,
+        "logical_G01_projected": [
+          -0.14978748797462016,
+          0.0003390739230425318
+        ],
+        "phase_vs_p00_rad": 3.309909665019287e-14,
+        "phase_vs_ladder_rad": 4.8270476746948386e-14,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 1.8821260487267228e-11,
+        "median_strong_phase_rad": 2.5806126287278062e-14,
+        "logical_projection_missing_norms": [
+          3.514804269777612e-05,
+          3.53873715980535e-05
+        ],
+        "conditional_bounded_operator_error": 0.002609856349429068,
+        "conditional_G01_phase_bound_rad": 0.01742456441217661
+      },
+      {
+        "idx": 10,
+        "logical_G01_projected": [
+          -0.14978752495985123,
+          0.00033907400676693074
+        ],
+        "phase_vs_p00_rad": 2.6859001204659065e-14,
+        "phase_vs_ladder_rad": 4.203038130141456e-14,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 2.97587891004431e-11,
+        "median_strong_phase_rad": 1.2638420558637827e-13,
+        "logical_projection_missing_norms": [
+          0.00035148101307500777,
+          0.00035378820632275365
+        ],
+        "conditional_bounded_operator_error": 0.026099562061692547,
+        "conditional_G01_phase_bound_rad": 0.17513741332509755
+      },
+      {
+        "idx": 11,
+        "logical_G01_projected": [
+          -0.14978782195742088,
+          0.00033907467907795877
+        ],
+        "phase_vs_p00_rad": 4.2505364075376987e-14,
+        "phase_vs_ladder_rad": 5.76767441721325e-14,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 1.548848241693048e-11,
+        "median_strong_phase_rad": 2.0767320598071292e-13,
+        "logical_projection_missing_norms": [
+          0.0010535292341290645,
+          0.0010602934410986738
+        ],
+        "conditional_bounded_operator_error": 0.07825276983849358,
+        "conditional_G01_phase_bound_rad": 0.549689826440352
+      },
+      {
+        "idx": 12,
+        "logical_G01_projected": [
+          -0.14979088161494414,
+          0.00033908160522425415
+        ],
+        "phase_vs_p00_rad": 4.360369549127679e-14,
+        "phase_vs_ladder_rad": 5.877507558803229e-14,
+        "strong_reference_elements": 744,
+        "max_strong_phase_rad": 7.183791249998693e-12,
+        "median_strong_phase_rad": 2.9149466265776054e-13,
+        "logical_projection_missing_norms": [
+          0.003477344033208732,
+          0.00349380684168691
+        ],
+        "conditional_bounded_operator_error": 0.25838210160098135,
+        "conditional_G01_phase_bound_rad": null
+      },
+      {
+        "idx": 13,
+        "logical_G01_projected": [
+          -0.14978679605144812,
+          0.00033907812744187783
+        ],
+        "phase_vs_p00_rad": -3.852590075492814e-08,
+        "phase_vs_ladder_rad": -3.8525885583548046e-08,
+        "strong_reference_elements": 748,
+        "max_strong_phase_rad": 0.0012683130487835394,
+        "median_strong_phase_rad": 1.3889043710525476e-05,
+        "logical_projection_missing_norms": [
+          0.002137626057134595,
+          0.0021430973554309456
+        ],
+        "conditional_bounded_operator_error": 0.158556268472673,
+        "conditional_G01_phase_bound_rad": null
+      },
+      {
+        "idx": 14,
+        "logical_G01_projected": [
+          -0.14977938354331616,
+          0.0003390920571768267
+        ],
+        "phase_vs_p00_rad": -2.435578377468333e-07,
+        "phase_vs_ladder_rad": -2.4355782257545325e-07,
+        "strong_reference_elements": 742,
+        "max_strong_phase_rad": 0.014539996697753193,
+        "median_strong_phase_rad": 0.00014665759725832886,
+        "logical_projection_missing_norms": [
+          0.007108485613529423,
+          0.007123262862252407
+        ],
+        "conditional_bounded_operator_error": 0.5284482112323029,
+        "conditional_G01_phase_bound_rad": null
+      }
+    ]
+  },
+  "static_artifact_reconstruction": [
+    {
+      "model": "bias_k320_p00",
+      "V01_kHz_max_error": 1.0164395367051604e-20,
+      "f01_MHz_error": 1.5856760349208798e-12
+    },
+    {
+      "model": "bias_k320_p01",
+      "V01_kHz_max_error": 3.469446951953614e-18,
+      "f01_MHz_error": 6.520117779018619e-12
+    },
+    {
+      "model": "bias_k320_p02",
+      "V01_kHz_max_error": 1.8973538018496328e-17,
+      "f01_MHz_error": 2.1553592244316633e-12
+    },
+    {
+      "model": "bias_k320_p03",
+      "V01_kHz_max_error": 4.997833201979274e-17,
+      "f01_MHz_error": 7.801842505372747e-12
+    },
+    {
+      "model": "bias_k320_p04",
+      "V01_kHz_max_error": 6.661338147750939e-16,
+      "f01_MHz_error": 7.901984622193936e-12
+    },
+    {
+      "model": "bias_k320_p05",
+      "V01_kHz_max_error": 2.0588347040130343e-15,
+      "f01_MHz_error": 3.692490757600808e-12
+    },
+    {
+      "model": "bias_k320_p06",
+      "V01_kHz_max_error": 1.1368683772161603e-13,
+      "f01_MHz_error": 4.6906922790412864e-14
+    },
+    {
+      "model": "bias_k320_p07",
+      "V01_kHz_max_error": 5.684341886080802e-14,
+      "f01_MHz_error": 1.9739765377835283e-13
+    },
+    {
+      "model": "bias_k320_p08",
+      "V01_kHz_max_error": 2.5011104298755527e-12,
+      "f01_MHz_error": 1.1191048088221578e-13
+    },
+    {
+      "model": "bias_k320_p09",
+      "V01_kHz_max_error": 1.1368683772161603e-13,
+      "f01_MHz_error": 7.328582185550658e-13
+    },
+    {
+      "model": "bias_k320_p10",
+      "V01_kHz_max_error": 2.521228201025277e-13,
+      "f01_MHz_error": 7.105427357601002e-14
+    },
+    {
+      "model": "bias_k320_p11",
+      "V01_kHz_max_error": 6.009096538012341e-13,
+      "f01_MHz_error": 5.3290705182007514e-14
+    },
+    {
+      "model": "bias_k320_p12",
+      "V01_kHz_max_error": 3.637978807091713e-12,
+      "f01_MHz_error": 2.7711166694643907e-13
+    },
+    {
+      "model": "bias_k320_p13",
+      "V01_kHz_max_error": 2.7284841053187847e-12,
+      "f01_MHz_error": 1.1368683772161603e-13
+    },
+    {
+      "model": "bias_k320_p14",
+      "V01_kHz_max_error": 3.637978807091713e-12,
+      "f01_MHz_error": 6.039613253960852e-13
+    },
+    {
+      "model": "dphi=1e-06",
+      "V01_kHz_max_error": 2.7755575615628914e-17,
+      "f01_MHz_error": 1.357094991938368e-12
+    },
+    {
+      "model": "dphi=2e-06",
+      "V01_kHz_max_error": 5.551115123125783e-17,
+      "f01_MHz_error": 5.6496335387734575e-12
+    },
+    {
+      "model": "dphi=5e-06",
+      "V01_kHz_max_error": 2.220446049250313e-16,
+      "f01_MHz_error": 8.423817199343375e-13
+    },
+    {
+      "model": "dphi=1e-05",
+      "V01_kHz_max_error": 4.440892098500626e-16,
+      "f01_MHz_error": 5.165534666673466e-12
+    },
+    {
+      "model": "dphi=2e-05",
+      "V01_kHz_max_error": 8.881784197001252e-16,
+      "f01_MHz_error": 1.1586426262866212e-12
+    },
+    {
+      "model": "dphi=5e-05",
+      "V01_kHz_max_error": 1.0277635201770031e-15,
+      "f01_MHz_error": 2.5210944443188055e-12
+    },
+    {
+      "model": "dphi=0.0001",
+      "V01_kHz_max_error": 2.0588347040130343e-15,
+      "f01_MHz_error": 2.4406310306090973e-12
+    },
+    {
+      "model": "dtheta=1e-06",
+      "V01_kHz_max_error": 8.881784197001252e-16,
+      "f01_MHz_error": 6.998526758117407e-12
+    },
+    {
+      "model": "dtheta=2e-06",
+      "V01_kHz_max_error": 1.3322676295501878e-15,
+      "f01_MHz_error": 9.53723211516433e-13
+    },
+    {
+      "model": "dtheta=5e-06",
+      "V01_kHz_max_error": 5.329070518200751e-15,
+      "f01_MHz_error": 4.99558727717897e-13
+    },
+    {
+      "model": "dtheta=1e-05",
+      "V01_kHz_max_error": 1.0658141036401503e-14,
+      "f01_MHz_error": 3.4371117063614065e-12
+    },
+    {
+      "model": "dtheta=2e-05",
+      "V01_kHz_max_error": 2.842170943040401e-14,
+      "f01_MHz_error": 1.593142284761484e-12
+    },
+    {
+      "model": "dtheta=5e-05",
+      "V01_kHz_max_error": 5.684341886080802e-14,
+      "f01_MHz_error": 1.2329859355730832e-12
+    },
+    {
+      "model": "dtheta=0.0001",
+      "V01_kHz_max_error": 1.1368683772161603e-13,
+      "f01_MHz_error": 7.328582185550658e-13
+    }
+  ]
+}
